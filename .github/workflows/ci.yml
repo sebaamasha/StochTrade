@@ -1,0 +1,43 @@
+name: CI
+
+# Runs the whole test suite on every push and pull request (SRS NFR-07: every numeric acceptance
+# criterion is an automated test; backend line coverage at least 70%).
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests and coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Tests (real Redis for the job-queue test)
+        env:
+          REDIS_URL: redis://localhost:6379/0
+        run: pytest --cov=stochtrade --cov-report=term-missing --cov-fail-under=70
