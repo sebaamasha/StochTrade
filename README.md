@@ -1,13 +1,15 @@
 # StochTrade
 
 **A joint-state Markov research platform for ETF portfolio allocation**
+
+[![CI](https://github.com/sebaamasha/StochTrade/actions/workflows/ci.yml/badge.svg)](https://github.com/sebaamasha/StochTrade/actions/workflows/ci.yml)
 Final project, B.Sc. in Software Engineering, Shenkar College, Faculty of Engineering (2026–2027).
 
 | | |
 |---|---|
 | Team | Seba Amasha ([@sebaamasha](https://github.com/sebaamasha)) · Baraa Haj ([@Baraa40](https://github.com/Baraa40)) · Aseel Abu Saleh |
 | Supervisors | Dr. Dvir Ross · Dr. Marcelo Sihman |
-| Current stage | Software Requirements Specification (November 2026) |
+| Current stage | Proof of concept (December 2026); SRS approved |
 
 ## What the project does
 
@@ -27,6 +29,7 @@ Predictability is treated as a hypothesis to test; negative results are reported
 |---|---|
 | Software Requirements Specification (SRS) | [`docs/StochTrade_SRS_3.pdf`](docs/StochTrade_SRS_3.pdf) |
 | Guide for AI assistants and readers | [`docs/LLM_GUIDE.md`](docs/LLM_GUIDE.md) — paste it into an AI assistant to explain the project |
+| Proof of concept: goals, verification, findings | [`docs/POC.md`](docs/POC.md) |
 | Software Design Document (SDD) | due 22 January 2027 |
 
 ## Screen prototype
@@ -43,9 +46,20 @@ Screens: Overview (SC-02), Strategy builder with feasibility heatmap and draggab
 |---|---|
 | `docs/` | Project documents: SRS now; SDD, validation report, and final report later |
 | `prototype/` | Interactive screen prototype (single HTML file) |
-| `backend/` | Planned: Python 3.12 and FastAPI — data pipeline, Markov model, optimization, backtester (from milestone M1) |
+| `backend/` | Python package `stochtrade` (POC): data, Markov model, optimization, walk-forward backtester, FastAPI platform, and its tests in `backend/tests` |
 | `frontend/` | Planned: React interface with Plotly.js charts (from milestone M2) |
-| `tests/` | Planned: automated tests, including the numeric acceptance criteria of SRS Chapter 3 |
+| `.github/workflows/` | `ci.yml` runs all tests on every push; `poc.yml` runs the POC on real data |
+
+## Proof of concept
+
+```bash
+cd backend
+pip install -e ".[dev]"
+pytest --cov=stochtrade                    # every numeric SRS acceptance criterion is a test
+python scripts/run_poc.py --provider yfinance   # real data, 2005-2019 only; the holdout stays locked
+```
+
+See [`docs/POC.md`](docs/POC.md) and [`backend/README.md`](backend/README.md).
 
 ## Technology (SRS Section 2.7)
 
