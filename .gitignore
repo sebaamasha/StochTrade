@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tests and coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local data and run outputs: market data is never committed (provider terms, SRS OI-13)
+snapshots/
+poc_results/
+*.db
+holdout_ledger.json
+
+# Secrets and editors
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
