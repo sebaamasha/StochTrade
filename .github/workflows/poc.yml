@@ -1,0 +1,47 @@
+name: POC on real data
+
+# Downloads SPY, TLT and GLD for 2005-2019 only (the 2020-2025 holdout is never fetched), runs the
+# pre-registered POC configurations and publishes the report on the run page and as an artifact.
+# Start it from the Actions tab ("Run workflow"); it also runs when backend code on main changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/poc.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  poc:
+    name: Run the POC
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: Run the POC (2005-2019 only)
+        run: python scripts/run_poc.py --provider yfinance --end 2019-12-31 --out poc_results
+      - name: Keep the report, figures and snapshot manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: poc-results
+          path: |
+            backend/poc_results/
+            backend/snapshots/*/manifest.json
+          if-no-files-found: warn
+          retention-days: 90
