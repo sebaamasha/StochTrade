@@ -1,0 +1,3939 @@
+{
+  "meta": {
+    "generated_at": "2026-12-27T12:44:51+00:00",
+    "version": "0.1.0",
+    "round": 2,
+    "configurations_evaluated": 6,
+    "python": "3.12.3"
+  },
+  "snapshot": {
+    "id": "snap-20261227T124443731615Z-27441898f0",
+    "provider": "yahoo-chart-api",
+    "provider_version": "v8 (query1.finance.yahoo.com, direct)",
+    "terms_url": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+    "retrieved_at": "2026-12-27T12:44:43.731615+00:00",
+    "symbols": [
+      "SPY",
+      "TLT",
+      "GLD"
+    ],
+    "requested_start": "2005-01-03",
+    "requested_end": "2019-12-31",
+    "coverage": {
+      "SPY": {
+        "rows": 3775,
+        "first": "2005-01-03",
+        "last": "2019-12-31"
+      },
+      "TLT": {
+        "rows": 3775,
+        "first": "2005-01-03",
+        "last": "2019-12-31"
+      },
+      "GLD": {
+        "rows": 3775,
+        "first": "2005-01-03",
+        "last": "2019-12-31"
+      }
+    },
+    "late_starts": [],
+    "adjustment_policy": "adjusted open = open x adj_close / close; returns from adjusted prices, execution at unadjusted prices",
+    "rows": 11325,
+    "sha256": "27441898f06ac335d34bb04507b59f8fe517f430e3ff98c2d58c38ba0d4a678b"
+  },
+  "quality": {
+    "adjustment_summary": [
+      {
+        "symbol": "SPY",
+        "issues": 1,
+        "median_bps": 0.01265727838539732,
+        "max_bps": 0.01265727838539732,
+        "max_date": "2005-06-30"
+      },
+      {
+        "symbol": "TLT",
+        "issues": 61,
+        "median_bps": 0.011932750174636908,
+        "max_bps": 0.018520174980274362,
+        "max_date": "2007-08-09"
+      }
+    ],
+    "duplicates": [],
+    "non_positive": [],
+    "missing": [],
+    "inconsistent_adjustment": [
+      {
+        "symbol": "SPY",
+        "date": "2005-06-30",
+        "kind": "decrease",
+        "size_bps": 0.01265727838539732
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-03-22",
+        "kind": "decrease",
+        "size_bps": 0.012859321670832813
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-05-04",
+        "kind": "decrease",
+        "size_bps": 0.01249659826285665
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-08-16",
+        "kind": "decrease",
+        "size_bps": 0.010485478337818321
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-11-25",
+        "kind": "decrease",
+        "size_bps": 0.01336825991016255
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-01-06",
+        "kind": "decrease",
+        "size_bps": 0.01203654303338908
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-04-17",
+        "kind": "decrease",
+        "size_bps": 0.01529457484106267
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-07-24",
+        "kind": "decrease",
+        "size_bps": 0.01200941642465203
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-10-03",
+        "kind": "decrease",
+        "size_bps": 0.01009548033281682
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-02-05",
+        "kind": "decrease",
+        "size_bps": 0.013027019686306929
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-04-10",
+        "kind": "decrease",
+        "size_bps": 0.01175718224888378
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-06-26",
+        "kind": "decrease",
+        "size_bps": 0.014445521724359978
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-07-05",
+        "kind": "decrease",
+        "size_bps": 0.01407665211061726
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-08-03",
+        "kind": "decrease",
+        "size_bps": 0.011283479486312586
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-08-09",
+        "kind": "decrease",
+        "size_bps": 0.018520174980274362
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-09-26",
+        "kind": "decrease",
+        "size_bps": 0.015100499788367472
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-10-08",
+        "kind": "decrease",
+        "size_bps": 0.01200563824355072
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-11-28",
+        "kind": "decrease",
+        "size_bps": 0.013689560907081955
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-02-19",
+        "kind": "decrease",
+        "size_bps": 0.011932750174636908
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-03-04",
+        "kind": "decrease",
+        "size_bps": 0.012095169559245278
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-04-23",
+        "kind": "decrease",
+        "size_bps": 0.010761852103913228
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-07-28",
+        "kind": "decrease",
+        "size_bps": 0.011297886380878808
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-09-15",
+        "kind": "decrease",
+        "size_bps": 0.011566842497146013
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-10-10",
+        "kind": "decrease",
+        "size_bps": 0.012694693555248548
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-11-06",
+        "kind": "decrease",
+        "size_bps": 0.010369504029883458
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-02-09",
+        "kind": "decrease",
+        "size_bps": 0.012125263554318977
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-04-06",
+        "kind": "decrease",
+        "size_bps": 0.010054181009966356
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-05-21",
+        "kind": "decrease",
+        "size_bps": 0.01245376850422808
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-07-21",
+        "kind": "decrease",
+        "size_bps": 0.01280579730700282
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-08-06",
+        "kind": "decrease",
+        "size_bps": 0.01021682965895998
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-08-20",
+        "kind": "decrease",
+        "size_bps": 0.011053319286524754
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-09-08",
+        "kind": "decrease",
+        "size_bps": 0.011639709409649868
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-09-14",
+        "kind": "decrease",
+        "size_bps": 0.018232809176899067
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-10-22",
+        "kind": "decrease",
+        "size_bps": 0.01056772329866007
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-12-03",
+        "kind": "decrease",
+        "size_bps": 0.010208271766787291
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-02-22",
+        "kind": "decrease",
+        "size_bps": 0.01073308446342125
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-03-26",
+        "kind": "decrease",
+        "size_bps": 0.013663106829264748
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-04-13",
+        "kind": "decrease",
+        "size_bps": 0.015297037917472167
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-04-21",
+        "kind": "decrease",
+        "size_bps": 0.011205438639194654
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-05-11",
+        "kind": "decrease",
+        "size_bps": 0.016144096501857774
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-05-19",
+        "kind": "decrease",
+        "size_bps": 0.013056732874883181
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-08-23",
+        "kind": "decrease",
+        "size_bps": 0.010405156697368412
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-09-08",
+        "kind": "decrease",
+        "size_bps": 0.01565965542460468
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-09-14",
+        "kind": "decrease",
+        "size_bps": 0.011841983197369288
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-01-20",
+        "kind": "decrease",
+        "size_bps": 0.011986361351246089
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-01-31",
+        "kind": "decrease",
+        "size_bps": 0.010062468264182556
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-03-07",
+        "kind": "decrease",
+        "size_bps": 0.012750964875074544
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-03-22",
+        "kind": "decrease",
+        "size_bps": 0.011583898016365168
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-04-04",
+        "kind": "decrease",
+        "size_bps": 0.010650360440234152
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-06-21",
+        "kind": "decrease",
+        "size_bps": 0.011446591758890179
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-06-30",
+        "kind": "decrease",
+        "size_bps": 0.010995622384823989
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-07-08",
+        "kind": "decrease",
+        "size_bps": 0.010893044212201275
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-07-15",
+        "kind": "decrease",
+        "size_bps": 0.013110139841510104
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-08-15",
+        "kind": "decrease",
+        "size_bps": 0.01301767539096943
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-11-22",
+        "kind": "decrease",
+        "size_bps": 0.011617076999259623
+      },
+      {
+        "symbol": "TLT",
+        "date": "2013-04-30",
+        "kind": "decrease",
+        "size_bps": 0.0107978686758603
+      },
+      {
+        "symbol": "TLT",
+        "date": "2013-11-21",
+        "kind": "decrease",
+        "size_bps": 0.010214170473865636
+      },
+      {
+        "symbol": "TLT",
+        "date": "2014-08-07",
+        "kind": "decrease",
+        "size_bps": 0.010531548649828082
+      },
+      {
+        "symbol": "TLT",
+        "date": "2014-09-10",
+        "kind": "decrease",
+        "size_bps": 0.01363961348976872
+      },
+      {
+        "symbol": "TLT",
+        "date": "2014-10-06",
+        "kind": "decrease",
+        "size_bps": 0.010942095615140701
+      },
+      {
+        "symbol": "TLT",
+        "date": "2015-06-10",
+        "kind": "decrease",
+        "size_bps": 0.012183774774632283
+      },
+      {
+        "symbol": "TLT",
+        "date": "2018-05-16",
+        "kind": "decrease",
+        "size_bps": 0.010026575757438039
+      }
+    ],
+    "excluded_sessions": [],
+    "effective_start": "2005-01-03",
+    "effective_end": "2019-12-31",
+    "issue_count": 62
+  },
+  "feasibility": {
+    "SPY + TLT + GLD, P = 1": [
+      {
+        "s": 2,
+        "k": 1,
+        "possible_contexts": 8,
+        "observed_contexts": 8,
+        "transitions": 3772,
+        "min": 279,
+        "median": 495.5,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 2,
+        "k": 2,
+        "possible_contexts": 64,
+        "observed_contexts": 64,
+        "transitions": 3771,
+        "min": 22,
+        "median": 54.5,
+        "share_supported": 0.109375,
+        "share_unsupported": 0.09375
+      },
+      {
+        "s": 2,
+        "k": 3,
+        "possible_contexts": 512,
+        "observed_contexts": 506,
+        "transitions": 3770,
+        "min": 0,
+        "median": 6.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.99609375
+      },
+      {
+        "s": 3,
+        "k": 1,
+        "possible_contexts": 27,
+        "observed_contexts": 27,
+        "transitions": 3772,
+        "min": 49,
+        "median": 142.0,
+        "share_supported": 0.7777777777777778,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 3,
+        "k": 2,
+        "possible_contexts": 729,
+        "observed_contexts": 706,
+        "transitions": 3771,
+        "min": 0,
+        "median": 4.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.9945130315500685
+      },
+      {
+        "s": 3,
+        "k": 3,
+        "possible_contexts": 19683,
+        "observed_contexts": 3246,
+        "transitions": 3770,
+        "min": 0,
+        "median": 0.0,
+        "share_supported": 0.0,
+        "share_unsupported": 1.0
+      }
+    ],
+    "SPY + TLT + GLD, P = 5": [
+      {
+        "s": 2,
+        "k": 1,
+        "possible_contexts": 8,
+        "observed_contexts": 8,
+        "transitions": 752,
+        "min": 50,
+        "median": 100.0,
+        "share_supported": 0.5,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 2,
+        "k": 2,
+        "possible_contexts": 64,
+        "observed_contexts": 64,
+        "transitions": 751,
+        "min": 2,
+        "median": 11.0,
+        "share_supported": 0.0,
+        "share_unsupported": 1.0
+      },
+      {
+        "s": 2,
+        "k": 3,
+        "possible_contexts": 512,
+        "observed_contexts": 360,
+        "transitions": 750,
+        "min": 0,
+        "median": 1.0,
+        "share_supported": 0.0,
+        "share_unsupported": 1.0
+      },
+      {
+        "s": 3,
+        "k": 1,
+        "possible_contexts": 27,
+        "observed_contexts": 27,
+        "transitions": 752,
+        "min": 7,
+        "median": 28.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.5555555555555556
+      },
+      {
+        "s": 3,
+        "k": 2,
+        "possible_contexts": 729,
+        "observed_contexts": 430,
+        "transitions": 751,
+        "min": 0,
+        "median": 1.0,
+        "share_supported": 0.0,
+        "share_unsupported": 1.0
+      },
+      {
+        "s": 3,
+        "k": 3,
+        "possible_contexts": 19683,
+        "observed_contexts": 716,
+        "transitions": 750,
+        "min": 0,
+        "median": 0.0,
+        "share_supported": 0.0,
+        "share_unsupported": 1.0
+      }
+    ],
+    "SPY + TLT, P = 1": [
+      {
+        "s": 2,
+        "k": 1,
+        "possible_contexts": 4,
+        "observed_contexts": 4,
+        "transitions": 3772,
+        "min": 710,
+        "median": 943.0,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 2,
+        "k": 2,
+        "possible_contexts": 16,
+        "observed_contexts": 16,
+        "transitions": 3771,
+        "min": 145,
+        "median": 203.0,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 2,
+        "k": 3,
+        "possible_contexts": 64,
+        "observed_contexts": 64,
+        "transitions": 3770,
+        "min": 25,
+        "median": 47.0,
+        "share_supported": 0.109375,
+        "share_unsupported": 0.03125
+      },
+      {
+        "s": 3,
+        "k": 1,
+        "possible_contexts": 9,
+        "observed_contexts": 9,
+        "transitions": 3772,
+        "min": 243,
+        "median": 405.0,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 3,
+        "k": 2,
+        "possible_contexts": 81,
+        "observed_contexts": 81,
+        "transitions": 3771,
+        "min": 14,
+        "median": 44.0,
+        "share_supported": 0.04938271604938271,
+        "share_unsupported": 0.2716049382716049
+      },
+      {
+        "s": 3,
+        "k": 3,
+        "possible_contexts": 729,
+        "observed_contexts": 704,
+        "transitions": 3770,
+        "min": 0,
+        "median": 4.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.9958847736625515
+      }
+    ],
+    "SPY + TLT, P = 5": [
+      {
+        "s": 2,
+        "k": 1,
+        "possible_contexts": 4,
+        "observed_contexts": 4,
+        "transitions": 752,
+        "min": 138,
+        "median": 187.5,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 2,
+        "k": 2,
+        "possible_contexts": 16,
+        "observed_contexts": 16,
+        "transitions": 751,
+        "min": 21,
+        "median": 42.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.125
+      },
+      {
+        "s": 2,
+        "k": 3,
+        "possible_contexts": 64,
+        "observed_contexts": 64,
+        "transitions": 750,
+        "min": 1,
+        "median": 9.5,
+        "share_supported": 0.0,
+        "share_unsupported": 0.953125
+      },
+      {
+        "s": 3,
+        "k": 1,
+        "possible_contexts": 9,
+        "observed_contexts": 9,
+        "transitions": 752,
+        "min": 41,
+        "median": 77.0,
+        "share_supported": 0.3333333333333333,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 3,
+        "k": 2,
+        "possible_contexts": 81,
+        "observed_contexts": 80,
+        "transitions": 751,
+        "min": 0,
+        "median": 8.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.9753086419753086
+      },
+      {
+        "s": 3,
+        "k": 3,
+        "possible_contexts": 729,
+        "observed_contexts": 406,
+        "transitions": 750,
+        "min": 0,
+        "median": 1.0,
+        "share_supported": 0.0,
+        "share_unsupported": 1.0
+      }
+    ]
+  },
+  "leakage_check": {
+    "cut": "2016-06-30",
+    "by_configuration": {
+      "D": {
+        "compared": 175,
+        "differences": 0
+      },
+      "E": {
+        "compared": 175,
+        "differences": 0
+      },
+      "F": {
+        "compared": 879,
+        "differences": 0
+      }
+    },
+    "differences": 0
+  },
+  "results": {
+    "D": {
+      "config_hash": "17695d3b06c6baea4e9d6108b7f0b2877cd39ebd9d3a27d09aa0dc2b4e60f3b5",
+      "config": {
+        "name": "D: weekly, 2 ETFs, s = 2 (SPY, TLT; main)",
+        "symbols": [
+          "SPY",
+          "TLT"
+        ],
+        "start": "2005-01-03",
+        "end": "2019-12-31",
+        "period": 5,
+        "categories": 2,
+        "order": 1,
+        "boundary_method": "quantile",
+        "thresholds": null,
+        "n_min": 100,
+        "n_floor": 30,
+        "estimator": "mean",
+        "shrinkage_tau": null,
+        "gross": 1.0,
+        "cap": null,
+        "risk_free": 0.0,
+        "fee_bps": 5.0,
+        "slippage_bps": 5.0,
+        "band_points": 2.0,
+        "budget": 100000.0,
+        "first_test_year": 2013,
+        "holdout_start_year": 2020,
+        "holdout_end_year": 2025,
+        "bootstrap_block": 21,
+        "bootstrap_resamples": 2000,
+        "seed": 20261224,
+        "snapshot_id": "snap-20261227T124443731615Z-27441898f0"
+      },
+      "data": {
+        "first_session": "2005-01-03",
+        "last_session": "2019-12-31",
+        "sessions": 3775,
+        "excluded_sessions": 0,
+        "quality": {
+          "adjustment_summary": [
+            {
+              "symbol": "SPY",
+              "issues": 1,
+              "median_bps": 0.01265727838539732,
+              "max_bps": 0.01265727838539732,
+              "max_date": "2005-06-30"
+            },
+            {
+              "symbol": "TLT",
+              "issues": 61,
+              "median_bps": 0.011932750174636908,
+              "max_bps": 0.018520174980274362,
+              "max_date": "2007-08-09"
+            }
+          ],
+          "duplicates": [],
+          "non_positive": [],
+          "missing": [],
+          "inconsistent_adjustment": [
+            {
+              "symbol": "SPY",
+              "date": "2005-06-30",
+              "kind": "decrease",
+              "size_bps": 0.01265727838539732
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-03-22",
+              "kind": "decrease",
+              "size_bps": 0.012859321670832813
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-05-04",
+              "kind": "decrease",
+              "size_bps": 0.01249659826285665
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-16",
+              "kind": "decrease",
+              "size_bps": 0.010485478337818321
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-11-25",
+              "kind": "decrease",
+              "size_bps": 0.01336825991016255
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-06",
+              "kind": "decrease",
+              "size_bps": 0.01203654303338908
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-04-17",
+              "kind": "decrease",
+              "size_bps": 0.01529457484106267
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-07-24",
+              "kind": "decrease",
+              "size_bps": 0.01200941642465203
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-03",
+              "kind": "decrease",
+              "size_bps": 0.01009548033281682
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-05",
+              "kind": "decrease",
+              "size_bps": 0.013027019686306929
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-04-10",
+              "kind": "decrease",
+              "size_bps": 0.01175718224888378
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-06-26",
+              "kind": "decrease",
+              "size_bps": 0.014445521724359978
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-07-05",
+              "kind": "decrease",
+              "size_bps": 0.01407665211061726
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-08-03",
+              "kind": "decrease",
+              "size_bps": 0.011283479486312586
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-08-09",
+              "kind": "decrease",
+              "size_bps": 0.018520174980274362
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-09-26",
+              "kind": "decrease",
+              "size_bps": 0.015100499788367472
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-10-08",
+              "kind": "decrease",
+              "size_bps": 0.01200563824355072
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-11-28",
+              "kind": "decrease",
+              "size_bps": 0.013689560907081955
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-02-19",
+              "kind": "decrease",
+              "size_bps": 0.011932750174636908
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-03-04",
+              "kind": "decrease",
+              "size_bps": 0.012095169559245278
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-04-23",
+              "kind": "decrease",
+              "size_bps": 0.010761852103913228
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-07-28",
+              "kind": "decrease",
+              "size_bps": 0.011297886380878808
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-15",
+              "kind": "decrease",
+              "size_bps": 0.011566842497146013
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-10-10",
+              "kind": "decrease",
+              "size_bps": 0.012694693555248548
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-11-06",
+              "kind": "decrease",
+              "size_bps": 0.010369504029883458
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-02-09",
+              "kind": "decrease",
+              "size_bps": 0.012125263554318977
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-04-06",
+              "kind": "decrease",
+              "size_bps": 0.010054181009966356
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-05-21",
+              "kind": "decrease",
+              "size_bps": 0.01245376850422808
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-07-21",
+              "kind": "decrease",
+              "size_bps": 0.01280579730700282
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-08-06",
+              "kind": "decrease",
+              "size_bps": 0.01021682965895998
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-08-20",
+              "kind": "decrease",
+              "size_bps": 0.011053319286524754
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-09-08",
+              "kind": "decrease",
+              "size_bps": 0.011639709409649868
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-09-14",
+              "kind": "decrease",
+              "size_bps": 0.018232809176899067
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-10-22",
+              "kind": "decrease",
+              "size_bps": 0.01056772329866007
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-12-03",
+              "kind": "decrease",
+              "size_bps": 0.010208271766787291
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-02-22",
+              "kind": "decrease",
+              "size_bps": 0.01073308446342125
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-03-26",
+              "kind": "decrease",
+              "size_bps": 0.013663106829264748
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-13",
+              "kind": "decrease",
+              "size_bps": 0.015297037917472167
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-21",
+              "kind": "decrease",
+              "size_bps": 0.011205438639194654
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-11",
+              "kind": "decrease",
+              "size_bps": 0.016144096501857774
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-19",
+              "kind": "decrease",
+              "size_bps": 0.013056732874883181
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-08-23",
+              "kind": "decrease",
+              "size_bps": 0.010405156697368412
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-08",
+              "kind": "decrease",
+              "size_bps": 0.01565965542460468
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-14",
+              "kind": "decrease",
+              "size_bps": 0.011841983197369288
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-01-20",
+              "kind": "decrease",
+              "size_bps": 0.011986361351246089
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-01-31",
+              "kind": "decrease",
+              "size_bps": 0.010062468264182556
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-03-07",
+              "kind": "decrease",
+              "size_bps": 0.012750964875074544
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-03-22",
+              "kind": "decrease",
+              "size_bps": 0.011583898016365168
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-04-04",
+              "kind": "decrease",
+              "size_bps": 0.010650360440234152
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-21",
+              "kind": "decrease",
+              "size_bps": 0.011446591758890179
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-30",
+              "kind": "decrease",
+              "size_bps": 0.010995622384823989
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-08",
+              "kind": "decrease",
+              "size_bps": 0.010893044212201275
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-15",
+              "kind": "decrease",
+              "size_bps": 0.013110139841510104
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-08-15",
+              "kind": "decrease",
+              "size_bps": 0.01301767539096943
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-11-22",
+              "kind": "decrease",
+              "size_bps": 0.011617076999259623
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-04-30",
+              "kind": "decrease",
+              "size_bps": 0.0107978686758603
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-11-21",
+              "kind": "decrease",
+              "size_bps": 0.010214170473865636
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-08-07",
+              "kind": "decrease",
+              "size_bps": 0.010531548649828082
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-09-10",
+              "kind": "decrease",
+              "size_bps": 0.01363961348976872
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-10-06",
+              "kind": "decrease",
+              "size_bps": 0.010942095615140701
+            },
+            {
+              "symbol": "TLT",
+              "date": "2015-06-10",
+              "kind": "decrease",
+              "size_bps": 0.012183774774632283
+            },
+            {
+              "symbol": "TLT",
+              "date": "2018-05-16",
+              "kind": "decrease",
+              "size_bps": 0.010026575757438039
+            }
+          ],
+          "excluded_sessions": [],
+          "effective_start": "2005-01-03",
+          "effective_end": "2019-12-31",
+          "issue_count": 62
+        }
+      },
+      "folds": [
+        {
+          "fold": "fold 1",
+          "year": 2013,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2012-12-18",
+          "train_decisions": 400,
+          "purged": [
+            "2012-12-26"
+          ],
+          "test_first": "2013-01-03",
+          "test_last": "2013-12-31",
+          "test_decisions": 51,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 2",
+          "year": 2014,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2013-12-16",
+          "train_decisions": 450,
+          "purged": [
+            "2013-12-23",
+            "2013-12-31"
+          ],
+          "test_first": "2014-01-08",
+          "test_last": "2014-12-29",
+          "test_decisions": 50,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 3",
+          "year": 2015,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2014-12-19",
+          "train_decisions": 501,
+          "purged": [
+            "2014-12-29"
+          ],
+          "test_first": "2015-01-06",
+          "test_last": "2015-12-24",
+          "test_decisions": 50,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 4",
+          "year": 2016,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2015-12-17",
+          "train_decisions": 551,
+          "purged": [
+            "2015-12-24"
+          ],
+          "test_first": "2016-01-04",
+          "test_last": "2016-12-29",
+          "test_decisions": 51,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 5",
+          "year": 2017,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2016-12-21",
+          "train_decisions": 602,
+          "purged": [
+            "2016-12-29"
+          ],
+          "test_first": "2017-01-06",
+          "test_last": "2017-12-27",
+          "test_decisions": 50,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 6",
+          "year": 2018,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2017-12-19",
+          "train_decisions": 652,
+          "purged": [
+            "2017-12-27"
+          ],
+          "test_first": "2018-01-04",
+          "test_last": "2018-12-26",
+          "test_decisions": 50,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 7",
+          "year": 2019,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2018-12-18",
+          "train_decisions": 702,
+          "purged": [
+            "2018-12-26"
+          ],
+          "test_first": "2019-01-03",
+          "test_last": "2019-12-16",
+          "test_decisions": 49,
+          "unsettled_decisions": [
+            "2019-12-23",
+            "2019-12-31"
+          ]
+        }
+      ],
+      "support": {
+        "fold 1": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 71,
+          "support_p10": 71.0,
+          "support_median": 99.5,
+          "share_contexts_below_n_min": 0.5,
+          "share_decisions_low_support": 0.49019607843137253,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9384543826025638,
+          "entropy_max_bits": 2.0
+        },
+        "fold 2": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 83,
+          "support_p10": 83.0,
+          "support_median": 112.0,
+          "share_contexts_below_n_min": 0.5,
+          "share_decisions_low_support": 0.2,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.953197172543056,
+          "entropy_max_bits": 2.0
+        },
+        "fold 3": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 88,
+          "support_p10": 88.0,
+          "support_median": 124.5,
+          "share_contexts_below_n_min": 0.5,
+          "share_decisions_low_support": 0.38,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9369668755690408,
+          "entropy_max_bits": 2.0
+        },
+        "fold 4": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 96,
+          "support_p10": 96.6,
+          "support_median": 137.5,
+          "share_contexts_below_n_min": 0.5,
+          "share_decisions_low_support": 0.49019607843137253,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9374979607681095,
+          "entropy_max_bits": 2.0
+        },
+        "fold 5": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 109,
+          "support_p10": 109.3,
+          "support_median": 150.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9471131164854811,
+          "entropy_max_bits": 2.0
+        },
+        "fold 6": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 121,
+          "support_p10": 121.0,
+          "support_median": 162.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9515629023634626,
+          "entropy_max_bits": 2.0
+        },
+        "fold 7": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 129,
+          "support_p10": 129.0,
+          "support_median": 175.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9487499032694515,
+          "entropy_max_bits": 2.0
+        }
+      },
+      "support_all_test_decisions": {
+        "observed_contexts": 4,
+        "possible_contexts": 4,
+        "support_min": 129,
+        "support_p10": 129.0,
+        "support_median": 175.5,
+        "share_contexts_below_n_min": 0.0,
+        "share_decisions_low_support": 0.22507122507122507,
+        "share_decisions_unsupported": 0.0,
+        "backoff_events": 0,
+        "entropy_bits": 1.9487499032694515,
+        "entropy_max_bits": 2.0
+      },
+      "last_fold_chain": {
+        "fold": "fold 7",
+        "pi": {
+          "LL": 0.18376068376068377,
+          "LH": 0.3162393162393162,
+          "HL": 0.3162393162393162,
+          "HH": 0.18376068376068377
+        },
+        "contexts": [
+          {
+            "context": "LH",
+            "n_c": 222,
+            "p": {
+              "LL": 0.13513513513513514,
+              "LH": 0.34234234234234234,
+              "HL": 0.3108108108108108,
+              "HH": 0.21171171171171171
+            }
+          },
+          {
+            "context": "HL",
+            "n_c": 222,
+            "p": {
+              "LL": 0.1891891891891892,
+              "LH": 0.30180180180180183,
+              "HL": 0.34684684684684686,
+              "HH": 0.16216216216216217
+            }
+          },
+          {
+            "context": "HH",
+            "n_c": 129,
+            "p": {
+              "LL": 0.21705426356589147,
+              "LH": 0.32558139534883723,
+              "HL": 0.31007751937984496,
+              "HH": 0.14728682170542637
+            }
+          },
+          {
+            "context": "LL",
+            "n_c": 129,
+            "p": {
+              "LL": 0.2248062015503876,
+              "LH": 0.2868217054263566,
+              "HL": 0.27906976744186046,
+              "HH": 0.20930232558139536
+            }
+          }
+        ],
+        "representative_returns": {
+          "LL": [
+            -0.010991799463383738,
+            -0.011369146947320606
+          ],
+          "LH": [
+            -0.016296793865032373,
+            0.017195141670788398
+          ],
+          "HL": [
+            0.018951174849723404,
+            -0.012952844966673068
+          ],
+          "HH": [
+            0.015855298821546883,
+            0.011013393261220101
+          ]
+        },
+        "boundaries": {
+          "SPY": [
+            0.003391944421100801
+          ],
+          "TLT": [
+            0.0014601064245475248
+          ]
+        }
+      },
+      "chi_square": {
+        "overall": {
+          "statistic": 10.022819473618299,
+          "df": 9,
+          "p_value": 0.34864100561669686,
+          "transitions": 702,
+          "min_expected": 23.705128205128204,
+          "share_expected_below_5": 0.0
+        },
+        "contexts": [
+          {
+            "context": "LL",
+            "n_c": 129,
+            "statistic": 2.557233274377675,
+            "df": 3,
+            "p_value": 0.4650364813699416,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "LH",
+            "n_c": 222,
+            "statistic": 4.299310309681146,
+            "df": 3,
+            "p_value": 0.23090521776145284,
+            "p_value_holm": 0.9236208710458114
+          },
+          {
+            "context": "HL",
+            "n_c": 222,
+            "statistic": 1.4031460750505378,
+            "df": 3,
+            "p_value": 0.704797439662518,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "HH",
+            "n_c": 129,
+            "statistic": 1.7631298145089382,
+            "df": 3,
+            "p_value": 0.6229909758417358,
+            "p_value_holm": 1.0
+          }
+        ],
+        "fold": "fold 7"
+      },
+      "strategies": {
+        "markov": {
+          "name": "Joint-state Markov strategy",
+          "periods": 351,
+          "total_return": 0.7888598426978968,
+          "annual_return": 0.08709467470690235,
+          "annual_volatility": 0.07007172000387608,
+          "sharpe": 1.2277866505635746,
+          "max_drawdown": -0.07852857781278333,
+          "turnover_total": 57.115770105933024,
+          "turnover_per_year": 8.201238784441665,
+          "total_costs": 7206.17,
+          "final_equity": 178885.9842697896,
+          "before_costs": {
+            "total_return": 0.8940401050298112,
+            "annual_return": 0.09604968071717379,
+            "sharpe": 1.344334752439993
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.41595441595441596,
+            "wins": 146,
+            "periods": 351,
+            "p_value": 0.0019209960764497715
+          }
+        },
+        "B1": {
+          "name": "B1 buy-and-hold SPY",
+          "periods": 351,
+          "total_return": 1.525272775601223,
+          "annual_return": 0.1422662502116061,
+          "annual_volatility": 0.1150944775740651,
+          "sharpe": 1.2150097151972805,
+          "max_drawdown": -0.1647441181227327,
+          "turnover_total": 0.999,
+          "turnover_per_year": 0.14344615384615383,
+          "total_costs": 99.9,
+          "final_equity": 252527.27756012193,
+          "before_costs": {
+            "total_return": 1.5277995751763993,
+            "annual_return": 0.1424302968213016,
+            "sharpe": 1.216211363806762
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.0,
+            "wins": 0,
+            "periods": 351,
+            "p_value": null
+          }
+        },
+        "B2": {
+          "name": "B2 equal weight 1/N",
+          "periods": 351,
+          "total_return": 0.9267278501843113,
+          "annual_return": 0.09874594329401942,
+          "annual_volatility": 0.06896417825422539,
+          "sharpe": 1.4012461354098111,
+          "max_drawdown": -0.0743246433475856,
+          "turnover_total": 2.228250165690453,
+          "turnover_per_year": 0.3199538699452958,
+          "total_costs": 274.9,
+          "final_equity": 192672.78501843134,
+          "before_costs": {
+            "total_return": 0.9310288024826134,
+            "annual_return": 0.09909778733784425,
+            "sharpe": 1.4056422618240145
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.41595441595441596,
+            "wins": 146,
+            "periods": 351,
+            "p_value": 0.0019209960764497715
+          }
+        },
+        "B3": {
+          "name": "B3 optimizer without states (ablation)",
+          "periods": 351,
+          "total_return": 0.8363778707785299,
+          "annual_return": 0.09119468806767772,
+          "annual_volatility": 0.06967107447863745,
+          "sharpe": 1.2885597169271035,
+          "max_drawdown": -0.07910920370089025,
+          "turnover_total": 2.102003404678656,
+          "turnover_per_year": 0.3018261299025763,
+          "total_costs": 245.52,
+          "final_equity": 183637.78707785296,
+          "before_costs": {
+            "total_return": 0.8402444872283694,
+            "annual_return": 0.0915243004162849,
+            "sharpe": 1.2926935148509322
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.41595441595441596,
+            "wins": 146,
+            "periods": 351,
+            "p_value": 0.0019209960764497715
+          }
+        },
+        "B4": {
+          "name": "B4 separate chains per asset",
+          "periods": 351,
+          "total_return": 0.801908529244707,
+          "annual_return": 0.08822976063087595,
+          "annual_volatility": 0.06917269948228973,
+          "sharpe": 1.2579456782725917,
+          "max_drawdown": -0.0715614996423406,
+          "turnover_total": 41.247667418535045,
+          "turnover_per_year": 5.922741988302468,
+          "total_costs": 5364.81,
+          "final_equity": 180190.85292447064,
+          "before_costs": {
+            "total_return": 0.8778112433627947,
+            "annual_return": 0.09469620166467396,
+            "sharpe": 1.3421749256864823
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.41595441595441596,
+            "wins": 146,
+            "periods": 351,
+            "p_value": 0.0019209960764497715
+          }
+        },
+        "B5": {
+          "name": "B5 placebo (shuffled training days)",
+          "periods": 351,
+          "total_return": 0.6763664162233101,
+          "annual_return": 0.07700341468483729,
+          "annual_volatility": 0.07398735747094795,
+          "sharpe": 1.040427734861404,
+          "max_drawdown": -0.091715167530388,
+          "turnover_total": 87.52482627284363,
+          "turnover_per_year": 12.567667362254468,
+          "total_costs": 11099.69,
+          "final_equity": 167636.64162233094,
+          "before_costs": {
+            "total_return": 0.8297639081562707,
+            "annual_return": 0.09062949592876413,
+            "sharpe": 1.2092821405579532
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.4017094017094017,
+            "wins": 141,
+            "periods": 351,
+            "p_value": 0.0002724197192737469
+          }
+        }
+      },
+      "forecast_quality": {
+        "decisions_scored": 351,
+        "reference": "order-0 distribution of each fold's training data",
+        "brier_reference": 0.7398541489122126,
+        "markov": {
+          "brier": 0.7416415202811871,
+          "bss": -0.002415842867952378,
+          "log_score": -1.3694205372038113
+        },
+        "B4": {
+          "brier": 0.7513867493663283,
+          "bss": -0.015587667476180123,
+          "log_score": -1.3890410256252164
+        },
+        "B5": {
+          "brier": 0.7466237861544575,
+          "bss": -0.00914996185693906,
+          "log_score": -1.3858725168194703
+        },
+        "persistence": {
+          "brier": 1.4985754985754987,
+          "bss": -1.0255012434259014
+        }
+      },
+      "diagnostics": {
+        "label": "Development-period diagnostics on the training folds. The hypotheses H1-H5 are evaluated once on the locked holdout (SRS Table 7); these numbers are not those results.",
+        "sharpe_markov_ci": [
+          0.41883272172054764,
+          1.9929748757041237
+        ],
+        "sharpe_difference_vs_B1": {
+          "estimate": 0.012776935366294095,
+          "ci95": [
+            -0.7048221429799877,
+            0.8430853360967525
+          ]
+        },
+        "sharpe_difference_vs_B2": {
+          "estimate": -0.17345948484623652,
+          "ci95": [
+            -0.3226475620122668,
+            -0.008266419778230833
+          ]
+        },
+        "sharpe_difference_vs_B3": {
+          "estimate": -0.06077306636352886,
+          "ci95": [
+            -0.19204224260398642,
+            0.0445159124682674
+          ]
+        },
+        "sharpe_difference_vs_B4": {
+          "estimate": -0.030159027709017128,
+          "ci95": [
+            -0.1247264563524402,
+            0.05823183045474423
+          ]
+        },
+        "sharpe_difference_vs_B5": {
+          "estimate": 0.18735891570217067,
+          "ci95": [
+            -0.03661159198227311,
+            0.4864388840416087
+          ]
+        },
+        "bss_markov": {
+          "estimate": -0.002415842867952378,
+          "ci95": [
+            -0.010584242306947971,
+            0.006643519008186438
+          ]
+        },
+        "bss_B4": {
+          "estimate": -0.015587667476180123,
+          "ci95": [
+            -0.037509272505181615,
+            0.004434608603125144
+          ]
+        },
+        "bss_B5": {
+          "estimate": -0.00914996185693906,
+          "ci95": [
+            -0.018224675810810678,
+            0.0009767495023263158
+          ]
+        }
+      },
+      "holdout": {
+        "evaluated": false,
+        "reserved_years_evaluated": [],
+        "record": null,
+        "configurations_evaluated": 6,
+        "not_at_end": false
+      },
+      "runtime_seconds": 0.856181590999995
+    },
+    "E": {
+      "config_hash": "7910b6c8155456f4be80d12cb367afa522ff269806497d01cc87ffd61ef2d755",
+      "config": {
+        "name": "E: weekly, 3 ETFs, s = 2 (SPY, TLT, GLD)",
+        "symbols": [
+          "SPY",
+          "TLT",
+          "GLD"
+        ],
+        "start": "2005-01-03",
+        "end": "2019-12-31",
+        "period": 5,
+        "categories": 2,
+        "order": 1,
+        "boundary_method": "quantile",
+        "thresholds": null,
+        "n_min": 100,
+        "n_floor": 30,
+        "estimator": "mean",
+        "shrinkage_tau": null,
+        "gross": 1.0,
+        "cap": null,
+        "risk_free": 0.0,
+        "fee_bps": 5.0,
+        "slippage_bps": 5.0,
+        "band_points": 2.0,
+        "budget": 100000.0,
+        "first_test_year": 2013,
+        "holdout_start_year": 2020,
+        "holdout_end_year": 2025,
+        "bootstrap_block": 21,
+        "bootstrap_resamples": 2000,
+        "seed": 20261224,
+        "snapshot_id": "snap-20261227T124443731615Z-27441898f0"
+      },
+      "data": {
+        "first_session": "2005-01-03",
+        "last_session": "2019-12-31",
+        "sessions": 3775,
+        "excluded_sessions": 0,
+        "quality": {
+          "adjustment_summary": [
+            {
+              "symbol": "SPY",
+              "issues": 1,
+              "median_bps": 0.01265727838539732,
+              "max_bps": 0.01265727838539732,
+              "max_date": "2005-06-30"
+            },
+            {
+              "symbol": "TLT",
+              "issues": 61,
+              "median_bps": 0.011932750174636908,
+              "max_bps": 0.018520174980274362,
+              "max_date": "2007-08-09"
+            }
+          ],
+          "duplicates": [],
+          "non_positive": [],
+          "missing": [],
+          "inconsistent_adjustment": [
+            {
+              "symbol": "SPY",
+              "date": "2005-06-30",
+              "kind": "decrease",
+              "size_bps": 0.01265727838539732
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-03-22",
+              "kind": "decrease",
+              "size_bps": 0.012859321670832813
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-05-04",
+              "kind": "decrease",
+              "size_bps": 0.01249659826285665
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-16",
+              "kind": "decrease",
+              "size_bps": 0.010485478337818321
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-11-25",
+              "kind": "decrease",
+              "size_bps": 0.01336825991016255
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-06",
+              "kind": "decrease",
+              "size_bps": 0.01203654303338908
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-04-17",
+              "kind": "decrease",
+              "size_bps": 0.01529457484106267
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-07-24",
+              "kind": "decrease",
+              "size_bps": 0.01200941642465203
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-03",
+              "kind": "decrease",
+              "size_bps": 0.01009548033281682
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-05",
+              "kind": "decrease",
+              "size_bps": 0.013027019686306929
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-04-10",
+              "kind": "decrease",
+              "size_bps": 0.01175718224888378
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-06-26",
+              "kind": "decrease",
+              "size_bps": 0.014445521724359978
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-07-05",
+              "kind": "decrease",
+              "size_bps": 0.01407665211061726
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-08-03",
+              "kind": "decrease",
+              "size_bps": 0.011283479486312586
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-08-09",
+              "kind": "decrease",
+              "size_bps": 0.018520174980274362
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-09-26",
+              "kind": "decrease",
+              "size_bps": 0.015100499788367472
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-10-08",
+              "kind": "decrease",
+              "size_bps": 0.01200563824355072
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-11-28",
+              "kind": "decrease",
+              "size_bps": 0.013689560907081955
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-02-19",
+              "kind": "decrease",
+              "size_bps": 0.011932750174636908
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-03-04",
+              "kind": "decrease",
+              "size_bps": 0.012095169559245278
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-04-23",
+              "kind": "decrease",
+              "size_bps": 0.010761852103913228
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-07-28",
+              "kind": "decrease",
+              "size_bps": 0.011297886380878808
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-15",
+              "kind": "decrease",
+              "size_bps": 0.011566842497146013
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-10-10",
+              "kind": "decrease",
+              "size_bps": 0.012694693555248548
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-11-06",
+              "kind": "decrease",
+              "size_bps": 0.010369504029883458
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-02-09",
+              "kind": "decrease",
+              "size_bps": 0.012125263554318977
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-04-06",
+              "kind": "decrease",
+              "size_bps": 0.010054181009966356
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-05-21",
+              "kind": "decrease",
+              "size_bps": 0.01245376850422808
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-07-21",
+              "kind": "decrease",
+              "size_bps": 0.01280579730700282
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-08-06",
+              "kind": "decrease",
+              "size_bps": 0.01021682965895998
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-08-20",
+              "kind": "decrease",
+              "size_bps": 0.011053319286524754
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-09-08",
+              "kind": "decrease",
+              "size_bps": 0.011639709409649868
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-09-14",
+              "kind": "decrease",
+              "size_bps": 0.018232809176899067
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-10-22",
+              "kind": "decrease",
+              "size_bps": 0.01056772329866007
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-12-03",
+              "kind": "decrease",
+              "size_bps": 0.010208271766787291
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-02-22",
+              "kind": "decrease",
+              "size_bps": 0.01073308446342125
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-03-26",
+              "kind": "decrease",
+              "size_bps": 0.013663106829264748
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-13",
+              "kind": "decrease",
+              "size_bps": 0.015297037917472167
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-21",
+              "kind": "decrease",
+              "size_bps": 0.011205438639194654
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-11",
+              "kind": "decrease",
+              "size_bps": 0.016144096501857774
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-19",
+              "kind": "decrease",
+              "size_bps": 0.013056732874883181
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-08-23",
+              "kind": "decrease",
+              "size_bps": 0.010405156697368412
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-08",
+              "kind": "decrease",
+              "size_bps": 0.01565965542460468
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-14",
+              "kind": "decrease",
+              "size_bps": 0.011841983197369288
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-01-20",
+              "kind": "decrease",
+              "size_bps": 0.011986361351246089
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-01-31",
+              "kind": "decrease",
+              "size_bps": 0.010062468264182556
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-03-07",
+              "kind": "decrease",
+              "size_bps": 0.012750964875074544
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-03-22",
+              "kind": "decrease",
+              "size_bps": 0.011583898016365168
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-04-04",
+              "kind": "decrease",
+              "size_bps": 0.010650360440234152
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-21",
+              "kind": "decrease",
+              "size_bps": 0.011446591758890179
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-30",
+              "kind": "decrease",
+              "size_bps": 0.010995622384823989
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-08",
+              "kind": "decrease",
+              "size_bps": 0.010893044212201275
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-15",
+              "kind": "decrease",
+              "size_bps": 0.013110139841510104
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-08-15",
+              "kind": "decrease",
+              "size_bps": 0.01301767539096943
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-11-22",
+              "kind": "decrease",
+              "size_bps": 0.011617076999259623
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-04-30",
+              "kind": "decrease",
+              "size_bps": 0.0107978686758603
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-11-21",
+              "kind": "decrease",
+              "size_bps": 0.010214170473865636
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-08-07",
+              "kind": "decrease",
+              "size_bps": 0.010531548649828082
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-09-10",
+              "kind": "decrease",
+              "size_bps": 0.01363961348976872
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-10-06",
+              "kind": "decrease",
+              "size_bps": 0.010942095615140701
+            },
+            {
+              "symbol": "TLT",
+              "date": "2015-06-10",
+              "kind": "decrease",
+              "size_bps": 0.012183774774632283
+            },
+            {
+              "symbol": "TLT",
+              "date": "2018-05-16",
+              "kind": "decrease",
+              "size_bps": 0.010026575757438039
+            }
+          ],
+          "excluded_sessions": [],
+          "effective_start": "2005-01-03",
+          "effective_end": "2019-12-31",
+          "issue_count": 62
+        }
+      },
+      "folds": [
+        {
+          "fold": "fold 1",
+          "year": 2013,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2012-12-18",
+          "train_decisions": 400,
+          "purged": [
+            "2012-12-26"
+          ],
+          "test_first": "2013-01-03",
+          "test_last": "2013-12-31",
+          "test_decisions": 51,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 2",
+          "year": 2014,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2013-12-16",
+          "train_decisions": 450,
+          "purged": [
+            "2013-12-23",
+            "2013-12-31"
+          ],
+          "test_first": "2014-01-08",
+          "test_last": "2014-12-29",
+          "test_decisions": 50,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 3",
+          "year": 2015,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2014-12-19",
+          "train_decisions": 501,
+          "purged": [
+            "2014-12-29"
+          ],
+          "test_first": "2015-01-06",
+          "test_last": "2015-12-24",
+          "test_decisions": 50,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 4",
+          "year": 2016,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2015-12-17",
+          "train_decisions": 551,
+          "purged": [
+            "2015-12-24"
+          ],
+          "test_first": "2016-01-04",
+          "test_last": "2016-12-29",
+          "test_decisions": 51,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 5",
+          "year": 2017,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2016-12-21",
+          "train_decisions": 602,
+          "purged": [
+            "2016-12-29"
+          ],
+          "test_first": "2017-01-06",
+          "test_last": "2017-12-27",
+          "test_decisions": 50,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 6",
+          "year": 2018,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2017-12-19",
+          "train_decisions": 652,
+          "purged": [
+            "2017-12-27"
+          ],
+          "test_first": "2018-01-04",
+          "test_last": "2018-12-26",
+          "test_decisions": 50,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 7",
+          "year": 2019,
+          "use": "model selection",
+          "train_first": "2005-01-14",
+          "train_last": "2018-12-18",
+          "train_decisions": 702,
+          "purged": [
+            "2018-12-26"
+          ],
+          "test_first": "2019-01-03",
+          "test_last": "2019-12-16",
+          "test_decisions": 49,
+          "unsettled_decisions": [
+            "2019-12-23",
+            "2019-12-31"
+          ]
+        }
+      ],
+      "support": {
+        "fold 1": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 25,
+          "support_p10": 29.2,
+          "support_median": 52.0,
+          "share_contexts_below_n_min": 1.0,
+          "share_decisions_low_support": 0.8823529411764706,
+          "share_decisions_unsupported": 0.11764705882352941,
+          "backoff_events": 6,
+          "entropy_bits": 2.922640401800826,
+          "entropy_max_bits": 3.0
+        },
+        "fold 2": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 28,
+          "support_p10": 33.6,
+          "support_median": 59.5,
+          "share_contexts_below_n_min": 1.0,
+          "share_decisions_low_support": 0.92,
+          "share_decisions_unsupported": 0.08,
+          "backoff_events": 4,
+          "entropy_bits": 2.935389739009077,
+          "entropy_max_bits": 3.0
+        },
+        "fold 3": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 32,
+          "support_p10": 35.5,
+          "support_median": 67.5,
+          "share_contexts_below_n_min": 1.0,
+          "share_decisions_low_support": 1.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.924806010044622,
+          "entropy_max_bits": 3.0
+        },
+        "fold 4": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 36,
+          "support_p10": 38.1,
+          "support_median": 74.5,
+          "share_contexts_below_n_min": 1.0,
+          "share_decisions_low_support": 1.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.9231896789475993,
+          "entropy_max_bits": 3.0
+        },
+        "fold 5": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 42,
+          "support_p10": 44.1,
+          "support_median": 80.5,
+          "share_contexts_below_n_min": 1.0,
+          "share_decisions_low_support": 1.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.936343533894144,
+          "entropy_max_bits": 3.0
+        },
+        "fold 6": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 45,
+          "support_p10": 46.4,
+          "support_median": 87.5,
+          "share_contexts_below_n_min": 0.625,
+          "share_decisions_low_support": 0.48,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.9358148981646384,
+          "entropy_max_bits": 3.0
+        },
+        "fold 7": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 46,
+          "support_p10": 46.7,
+          "support_median": 96.0,
+          "share_contexts_below_n_min": 0.5,
+          "share_decisions_low_support": 0.3673469387755102,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.9277165406753376,
+          "entropy_max_bits": 3.0
+        }
+      },
+      "support_all_test_decisions": {
+        "observed_contexts": 8,
+        "possible_contexts": 8,
+        "support_min": 46,
+        "support_p10": 46.7,
+        "support_median": 96.0,
+        "share_contexts_below_n_min": 0.5,
+        "share_decisions_low_support": 0.8091168091168092,
+        "share_decisions_unsupported": 0.02849002849002849,
+        "backoff_events": 10,
+        "entropy_bits": 2.9277165406753376,
+        "entropy_max_bits": 3.0
+      },
+      "last_fold_chain": {
+        "fold": "fold 7",
+        "pi": {
+          "LLL": 0.1168091168091168,
+          "LLH": 0.06695156695156695,
+          "LHL": 0.15669515669515668,
+          "LHH": 0.15954415954415954,
+          "HLL": 0.16096866096866097,
+          "HLH": 0.15527065527065528,
+          "HHL": 0.06552706552706553,
+          "HHH": 0.11823361823361823
+        },
+        "contexts": [
+          {
+            "context": "HLL",
+            "n_c": 113,
+            "p": {
+              "LLL": 0.13274336283185842,
+              "LLH": 0.08849557522123894,
+              "LHL": 0.1504424778761062,
+              "LHH": 0.1415929203539823,
+              "HLL": 0.20353982300884957,
+              "HLH": 0.09734513274336283,
+              "HHL": 0.07079646017699115,
+              "HHH": 0.11504424778761062
+            }
+          },
+          {
+            "context": "LHL",
+            "n_c": 111,
+            "p": {
+              "LLL": 0.0990990990990991,
+              "LLH": 0.02702702702702703,
+              "LHL": 0.18018018018018017,
+              "LHH": 0.2072072072072072,
+              "HLL": 0.12612612612612611,
+              "HLH": 0.16216216216216217,
+              "HHL": 0.036036036036036036,
+              "HHH": 0.16216216216216217
+            }
+          },
+          {
+            "context": "LHH",
+            "n_c": 111,
+            "p": {
+              "LLL": 0.0990990990990991,
+              "LLH": 0.04504504504504504,
+              "LHL": 0.12612612612612611,
+              "LHH": 0.17117117117117117,
+              "HLL": 0.15315315315315314,
+              "HLH": 0.18018018018018017,
+              "HHL": 0.10810810810810811,
+              "HHH": 0.11711711711711711
+            }
+          },
+          {
+            "context": "HLH",
+            "n_c": 109,
+            "p": {
+              "LLL": 0.11926605504587157,
+              "LLH": 0.03669724770642202,
+              "LHL": 0.1651376146788991,
+              "LHH": 0.14678899082568808,
+              "HLL": 0.1651376146788991,
+              "HLH": 0.22935779816513763,
+              "HHL": 0.045871559633027525,
+              "HHH": 0.09174311926605505
+            }
+          },
+          {
+            "context": "HHH",
+            "n_c": 83,
+            "p": {
+              "LLL": 0.14457831325301204,
+              "LLH": 0.0963855421686747,
+              "LHL": 0.1686746987951807,
+              "LHH": 0.12048192771084337,
+              "HLL": 0.14457831325301204,
+              "HLH": 0.18072289156626506,
+              "HHL": 0.0963855421686747,
+              "HHH": 0.04819277108433735
+            }
+          },
+          {
+            "context": "LLL",
+            "n_c": 82,
+            "p": {
+              "LLL": 0.10975609756097561,
+              "LLH": 0.0975609756097561,
+              "LHL": 0.10975609756097561,
+              "LHH": 0.14634146341463414,
+              "HLL": 0.18292682926829268,
+              "HLH": 0.10975609756097561,
+              "HHL": 0.04878048780487805,
+              "HHH": 0.1951219512195122
+            }
+          },
+          {
+            "context": "LLH",
+            "n_c": 47,
+            "p": {
+              "LLL": 0.10638297872340426,
+              "LLH": 0.14893617021276595,
+              "LHL": 0.19148936170212766,
+              "LHH": 0.14893617021276595,
+              "HLL": 0.1276595744680851,
+              "HLH": 0.1276595744680851,
+              "HHL": 0.06382978723404255,
+              "HHH": 0.0851063829787234
+            }
+          },
+          {
+            "context": "HHL",
+            "n_c": 46,
+            "p": {
+              "LLL": 0.13043478260869565,
+              "LLH": 0.043478260869565216,
+              "LHL": 0.1956521739130435,
+              "LHH": 0.1956521739130435,
+              "HLL": 0.17391304347826086,
+              "HLH": 0.10869565217391304,
+              "HHL": 0.043478260869565216,
+              "HHH": 0.10869565217391304
+            }
+          }
+        ],
+        "representative_returns": {
+          "LLL": [
+            -0.008831465540492014,
+            -0.011884349716665833,
+            -0.017197309822219446
+          ],
+          "LLH": [
+            -0.01476089269055653,
+            -0.01047028254122893,
+            0.02416954337440317
+          ],
+          "LHL": [
+            -0.016418759555311056,
+            0.015298593260204838,
+            -0.019096740905277305
+          ],
+          "LHH": [
+            -0.016177006133508663,
+            0.019057823145468684,
+            0.02146003350038116
+          ],
+          "HLL": [
+            0.017803362651567626,
+            -0.012937283591517043,
+            -0.017404534847658547
+          ],
+          "HLH": [
+            0.02014110859643535,
+            -0.012968977401467841,
+            0.020459432372315844
+          ],
+          "HHL": [
+            0.013769068010480579,
+            0.009040892552904165,
+            -0.013162318507267186
+          ],
+          "HHH": [
+            0.017011523126475196,
+            0.012106586424865078,
+            0.019296533613159618
+          ]
+        },
+        "boundaries": {
+          "SPY": [
+            0.003391944421100801
+          ],
+          "TLT": [
+            0.0014601064245475248
+          ],
+          "GLD": [
+            0.0027669765671528568
+          ]
+        }
+      },
+      "chi_square": {
+        "overall": {
+          "statistic": 50.67834232772375,
+          "df": 49,
+          "p_value": 0.4071589581739814,
+          "transitions": 702,
+          "min_expected": 3.0142450142450143,
+          "share_expected_below_5": 0.0625
+        },
+        "contexts": [
+          {
+            "context": "LLL",
+            "n_c": 82,
+            "statistic": 8.215715695325176,
+            "df": 7,
+            "p_value": 0.313957340298423,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "LLH",
+            "n_c": 47,
+            "statistic": 6.151518285037708,
+            "df": 7,
+            "p_value": 0.5221731089207239,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "LHL",
+            "n_c": 111,
+            "statistic": 9.067979838754873,
+            "df": 7,
+            "p_value": 0.2478121644174404,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "LHH",
+            "n_c": 111,
+            "statistic": 5.407938086837062,
+            "df": 7,
+            "p_value": 0.6103102412192642,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "HLL",
+            "n_c": 113,
+            "statistic": 5.057176537248029,
+            "df": 7,
+            "p_value": 0.6529856961236693,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "HLH",
+            "n_c": 109,
+            "statistic": 6.811123942057899,
+            "df": 7,
+            "p_value": 0.4488071363471807,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "HHL",
+            "n_c": 46,
+            "statistic": 2.3403230469628973,
+            "df": 7,
+            "p_value": 0.9386335815097591,
+            "p_value_holm": 1.0
+          },
+          {
+            "context": "HHH",
+            "n_c": 83,
+            "statistic": 7.62656689550011,
+            "df": 7,
+            "p_value": 0.3666708761467837,
+            "p_value_holm": 1.0
+          }
+        ],
+        "fold": "fold 7"
+      },
+      "strategies": {
+        "markov": {
+          "name": "Joint-state Markov strategy",
+          "periods": 351,
+          "total_return": 0.40888004872099315,
+          "annual_return": 0.05045337857502563,
+          "annual_volatility": 0.07868547672513121,
+          "sharpe": 0.6652168482871961,
+          "max_drawdown": -0.12711669061560427,
+          "turnover_total": 192.79419337338928,
+          "turnover_per_year": 27.683268792076408,
+          "total_costs": 21617.9,
+          "final_equity": 140888.0048720993,
+          "before_costs": {
+            "total_return": 0.7086728330302723,
+            "annual_return": 0.07995941229365533,
+            "sharpe": 1.0177662830281713
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.3903133903133903,
+            "wins": 137,
+            "periods": 351,
+            "p_value": 4.666657554036061e-05
+          }
+        },
+        "B1": {
+          "name": "B1 buy-and-hold SPY",
+          "periods": 351,
+          "total_return": 1.525272775601223,
+          "annual_return": 0.1422662502116061,
+          "annual_volatility": 0.1150944775740651,
+          "sharpe": 1.2150097151972805,
+          "max_drawdown": -0.1647441181227327,
+          "turnover_total": 0.999,
+          "turnover_per_year": 0.14344615384615383,
+          "total_costs": 99.9,
+          "final_equity": 252527.27756012193,
+          "before_costs": {
+            "total_return": 1.5277995751763993,
+            "annual_return": 0.1424302968213016,
+            "sharpe": 1.216211363806762
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.0,
+            "wins": 0,
+            "periods": 351,
+            "p_value": null
+          }
+        },
+        "B2": {
+          "name": "B2 equal weight 1/N",
+          "periods": 351,
+          "total_return": 0.49112875934000266,
+          "annual_return": 0.05904641738112559,
+          "annual_volatility": 0.07184369957174355,
+          "sharpe": 0.8348425757765896,
+          "max_drawdown": -0.09849282049705244,
+          "turnover_total": 1.7521094184886463,
+          "turnover_per_year": 0.2515849421419595,
+          "total_costs": 180.89,
+          "final_equity": 149112.875934,
+          "before_costs": {
+            "total_return": 0.493742968311903,
+            "annual_return": 0.05931281955716328,
+            "sharpe": 0.8381396428403661
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.4188034188034188,
+            "wins": 147,
+            "periods": 351,
+            "p_value": 0.0027467799738851097
+          }
+        },
+        "B3": {
+          "name": "B3 optimizer without states (ablation)",
+          "periods": 351,
+          "total_return": 0.6196218006142562,
+          "annual_return": 0.07169115687650685,
+          "annual_volatility": 0.06885248366370843,
+          "sharpe": 1.0406926491997266,
+          "max_drawdown": -0.09195219629981077,
+          "turnover_total": 2.149390284213447,
+          "turnover_per_year": 0.3086303997844949,
+          "total_costs": 232.66,
+          "final_equity": 161962.18006142543,
+          "before_costs": {
+            "total_return": 0.6230952524609421,
+            "annual_return": 0.07202087457151274,
+            "sharpe": 1.0449719365547963
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.4188034188034188,
+            "wins": 147,
+            "periods": 351,
+            "p_value": 0.0027467799738851097
+          }
+        },
+        "B4": {
+          "name": "B4 separate chains per asset",
+          "periods": 351,
+          "total_return": 0.4715964041130085,
+          "annual_return": 0.05704320549823927,
+          "annual_volatility": 0.0712693138924989,
+          "sharpe": 0.814457993642777,
+          "max_drawdown": -0.10918359559276736,
+          "turnover_total": 86.37126936432679,
+          "turnover_per_year": 12.40202842154436,
+          "total_costs": 9625.75,
+          "final_equity": 147159.64041130093,
+          "before_costs": {
+            "total_return": 0.6043215902877963,
+            "annual_return": 0.07023153488320077,
+            "sharpe": 0.9875507127959626
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.42165242165242167,
+            "wins": 148,
+            "periods": 351,
+            "p_value": 0.003885022643323019
+          }
+        },
+        "B5": {
+          "name": "B5 placebo (shuffled training days)",
+          "periods": 351,
+          "total_return": 0.518217408649239,
+          "annual_return": 0.061787718961039184,
+          "annual_volatility": 0.07798962192217344,
+          "sharpe": 0.8081280776613946,
+          "max_drawdown": -0.10129759930205728,
+          "turnover_total": 200.4478735487745,
+          "turnover_per_year": 28.78225876597788,
+          "total_costs": 23082.81,
+          "final_equity": 151821.74086492366,
+          "before_costs": {
+            "total_return": 0.8553932834451243,
+            "annual_return": 0.09280998261468465,
+            "sharpe": 1.1729532010808574
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.4045584045584046,
+            "wins": 142,
+            "periods": 351,
+            "p_value": 0.00041167192542713614
+          }
+        }
+      },
+      "forecast_quality": {
+        "decisions_scored": 351,
+        "reference": "order-0 distribution of each fold's training data",
+        "brier_reference": 0.8665343133837785,
+        "markov": {
+          "brier": 0.8756985933415058,
+          "bss": -0.010575784266339205,
+          "log_score": -2.081778390326806
+        },
+        "B4": {
+          "brier": 0.876244914306503,
+          "bss": -0.011206250892483505,
+          "log_score": -2.0843790716224877
+        },
+        "B5": {
+          "brier": 0.8794583478894997,
+          "bss": -0.014914625198456877,
+          "log_score": -2.1651815431192247
+        },
+        "persistence": {
+          "brier": 1.6980056980056981,
+          "bss": -0.959536595123464
+        }
+      },
+      "diagnostics": {
+        "label": "Development-period diagnostics on the training folds. The hypotheses H1-H5 are evaluated once on the locked holdout (SRS Table 7); these numbers are not those results.",
+        "sharpe_markov_ci": [
+          -0.04266789279088492,
+          1.531926611163072
+        ],
+        "sharpe_difference_vs_B1": {
+          "estimate": -0.5497928669100844,
+          "ci95": [
+            -1.1717552502467288,
+            0.3800704573404046
+          ]
+        },
+        "sharpe_difference_vs_B2": {
+          "estimate": -0.16962572748939353,
+          "ci95": [
+            -0.4554620113744541,
+            0.2141617468560846
+          ]
+        },
+        "sharpe_difference_vs_B3": {
+          "estimate": -0.3754758009125305,
+          "ci95": [
+            -0.7108258030396987,
+            0.07022478438372426
+          ]
+        },
+        "sharpe_difference_vs_B4": {
+          "estimate": -0.14924114535558097,
+          "ci95": [
+            -0.42679906092687875,
+            0.26899794520670284
+          ]
+        },
+        "sharpe_difference_vs_B5": {
+          "estimate": -0.14291122937419853,
+          "ci95": [
+            -0.46286393369113993,
+            0.26738926285539166
+          ]
+        },
+        "bss_markov": {
+          "estimate": -0.010575784266339205,
+          "ci95": [
+            -0.01882129671300087,
+            -0.0016354963427396736
+          ]
+        },
+        "bss_B4": {
+          "estimate": -0.011206250892483505,
+          "ci95": [
+            -0.01994812589839819,
+            -0.001734097992041693
+          ]
+        },
+        "bss_B5": {
+          "estimate": -0.014914625198456877,
+          "ci95": [
+            -0.024460531863378737,
+            -0.006530764183698418
+          ]
+        }
+      },
+      "holdout": {
+        "evaluated": false,
+        "reserved_years_evaluated": [],
+        "record": null,
+        "configurations_evaluated": 6,
+        "not_at_end": false
+      },
+      "runtime_seconds": 1.014673060000007
+    },
+    "F": {
+      "config_hash": "e26f5341584afdcc1bfe92846011f54f7fe7c1ef16e9acd7bf0fc1e928d9a29a",
+      "config": {
+        "name": "F: daily, 2 ETFs, s = 2 (SPY, TLT)",
+        "symbols": [
+          "SPY",
+          "TLT"
+        ],
+        "start": "2005-01-03",
+        "end": "2019-12-31",
+        "period": 1,
+        "categories": 2,
+        "order": 1,
+        "boundary_method": "quantile",
+        "thresholds": null,
+        "n_min": 100,
+        "n_floor": 30,
+        "estimator": "mean",
+        "shrinkage_tau": null,
+        "gross": 1.0,
+        "cap": null,
+        "risk_free": 0.0,
+        "fee_bps": 5.0,
+        "slippage_bps": 5.0,
+        "band_points": 2.0,
+        "budget": 100000.0,
+        "first_test_year": 2013,
+        "holdout_start_year": 2020,
+        "holdout_end_year": 2025,
+        "bootstrap_block": 21,
+        "bootstrap_resamples": 2000,
+        "seed": 20261224,
+        "snapshot_id": "snap-20261227T124443731615Z-27441898f0"
+      },
+      "data": {
+        "first_session": "2005-01-03",
+        "last_session": "2019-12-31",
+        "sessions": 3775,
+        "excluded_sessions": 0,
+        "quality": {
+          "adjustment_summary": [
+            {
+              "symbol": "SPY",
+              "issues": 1,
+              "median_bps": 0.01265727838539732,
+              "max_bps": 0.01265727838539732,
+              "max_date": "2005-06-30"
+            },
+            {
+              "symbol": "TLT",
+              "issues": 61,
+              "median_bps": 0.011932750174636908,
+              "max_bps": 0.018520174980274362,
+              "max_date": "2007-08-09"
+            }
+          ],
+          "duplicates": [],
+          "non_positive": [],
+          "missing": [],
+          "inconsistent_adjustment": [
+            {
+              "symbol": "SPY",
+              "date": "2005-06-30",
+              "kind": "decrease",
+              "size_bps": 0.01265727838539732
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-03-22",
+              "kind": "decrease",
+              "size_bps": 0.012859321670832813
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-05-04",
+              "kind": "decrease",
+              "size_bps": 0.01249659826285665
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-16",
+              "kind": "decrease",
+              "size_bps": 0.010485478337818321
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-11-25",
+              "kind": "decrease",
+              "size_bps": 0.01336825991016255
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-06",
+              "kind": "decrease",
+              "size_bps": 0.01203654303338908
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-04-17",
+              "kind": "decrease",
+              "size_bps": 0.01529457484106267
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-07-24",
+              "kind": "decrease",
+              "size_bps": 0.01200941642465203
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-03",
+              "kind": "decrease",
+              "size_bps": 0.01009548033281682
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-05",
+              "kind": "decrease",
+              "size_bps": 0.013027019686306929
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-04-10",
+              "kind": "decrease",
+              "size_bps": 0.01175718224888378
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-06-26",
+              "kind": "decrease",
+              "size_bps": 0.014445521724359978
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-07-05",
+              "kind": "decrease",
+              "size_bps": 0.01407665211061726
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-08-03",
+              "kind": "decrease",
+              "size_bps": 0.011283479486312586
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-08-09",
+              "kind": "decrease",
+              "size_bps": 0.018520174980274362
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-09-26",
+              "kind": "decrease",
+              "size_bps": 0.015100499788367472
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-10-08",
+              "kind": "decrease",
+              "size_bps": 0.01200563824355072
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-11-28",
+              "kind": "decrease",
+              "size_bps": 0.013689560907081955
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-02-19",
+              "kind": "decrease",
+              "size_bps": 0.011932750174636908
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-03-04",
+              "kind": "decrease",
+              "size_bps": 0.012095169559245278
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-04-23",
+              "kind": "decrease",
+              "size_bps": 0.010761852103913228
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-07-28",
+              "kind": "decrease",
+              "size_bps": 0.011297886380878808
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-15",
+              "kind": "decrease",
+              "size_bps": 0.011566842497146013
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-10-10",
+              "kind": "decrease",
+              "size_bps": 0.012694693555248548
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-11-06",
+              "kind": "decrease",
+              "size_bps": 0.010369504029883458
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-02-09",
+              "kind": "decrease",
+              "size_bps": 0.012125263554318977
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-04-06",
+              "kind": "decrease",
+              "size_bps": 0.010054181009966356
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-05-21",
+              "kind": "decrease",
+              "size_bps": 0.01245376850422808
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-07-21",
+              "kind": "decrease",
+              "size_bps": 0.01280579730700282
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-08-06",
+              "kind": "decrease",
+              "size_bps": 0.01021682965895998
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-08-20",
+              "kind": "decrease",
+              "size_bps": 0.011053319286524754
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-09-08",
+              "kind": "decrease",
+              "size_bps": 0.011639709409649868
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-09-14",
+              "kind": "decrease",
+              "size_bps": 0.018232809176899067
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-10-22",
+              "kind": "decrease",
+              "size_bps": 0.01056772329866007
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-12-03",
+              "kind": "decrease",
+              "size_bps": 0.010208271766787291
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-02-22",
+              "kind": "decrease",
+              "size_bps": 0.01073308446342125
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-03-26",
+              "kind": "decrease",
+              "size_bps": 0.013663106829264748
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-13",
+              "kind": "decrease",
+              "size_bps": 0.015297037917472167
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-21",
+              "kind": "decrease",
+              "size_bps": 0.011205438639194654
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-11",
+              "kind": "decrease",
+              "size_bps": 0.016144096501857774
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-19",
+              "kind": "decrease",
+              "size_bps": 0.013056732874883181
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-08-23",
+              "kind": "decrease",
+              "size_bps": 0.010405156697368412
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-08",
+              "kind": "decrease",
+              "size_bps": 0.01565965542460468
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-14",
+              "kind": "decrease",
+              "size_bps": 0.011841983197369288
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-01-20",
+              "kind": "decrease",
+              "size_bps": 0.011986361351246089
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-01-31",
+              "kind": "decrease",
+              "size_bps": 0.010062468264182556
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-03-07",
+              "kind": "decrease",
+              "size_bps": 0.012750964875074544
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-03-22",
+              "kind": "decrease",
+              "size_bps": 0.011583898016365168
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-04-04",
+              "kind": "decrease",
+              "size_bps": 0.010650360440234152
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-21",
+              "kind": "decrease",
+              "size_bps": 0.011446591758890179
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-30",
+              "kind": "decrease",
+              "size_bps": 0.010995622384823989
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-08",
+              "kind": "decrease",
+              "size_bps": 0.010893044212201275
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-15",
+              "kind": "decrease",
+              "size_bps": 0.013110139841510104
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-08-15",
+              "kind": "decrease",
+              "size_bps": 0.01301767539096943
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-11-22",
+              "kind": "decrease",
+              "size_bps": 0.011617076999259623
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-04-30",
+              "kind": "decrease",
+              "size_bps": 0.0107978686758603
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-11-21",
+              "kind": "decrease",
+              "size_bps": 0.010214170473865636
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-08-07",
+              "kind": "decrease",
+              "size_bps": 0.010531548649828082
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-09-10",
+              "kind": "decrease",
+              "size_bps": 0.01363961348976872
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-10-06",
+              "kind": "decrease",
+              "size_bps": 0.010942095615140701
+            },
+            {
+              "symbol": "TLT",
+              "date": "2015-06-10",
+              "kind": "decrease",
+              "size_bps": 0.012183774774632283
+            },
+            {
+              "symbol": "TLT",
+              "date": "2018-05-16",
+              "kind": "decrease",
+              "size_bps": 0.010026575757438039
+            }
+          ],
+          "excluded_sessions": [],
+          "effective_start": "2005-01-03",
+          "effective_end": "2019-12-31",
+          "issue_count": 62
+        }
+      },
+      "folds": [
+        {
+          "fold": "fold 1",
+          "year": 2013,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2012-12-27",
+          "train_decisions": 2010,
+          "purged": [
+            "2012-12-28",
+            "2012-12-31"
+          ],
+          "test_first": "2013-01-02",
+          "test_last": "2013-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 2",
+          "year": 2014,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2013-12-27",
+          "train_decisions": 2262,
+          "purged": [
+            "2013-12-30",
+            "2013-12-31"
+          ],
+          "test_first": "2014-01-02",
+          "test_last": "2014-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 3",
+          "year": 2015,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2014-12-29",
+          "train_decisions": 2514,
+          "purged": [
+            "2014-12-30",
+            "2014-12-31"
+          ],
+          "test_first": "2015-01-02",
+          "test_last": "2015-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 4",
+          "year": 2016,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2015-12-29",
+          "train_decisions": 2766,
+          "purged": [
+            "2015-12-30",
+            "2015-12-31"
+          ],
+          "test_first": "2016-01-04",
+          "test_last": "2016-12-30",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 5",
+          "year": 2017,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2016-12-28",
+          "train_decisions": 3018,
+          "purged": [
+            "2016-12-29",
+            "2016-12-30"
+          ],
+          "test_first": "2017-01-03",
+          "test_last": "2017-12-29",
+          "test_decisions": 251,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 6",
+          "year": 2018,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2017-12-27",
+          "train_decisions": 3269,
+          "purged": [
+            "2017-12-28",
+            "2017-12-29"
+          ],
+          "test_first": "2018-01-02",
+          "test_last": "2018-12-31",
+          "test_decisions": 251,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 7",
+          "year": 2019,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2018-12-27",
+          "train_decisions": 3520,
+          "purged": [
+            "2018-12-28",
+            "2018-12-31"
+          ],
+          "test_first": "2019-01-02",
+          "test_last": "2019-12-27",
+          "test_decisions": 250,
+          "unsettled_decisions": [
+            "2019-12-30",
+            "2019-12-31"
+          ]
+        }
+      ],
+      "support": {
+        "fold 1": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 354,
+          "support_p10": 354.0,
+          "support_median": 502.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9360516218670771,
+          "entropy_max_bits": 2.0
+        },
+        "fold 2": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 410,
+          "support_p10": 410.6,
+          "support_median": 566.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.945465439232493,
+          "entropy_max_bits": 2.0
+        },
+        "fold 3": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 452,
+          "support_p10": 452.0,
+          "support_median": 628.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9423392651458393,
+          "entropy_max_bits": 2.0
+        },
+        "fold 4": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 496,
+          "support_p10": 496.3,
+          "support_median": 691.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9415490268360083,
+          "entropy_max_bits": 2.0
+        },
+        "fold 5": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 547,
+          "support_p10": 547.3,
+          "support_median": 754.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9447320818757166,
+          "entropy_max_bits": 2.0
+        },
+        "fold 6": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 601,
+          "support_p10": 601.3,
+          "support_median": 817.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9491257779153308,
+          "entropy_max_bits": 2.0
+        },
+        "fold 7": {
+          "observed_contexts": 4,
+          "possible_contexts": 4,
+          "support_min": 661,
+          "support_p10": 661.3,
+          "support_median": 880.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 1.9548517399850067,
+          "entropy_max_bits": 2.0
+        }
+      },
+      "support_all_test_decisions": {
+        "observed_contexts": 4,
+        "possible_contexts": 4,
+        "support_min": 661,
+        "support_p10": 661.3,
+        "support_median": 880.0,
+        "share_contexts_below_n_min": 0.0,
+        "share_decisions_low_support": 0.0,
+        "share_decisions_unsupported": 0.0,
+        "backoff_events": 0,
+        "entropy_bits": 1.9548517399850067,
+        "entropy_max_bits": 2.0
+      },
+      "last_fold_chain": {
+        "fold": "fold 7",
+        "pi": {
+          "LL": 0.1877840909090909,
+          "LH": 0.31221590909090907,
+          "HL": 0.31221590909090907,
+          "HH": 0.1877840909090909
+        },
+        "contexts": [
+          {
+            "context": "LH",
+            "n_c": 1099,
+            "p": {
+              "LL": 0.1710646041856233,
+              "LH": 0.32302092811646954,
+              "HL": 0.3375796178343949,
+              "HH": 0.16833484986351227
+            }
+          },
+          {
+            "context": "HL",
+            "n_c": 1098,
+            "p": {
+              "LL": 0.16484517304189436,
+              "LH": 0.3233151183970856,
+              "HL": 0.3114754098360656,
+              "HH": 0.20036429872495445
+            }
+          },
+          {
+            "context": "LL",
+            "n_c": 662,
+            "p": {
+              "LL": 0.2175226586102719,
+              "LH": 0.27492447129909364,
+              "HL": 0.29154078549848944,
+              "HH": 0.21601208459214502
+            }
+          },
+          {
+            "context": "HH",
+            "n_c": 661,
+            "p": {
+              "LL": 0.22390317700453857,
+              "LH": 0.31316187594553707,
+              "HL": 0.291981845688351,
+              "HH": 0.17095310136157338
+            }
+          }
+        ],
+        "representative_returns": {
+          "LL": [
+            -0.004998800121691608,
+            -0.004958184475154331
+          ],
+          "LH": [
+            -0.008278707445914258,
+            0.0071517339058201805
+          ],
+          "HL": [
+            0.008747787407040884,
+            -0.006363076937356886
+          ],
+          "HH": [
+            0.006123296649508797,
+            0.005036556822473182
+          ]
+        },
+        "boundaries": {
+          "SPY": [
+            0.0007988052930840706
+          ],
+          "TLT": [
+            0.0004651785666827113
+          ]
+        }
+      },
+      "chi_square": {
+        "overall": {
+          "statistic": 27.202311146912216,
+          "df": 9,
+          "p_value": 0.0012949299748873887,
+          "transitions": 3520,
+          "min_expected": 124.12528409090909,
+          "share_expected_below_5": 0.0
+        },
+        "contexts": [
+          {
+            "context": "LL",
+            "n_c": 662,
+            "statistic": 9.781777158052403,
+            "df": 3,
+            "p_value": 0.02051516497616855,
+            "p_value_holm": 0.0820606599046742
+          },
+          {
+            "context": "LH",
+            "n_c": 1099,
+            "statistic": 6.525268167147706,
+            "df": 3,
+            "p_value": 0.08867129882298633,
+            "p_value_holm": 0.266013896468959
+          },
+          {
+            "context": "HL",
+            "n_c": 1098,
+            "statistic": 4.437279322969117,
+            "df": 3,
+            "p_value": 0.21795352307397117,
+            "p_value_holm": 0.266013896468959
+          },
+          {
+            "context": "HH",
+            "n_c": 661,
+            "statistic": 6.457986498742994,
+            "df": 3,
+            "p_value": 0.09133422009540615,
+            "p_value_holm": 0.266013896468959
+          }
+        ],
+        "fold": "fold 7"
+      },
+      "strategies": {
+        "markov": {
+          "name": "Joint-state Markov strategy",
+          "periods": 1760,
+          "total_return": 0.2434597907381708,
+          "annual_return": 0.031690770783594946,
+          "annual_volatility": 0.07657309107849009,
+          "sharpe": 0.4457858928640195,
+          "max_drawdown": -0.13792413096892053,
+          "turnover_total": 414.00584278648694,
+          "turnover_per_year": 59.278109308065176,
+          "total_costs": 47936.6,
+          "final_equity": 124345.97907381729,
+          "before_costs": {
+            "total_return": 0.8814983875199949,
+            "annual_return": 0.094722288536774,
+            "sharpe": 1.2217211359269666
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.44375,
+            "wins": 781,
+            "periods": 1760,
+            "p_value": 2.5951898387015414e-06
+          }
+        },
+        "B1": {
+          "name": "B1 buy-and-hold SPY",
+          "periods": 1760,
+          "total_return": 1.5175431829249741,
+          "annual_return": 0.14133360772126524,
+          "annual_volatility": 0.12656890277979993,
+          "sharpe": 1.108221574565359,
+          "max_drawdown": -0.19018747551879223,
+          "turnover_total": 0.999,
+          "turnover_per_year": 0.14303863636363637,
+          "total_costs": 99.9,
+          "final_equity": 251754.3182924981,
+          "before_costs": {
+            "total_return": 1.5200622451701427,
+            "annual_return": 0.14149705449642802,
+            "sharpe": 1.1093634391259781
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.0,
+            "wins": 0,
+            "periods": 1760,
+            "p_value": null
+          }
+        },
+        "B2": {
+          "name": "B2 equal weight 1/N",
+          "periods": 1760,
+          "total_return": 0.9178462705011645,
+          "annual_return": 0.09772560128879171,
+          "annual_volatility": 0.06927306506280562,
+          "sharpe": 1.3808953752637805,
+          "max_drawdown": -0.08814040911347032,
+          "turnover_total": 2.533559602372829,
+          "turnover_per_year": 0.36275967033974593,
+          "total_costs": 314.98,
+          "final_equity": 191784.6270501173,
+          "before_costs": {
+            "total_return": 0.9227150105807149,
+            "annual_return": 0.09812417864125256,
+            "sharpe": 1.3864062761330913
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.4636363636363636,
+            "wins": 816,
+            "periods": 1760,
+            "p_value": 0.0024583932515044563
+          }
+        },
+        "B3": {
+          "name": "B3 optimizer without states (ablation)",
+          "periods": 1760,
+          "total_return": 0.8110773186391611,
+          "annual_return": 0.08875932441010592,
+          "annual_volatility": 0.0699219063566689,
+          "sharpe": 1.2513843797116135,
+          "max_drawdown": -0.08963672825792224,
+          "turnover_total": 2.519967985192926,
+          "turnover_per_year": 0.36081359787989625,
+          "total_costs": 302.43,
+          "final_equity": 181107.73186391615,
+          "before_costs": {
+            "total_return": 0.815650447004832,
+            "annual_return": 0.08915253647365207,
+            "sharpe": 1.2569185299145726
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.4636363636363636,
+            "wins": 816,
+            "periods": 1760,
+            "p_value": 0.0024583932515044563
+          }
+        },
+        "B4": {
+          "name": "B4 separate chains per asset",
+          "periods": 1760,
+          "total_return": 0.454776738505827,
+          "annual_return": 0.055138517540987975,
+          "annual_volatility": 0.07113403456167286,
+          "sharpe": 0.7901959461994573,
+          "max_drawdown": -0.09867602501603356,
+          "turnover_total": 229.21998946753789,
+          "turnover_per_year": 32.82013485557929,
+          "total_costs": 26974.59,
+          "final_equity": 145477.67385058288,
+          "before_costs": {
+            "total_return": 0.829693755981465,
+            "annual_return": 0.09035474335826188,
+            "sharpe": 1.2518911461452369
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.4505681818181818,
+            "wins": 793,
+            "periods": 1760,
+            "p_value": 3.677474287317238e-05
+          }
+        },
+        "B5": {
+          "name": "B5 placebo (shuffled training days)",
+          "periods": 1760,
+          "total_return": 0.12831369127547076,
+          "annual_return": 0.01743577079583769,
+          "annual_volatility": 0.07538780332250272,
+          "sharpe": 0.26700812672603497,
+          "max_drawdown": -0.14932747844680438,
+          "turnover_total": 458.1506430885544,
+          "turnover_per_year": 65.59884207858846,
+          "total_costs": 45349.37,
+          "final_equity": 112831.36912754785,
+          "before_costs": {
+            "total_return": 0.7843602717373417,
+            "annual_return": 0.08644495622696868,
+            "sharpe": 1.141841227376109
+          },
+          "outperformance_vs_B1": {
+            "rate": 0.44545454545454544,
+            "wins": 784,
+            "periods": 1760,
+            "p_value": 5.187590717783914e-06
+          }
+        }
+      },
+      "forecast_quality": {
+        "decisions_scored": 1760,
+        "reference": "order-0 distribution of each fold's training data",
+        "brier_reference": 0.7407667184555862,
+        "markov": {
+          "brier": 0.7399151618299945,
+          "bss": 0.0011495611295375685,
+          "log_score": -1.3657374731927114
+        },
+        "B4": {
+          "brier": 0.7499880510268551,
+          "bss": -0.01244836240820102,
+          "log_score": -1.3863296694936005
+        },
+        "B5": {
+          "brier": 0.7408964580615488,
+          "bss": -0.00017514232582316325,
+          "log_score": -1.3682349665103544
+        },
+        "persistence": {
+          "brier": 1.4704545454545455,
+          "bss": -0.9850440210384652
+        }
+      },
+      "diagnostics": {
+        "label": "Development-period diagnostics on the training folds. The hypotheses H1-H5 are evaluated once on the locked holdout (SRS Table 7); these numbers are not those results.",
+        "sharpe_markov_ci": [
+          -0.2768141665816098,
+          1.2061921238295592
+        ],
+        "sharpe_difference_vs_B1": {
+          "estimate": -0.6624356817013395,
+          "ci95": [
+            -1.482811791873868,
+            0.13922186511532322
+          ]
+        },
+        "sharpe_difference_vs_B2": {
+          "estimate": -0.935109482399761,
+          "ci95": [
+            -1.2906546758026758,
+            -0.6270437196568884
+          ]
+        },
+        "sharpe_difference_vs_B3": {
+          "estimate": -0.805598486847594,
+          "ci95": [
+            -1.1157920839476827,
+            -0.5398396346670227
+          ]
+        },
+        "sharpe_difference_vs_B4": {
+          "estimate": -0.34441005333543784,
+          "ci95": [
+            -0.6186646207068658,
+            -0.08880908212162722
+          ]
+        },
+        "sharpe_difference_vs_B5": {
+          "estimate": 0.17877776613798452,
+          "ci95": [
+            -0.24585804546991505,
+            0.6183669047069393
+          ]
+        },
+        "bss_markov": {
+          "estimate": 0.0011495611295375685,
+          "ci95": [
+            -0.0018752640113910031,
+            0.003756367371192775
+          ]
+        },
+        "bss_B4": {
+          "estimate": -0.01244836240820102,
+          "ci95": [
+            -0.023820542816292336,
+            -0.001044111326617716
+          ]
+        },
+        "bss_B5": {
+          "estimate": -0.00017514232582316325,
+          "ci95": [
+            -0.0025469110808107476,
+            0.0017901985476345647
+          ]
+        }
+      },
+      "holdout": {
+        "evaluated": false,
+        "reserved_years_evaluated": [],
+        "record": null,
+        "configurations_evaluated": 6,
+        "not_at_end": false
+      },
+      "runtime_seconds": 1.7520046349999916
+    }
+  }
+}

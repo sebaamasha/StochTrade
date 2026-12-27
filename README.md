@@ -30,6 +30,8 @@ Predictability is treated as a hypothesis to test; negative results are reported
 | Software Requirements Specification (SRS) | [`docs/StochTrade_SRS_3.pdf`](docs/StochTrade_SRS_3.pdf) |
 | Guide for AI assistants and readers | [`docs/LLM_GUIDE.md`](docs/LLM_GUIDE.md) — paste it into an AI assistant to explain the project |
 | Proof of concept: goals, verification, findings | [`docs/POC.md`](docs/POC.md) |
+| Proof of concept: results of round 1 on real data | [`docs/poc/POC_RESULTS.md`](docs/poc/POC_RESULTS.md) |
+| Proof of concept: results of round 2 (weekly decisions) | [`docs/poc/round2/POC_RESULTS.md`](docs/poc/round2/POC_RESULTS.md) |
 | Software Design Document (SDD) | due 22 January 2027 |
 
 ## Screen prototype
@@ -56,7 +58,7 @@ Screens: Overview (SC-02), Strategy builder with feasibility heatmap and draggab
 cd backend
 pip install -e ".[dev]"
 pytest --cov=stochtrade                    # every numeric SRS acceptance criterion is a test
-python scripts/run_poc.py --provider yfinance   # real data, 2005-2019 only; the holdout stays locked
+python scripts/run_poc.py --provider yfinance   # round 2 on real data, 2005-2019 only; the holdout stays locked
 ```
 
 See [`docs/POC.md`](docs/POC.md) and [`backend/README.md`](backend/README.md).

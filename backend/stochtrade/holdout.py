@@ -4,11 +4,21 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+from collections.abc import Iterable
 from pathlib import Path
+
+#: Calendar years reserved for the final evaluation (SRS Tables 7 and 25). Moving the holdout in a
+#: configuration does not release them: evaluating any of these years needs a finalize record.
+RESERVED_YEARS = range(2020, 2026)
 
 
 class HoldoutLockedError(PermissionError):
     """Raised when a run tries to evaluate the holdout without a recorded finalize action."""
+
+
+def reserved_years_in(years: Iterable[int]) -> list[int]:
+    """The reserved years among the test years of a run, in order."""
+    return sorted(set(years) & set(RESERVED_YEARS))
 
 
 class HoldoutLedger:

@@ -14,8 +14,8 @@ from .backtest import (STRATEGIES, STRATEGY_NAMES, Decision, context_name, decid
                        make_folds, simulate)
 from .config import ExperimentConfig, state_label
 from .data import Panel
-from .holdout import HoldoutLedger
-from .markov import support_report
+from .holdout import HoldoutLedger, HoldoutLockedError, reserved_years_in
+from .markov import chi_square_report, support_report
 from .metrics import (binomial_p_value, bootstrap_ci, brier_scores, brier_skill, log_score, performance,
                       sharpe)
 from .states import make_periods
@@ -36,7 +36,6 @@ def run_experiment(panel: Panel, cfg: ExperimentConfig, include_holdout: bool = 
     holdout_record = None
     if include_holdout:
         if ledger is None:
-            from .holdout import HoldoutLockedError
             raise HoldoutLockedError("the holdout is locked: no ledger with a finalize record")
         holdout_record = ledger.require(cfg.config_hash())
 
@@ -46,6 +45,14 @@ def run_experiment(panel: Panel, cfg: ExperimentConfig, include_holdout: bool = 
     folds = make_folds(panel, periods, cfg, include_holdout=include_holdout)
     if not folds:
         raise ValueError("no test folds: the history does not reach the first test year")
+    # The lock follows the calendar, not the setting: with another holdout_start_year the reserved years
+    # would otherwise be evaluated as ordinary training folds (FR-11).
+    reserved = reserved_years_in(f.year for f in folds)
+    if reserved and holdout_record is None:
+        if ledger is None:
+            raise HoldoutLockedError(f"the holdout is locked: this run would evaluate {reserved[0]}-{reserved[-1]} "
+                                     "without a finalize record")
+        holdout_record = ledger.require(cfg.config_hash())
     fold_of = {int(t): f.name for f in folds for t in f.test}
 
     on_stage("fitting")
@@ -63,6 +70,10 @@ def run_experiment(panel: Panel, cfg: ExperimentConfig, include_holdout: bool = 
                 decisions[s].append(decide(fit, s, int(q), cfg, cache))
     sims = {s: simulate(panel, periods, decisions[s], cfg, buy_and_hold=(s == "B1")) for s in strategies}
 
+    # the same decisions with free trading: what the strategy earns before costs
+    free = cfg.model_copy(update={"fee_bps": 0.0, "slippage_bps": 0.0})
+    sims_free = {s: simulate(panel, periods, decisions[s], free, buy_and_hold=(s == "B1")) for s in strategies}
+
     on_stage("metrics")
     A = 252 / cfg.period
     res_strat = {}
@@ -70,6 +81,8 @@ def run_experiment(panel: Panel, cfg: ExperimentConfig, include_holdout: bool = 
         sim = sims[s]
         res_strat[s] = {"name": STRATEGY_NAMES[s],
                         **performance(sim.returns, sim.equity, A, cfg.risk_free, sim.costs, sim.turnover)}
+        before = performance(sims_free[s].returns, sims_free[s].equity, A, cfg.risk_free, 0.0, sims_free[s].turnover)
+        res_strat[s]["before_costs"] = {k: before[k] for k in ("total_return", "annual_return", "sharpe")}
     if "B1" in strategies:
         b1 = sims["B1"].returns
         for s in strategies:
@@ -116,6 +129,10 @@ def run_experiment(panel: Panel, cfg: ExperimentConfig, include_holdout: bool = 
     last = folds[-1]
     markov_forecasts = [d.forecast for d in decisions["markov"] if d.forecast is not None]
     contexts = sorted(fits[last.name].model.counts[cfg.order].items(), key=lambda kv: -int(kv[1].sum()))
+    chi = chi_square_report(fits[last.name].model)
+    chi["fold"] = last.name
+    for row in chi["contexts"]:
+        row["context"] = context_name(row["context"], cfg)
     result = {
         "config_hash": cfg.config_hash(),
         "config": cfg.model_dump(mode="json"),
@@ -137,6 +154,7 @@ def run_experiment(panel: Panel, cfg: ExperimentConfig, include_holdout: bool = 
                                        for j, row in enumerate(fits[last.name].R)},
             "boundaries": {sym: [float(x) for x in fits[last.name].bounds[a]] for a, sym in enumerate(cfg.symbols)},
         },
+        "chi_square": chi,
         "strategies": res_strat,
         "forecast_quality": forecast,
         "diagnostics": diag,
@@ -151,7 +169,7 @@ def run_experiment(panel: Panel, cfg: ExperimentConfig, include_holdout: bool = 
                        "cash": None if d.allocation is None else float(d.allocation.cash),
                        "flag": d.flag}
                       for d in decisions["markov"]],
-        "holdout": {"evaluated": include_holdout, "record": holdout_record,
+        "holdout": {"evaluated": include_holdout, "reserved_years_evaluated": reserved, "record": holdout_record,
                     "configurations_evaluated": configurations_evaluated,
                     "not_at_end": cfg.holdout_end_year < int(iso(panel, panel.T - 1)[:4])},
         "runtime_seconds": None,

@@ -154,3 +154,14 @@ def test_fr13c_bootstrap_reproducible_with_seed():
     assert bootstrap_ci(stat, [r], 21, 500, seed=7) != bootstrap_ci(stat, [r], 21, 500, seed=8)
     idx = block_indices(100, 21, 3, seed=1)
     assert idx.shape == (3, 100) and (np.diff(idx[0][:21]) == 1).all()
+
+
+def test_size_of_inconsistent_adjustment_factors_is_reported():
+    prices = SyntheticProvider().fetch(["SPY", "TLT"], D0, D1)
+    i = prices.index[prices["symbol"] == "TLT"][100]
+    prices.loc[i, "adj_close"] *= 1 - 0.0005                      # 5 bps too low on one day
+    rep = validate(prices)
+    row, = rep.to_dict()["adjustment_summary"]
+    assert row["symbol"] == "TLT" and row["issues"] == 1
+    assert row["max_bps"] == pytest.approx(5.0, abs=1e-6)
+    assert row["max_date"] == prices.loc[i, "date"].date().isoformat()

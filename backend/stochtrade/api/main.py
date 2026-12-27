@@ -8,9 +8,11 @@ inputs and ORM queries (NFR-04-C), secrets from the environment (NFR-04-D), and 
 
 from __future__ import annotations
 
+import asyncio
+import logging
 import secrets
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
@@ -34,6 +36,8 @@ from .db import (ACTIVE, CANCELLED, FAILED, QUEUED, AccessToken, Base, Experimen
                  async_engine, async_sessions)
 from .jobs import DeferredQueue, InlineQueue, RQQueue, recover_interrupted
 from .settings import Settings
+
+log = logging.getLogger("stochtrade")
 
 SESSION_COOKIE = "stochtrade_session"
 CSRF_COOKIE = "stochtrade_csrf"
@@ -110,8 +114,25 @@ def create_app(settings: Settings | None = None, queue=None) -> FastAPI:
     async def lifespan(app: FastAPI):
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
-        await run_in_threadpool(recover_interrupted, settings.sync_database_url)
+
+        async def recover():
+            await run_in_threadpool(recover_interrupted, settings.sync_database_url, queue.is_live)
+
+        async def recheck():
+            while True:
+                await asyncio.sleep(queue.recheck_seconds)
+                try:
+                    await recover()
+                except Exception:              # e.g. Redis unreachable for a moment: try again next time
+                    log.exception("could not check for interrupted runs")
+
+        await recover()
+        task = asyncio.create_task(recheck()) if queue.recheck_seconds else None
         yield
+        if task:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
         await engine.dispose()
 
     app = FastAPI(title="StochTrade POC API", version=__version__, lifespan=lifespan)

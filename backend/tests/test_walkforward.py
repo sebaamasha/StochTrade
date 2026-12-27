@@ -135,8 +135,10 @@ def test_fr11e_holdout_not_at_the_end(panel_2005_2025):
         for q in f.train:
             ctx_first = periods.start[int(q) - cfg.order - CONTEXT_GAP]
             assert periods.end_session(int(q)) < hs or ctx_first > he        # no overlap at either boundary
-    res = run_experiment(panel_2005_2025, cfg, strategies=("markov", "B1"))
-    assert res["holdout"]["not_at_end"] is True
+    # the reserved years 2020-2025 stay locked, so the run itself uses the history up to 2019
+    until_2019 = panel_2005_2025.truncated(index_of(panel_2005_2025, "2019-12-31"))
+    res = run_experiment(until_2019, cfg, strategies=("markov", "B1"))
+    assert res["holdout"]["not_at_end"] is True and res["holdout"]["reserved_years_evaluated"] == []
 
 
 def test_fr12a_equal_weight_rebalanced_to_half_and_half(panel2):
@@ -176,3 +178,50 @@ def test_fr12d_and_no_skill_sanity_on_random_data(panel2):
     assert lo < 0 < hi or abs(res["diagnostics"]["bss_markov"]["estimate"]) < 0.005
     lo5, hi5 = res["diagnostics"]["bss_B5"]["ci95"]
     assert lo5 < 0.005
+
+
+@pytest.mark.parametrize("setting", [
+    dict(holdout_start_year=2026, holdout_end_year=2030),        # moved past the data
+    dict(holdout_start_year=2023),                               # shortened from the front
+    dict(holdout_end_year=2022),                                 # shortened from the back
+    dict(holdout_start_year=2015, holdout_end_year=2016),        # another segment
+])
+def test_moving_the_holdout_does_not_unlock_the_reserved_years(panel_2005_2025, tmp_path, setting):
+    cfg = ExperimentConfig(end=panel_2005_2025.dates[-1].astype(object), bootstrap_resamples=100, **setting)
+    ledger = HoldoutLedger(tmp_path / "ledger.json")
+    with pytest.raises(HoldoutLockedError):
+        run_experiment(panel_2005_2025, cfg)
+    with pytest.raises(HoldoutLockedError):
+        run_experiment(panel_2005_2025, cfg, ledger=ledger)
+
+
+def test_reserved_years_are_reported_after_a_recorded_finalize(panel_2005_2025, tmp_path):
+    cfg = ExperimentConfig(end=panel_2005_2025.dates[-1].astype(object), bootstrap_resamples=100, holdout_start_year=2024)
+    ledger = HoldoutLedger(tmp_path / "ledger.json")
+    ledger.finalize(cfg.config_hash(), configurations_evaluated=6)
+    res = run_experiment(panel_2005_2025, cfg, ledger=ledger, strategies=("markov", "B1"))
+    assert res["holdout"]["reserved_years_evaluated"] == [2020, 2021, 2022, 2023]
+    assert res["holdout"]["record"]["configurations_evaluated"] == 6
+
+
+def test_return_before_costs(panel2):
+    paid = run_experiment(panel2, ExperimentConfig(bootstrap_resamples=100), strategies=("markov", "B1"))
+    free = run_experiment(panel2, ExperimentConfig(bootstrap_resamples=100, fee_bps=0, slippage_bps=0),
+                          strategies=("markov", "B1"))
+    for s in ("markov", "B1"):
+        assert paid["strategies"][s]["before_costs"]["annual_return"] == free["strategies"][s]["annual_return"]
+        assert paid["strategies"][s]["before_costs"]["annual_return"] > paid["strategies"][s]["annual_return"]
+
+
+def test_weekly_decisions_purging_and_no_look_ahead(panel2):
+    cfg = ExperimentConfig(period=5, categories=2)
+    periods = make_periods(panel2, 5)
+    for f in make_folds(panel2, periods, cfg):
+        first_test = int(np.where(panel2.dates.astype("datetime64[Y]") == np.datetime64(str(f.year)))[0][0])
+        assert all(periods.end_session(int(q)) < first_test for q in f.train)
+        assert 45 <= len(f.test) <= 52
+    base = decision_table(panel2, cfg)
+    cut = "2016-06-30"
+    changed = decision_table(perturbed(panel2, index_of(panel2, cut)), cfg)
+    assert all(changed[d] == w for d, w in base.items() if d <= cut)
+    assert any(changed[d] != w for d, w in base.items() if d > cut)

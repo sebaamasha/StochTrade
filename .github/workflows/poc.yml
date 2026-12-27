@@ -1,7 +1,7 @@
 name: POC on real data
 
-# Downloads SPY, TLT and GLD for 2005-2019 only (the 2020-2025 holdout is never fetched), runs the
-# pre-registered POC configurations and publishes the report on the run page and as an artifact.
+# Downloads SPY, TLT and GLD for 2005-2019 only (the 2020-2025 holdout is never fetched), runs both
+# rounds of pre-registered configurations on the same snapshot (docs/POC.md, Section 4) and publishes the report on the run page and as an artifact.
 # Start it from the Actions tab ("Run workflow"); it also runs when backend code on main changes.
 on:
   workflow_dispatch:
@@ -34,7 +34,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
       - name: Run the POC (2005-2019 only)
-        run: python scripts/run_poc.py --provider yfinance --end 2019-12-31 --out poc_results
+        run: |
+          python scripts/run_poc.py --provider yfinance --end 2019-12-31 --round 2 --out poc_results/round2
+          python scripts/run_poc.py --snapshot-id latest --end 2019-12-31 --round 1 --out poc_results/round1
       - name: Keep the report, figures and snapshot manifest
         if: always()
         uses: actions/upload-artifact@v4

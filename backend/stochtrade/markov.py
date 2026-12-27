@@ -121,6 +121,36 @@ def chi_square_vs_order0(counts: np.ndarray, pi: np.ndarray) -> tuple[float, int
     return stat, df, float(stats.chi2.sf(stat, df))
 
 
+def chi_square_report(model: ChainModel) -> dict:
+    """Does the next joint state depend on the context? Tested on the training transitions (SRS Section 2.6).
+
+    `overall` is the test of independence on the whole table of contexts and next states. Each context
+    is then compared with the order-0 distribution, with Holm-adjusted p-values because many contexts
+    are tested at once. A small p-value means dependence of any kind, for example volatility that
+    clusters; it does not mean that the direction of returns can be predicted.
+    """
+    contexts = sorted(model.counts[model.k].items())
+    if not contexts:
+        return {"overall": None, "contexts": []}
+    table = np.array([c for _, c in contexts], dtype=float)
+    table = table[:, table.sum(axis=0) > 0]
+    expected = table.sum(axis=1, keepdims=True) * table.sum(axis=0) / table.sum()
+    stat = float(((table - expected) ** 2 / expected).sum())
+    df = (table.shape[0] - 1) * (table.shape[1] - 1)
+    overall = {"statistic": stat, "df": df, "p_value": float(stats.chi2.sf(stat, df)) if df else None,
+               "transitions": int(table.sum()), "min_expected": float(expected.min()),
+               "share_expected_below_5": float((expected < 5).mean())}
+    rows = []
+    for ctx, counts in contexts:
+        c_stat, c_df, c_p = chi_square_vs_order0(counts, model.pi)
+        rows.append({"context": ctx, "n_c": int(counts.sum()), "statistic": c_stat, "df": c_df, "p_value": c_p})
+    running = 0.0
+    for rank, row in enumerate(sorted(rows, key=lambda r: r["p_value"])):
+        running = max(running, min(1.0, row["p_value"] * (len(rows) - rank)))
+        row["p_value_holm"] = running
+    return {"overall": overall, "contexts": rows}
+
+
 def entropy_bits(p: np.ndarray) -> float:
     p = np.asarray(p, dtype=float)
     p = p[p > 0]

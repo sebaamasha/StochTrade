@@ -213,8 +213,22 @@ class QualityReport:
     def issue_count(self) -> int:
         return len(self.duplicates) + len(self.non_positive) + len(self.missing) + len(self.inconsistent_adjustment)
 
+    def adjustment_summary(self) -> list[dict]:
+        """Number and size of the inconsistent adjustment factors of each symbol."""
+        by_symbol: dict[str, list[dict]] = {}
+        for issue in self.inconsistent_adjustment:
+            by_symbol.setdefault(issue["symbol"], []).append(issue)
+        out = []
+        for sym, issues in sorted(by_symbol.items()):
+            sizes = [i["size_bps"] for i in issues]
+            worst = max(issues, key=lambda i: i["size_bps"])
+            out.append({"symbol": sym, "issues": len(issues), "median_bps": float(np.median(sizes)),
+                        "max_bps": worst["size_bps"], "max_date": worst["date"]})
+        return out
+
     def to_dict(self) -> dict:
         return {
+            "adjustment_summary": self.adjustment_summary(),
             "duplicates": self.duplicates, "non_positive": self.non_positive, "missing": self.missing,
             "inconsistent_adjustment": self.inconsistent_adjustment,
             "excluded_sessions": self.excluded_sessions, "effective_start": self.effective_start,
@@ -241,11 +255,16 @@ def validate(prices: pd.DataFrame, sessions: pd.DatetimeIndex | None = None) -> 
         ok = s[(s["close"] > 0) & (s["adj_close"] > 0)]
         factor = (ok["adj_close"] / ok["close"]).to_numpy()
         dates = ok["date"].to_numpy()
-        # Back-adjusted factors never decrease over time and never exceed 1.
+        # Back-adjusted factors never decrease over time and never exceed 1. The size of a violation is the
+        # error it can put into one adjusted return, in basis points (1 bp = 0.01%).
         for i in np.where((factor[1:] < factor[:-1] * (1 - 1e-6)))[0]:
-            rep.inconsistent_adjustment.append({"symbol": sym, "date": pd.Timestamp(dates[i + 1]).date().isoformat()})
+            rep.inconsistent_adjustment.append({
+                "symbol": sym, "date": pd.Timestamp(dates[i + 1]).date().isoformat(),
+                "kind": "decrease", "size_bps": float((1 - factor[i + 1] / factor[i]) * 10_000)})
         for i in np.where(factor > 1 + 1e-6)[0]:
-            rep.inconsistent_adjustment.append({"symbol": sym, "date": pd.Timestamp(dates[i]).date().isoformat()})
+            rep.inconsistent_adjustment.append({
+                "symbol": sym, "date": pd.Timestamp(dates[i]).date().isoformat(),
+                "kind": "above one", "size_bps": float((factor[i] - 1) * 10_000)})
     return rep
 
 

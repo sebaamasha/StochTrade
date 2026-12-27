@@ -18,6 +18,9 @@ pytest --cov=stochtrade                                 # all tests, with covera
 python scripts/run_poc.py --provider yfinance           # downloads 2005-2019 only
 ```
 
+`--round 1` or `--round 2` (default) selects the pre-registered configurations of `docs/POC.md`, Section 4.
+`--snapshot-id latest` reuses the last download.
+
 The report `poc_results/POC_RESULTS.md`, `summary.json` and the figures are written to `poc_results/`.
 The script refuses any end date in the 2020-2025 holdout. `--provider synthetic` checks the pipeline
 without a download (the report then says that it is synthetic). On GitHub, the workflow

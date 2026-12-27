@@ -10,9 +10,11 @@ import uuid
 from sqlalchemy.orm import Session
 
 from stochtrade.api.db import Base, Experiment, Run, User, sync_engine
+from stochtrade.api import jobs
 from stochtrade.api.jobs import RQQueue
 from stochtrade.config import ExperimentConfig
 from stochtrade.data import SnapshotStore, SyntheticProvider
+from stochtrade.pipeline import run_experiment
 
 
 def _connection():
@@ -24,7 +26,7 @@ def _connection():
     return fakeredis.FakeStrictRedis()
 
 
-def test_rq_worker_executes_a_queued_run(tmp_path):
+def test_rq_worker_executes_a_queued_run(tmp_path, monkeypatch):
     from rq import SimpleWorker
 
     snaps = tmp_path / "snaps"
@@ -47,7 +49,16 @@ def test_rq_worker_executes_a_queued_run(tmp_path):
     q = RQQueue(url, str(snaps), connection=conn)
     q.queue.empty()
     q.enqueue(rid)
+    assert not q.is_live(rid)                                # queued, not started
+    seen = {}
+
+    def restart_api_meanwhile(*args, **kwargs):              # the API restarts while the worker computes
+        seen["live"], seen["failed"] = q.is_live(rid), jobs.recover_interrupted(url, q.is_live)
+        return run_experiment(*args, **kwargs)
+
+    monkeypatch.setattr(jobs, "run_experiment", restart_api_meanwhile)
     SimpleWorker([q.queue], connection=conn).work(burst=True)
+    assert seen == {"live": True, "failed": 0} and not q.is_live(rid)
     with Session(engine) as s:
         done = s.get(Run, uuid.UUID(rid))
         assert done.status == "Completed", done.reason

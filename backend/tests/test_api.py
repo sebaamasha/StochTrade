@@ -210,3 +210,29 @@ def test_preview_endpoint(settings):
         r = c.post("/api/preview", json={"config": CONFIG}, headers=h).json()
         assert r["contexts"] == 27 and r["next_states"] == 27 and r["warning"] is False
         assert c.get("/api/health").json()["status"] == "ok"
+
+
+def test_fr15c_restart_leaves_a_live_job_alone_and_a_closed_run_stays_closed(settings, monkeypatch):
+    from stochtrade.api import jobs
+
+    deferred = Settings(**{**settings.__dict__, "queue_backend": "deferred"})
+    with TestClient(create_app(deferred)) as c:
+        h = signup(c, "a@example.com")
+        run = c.post(f"/api/experiments/{make_experiment(c, h)}/runs", headers=h).json()
+    url = deferred.sync_database_url
+    with Session(sync_engine(url)) as s:
+        s.execute(update(Run).values(status=RUNNING, stage="fitting"))
+        s.commit()
+    assert jobs.recover_interrupted(url, is_live=lambda rid: rid == run["id"]) == 0     # a worker still has it
+    real = jobs.run_experiment
+
+    def closed_meanwhile(*args, **kwargs):
+        assert jobs.recover_interrupted(url) == 1                                       # nobody has it: Failed
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(jobs, "run_experiment", closed_meanwhile)
+    assert jobs.execute_run(run["id"], url, deferred.snapshot_dir) == "Failed"          # not back to Completed
+    with TestClient(create_app(deferred)) as c:
+        c.post("/auth/login", data={"username": "a@example.com", "password": PASSWORD})
+        info = c.get(f"/api/runs/{run['id']}").json()
+        assert info["reason"] == "interrupted" and not info["has_result"]
