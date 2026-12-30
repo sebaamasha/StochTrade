@@ -1,13 +1,13 @@
 # StochTrade POC: results on real market data
 
-Generated 2026-12-27T11:34:52+00:00 by `scripts/run_poc.py` (stochtrade 0.1.0, Python 3.12.16).
+Generated 2026-12-24T11:27:56+00:00 by `scripts/run_poc.py` (stochtrade 0.1.0, Python 3.12.16).
 Data provider: **yfinance** 1.9.0. 
 
 > Every number below comes from the **training folds 2013-2019**. The holdout (2020-2025) was not downloaded and not evaluated; the hypotheses H1-H5 are tested once on it, later (SRS FR-11, Table 7). These are development diagnostics, not results of the study.
 
 ## 1. Data
 
-Snapshot `snap-20261227T113444159963Z-a827a2f00d`, retrieved 2026-12-27T11:34:44.159963+00:00, SHA-256 `a827a2f00d71cdb3...`, 11325 rows. Terms of use: https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html.
+Snapshot `snap-20261224T112741502110Z-79808e5e9e`, retrieved 2026-12-24T11:27:41.502110+00:00, SHA-256 `79808e5e9eacbb0c...`, 11325 rows. Terms of use: https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html.
 
 | Symbol | First session | Last session | Rows |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Snapshot `snap-20261227T113444159963Z-a827a2f00d`, retrieved 2026-12-27T11:34:44
 | TLT | 2005-01-03 | 2019-12-31 | 3775 |
 | GLD | 2005-01-03 | 2019-12-31 | 3775 |
 
-Quality checks (FR-04): 67 issues; duplicates 0, non-positive prices 0, missing sessions 0, inconsistent adjustment factors 67; sessions excluded from the panel: 0.
+Quality checks (FR-04): 70 issues; duplicates 0, non-positive prices 0, missing sessions 0, inconsistent adjustment factors 70; sessions excluded from the panel: 0.
 
 ## 2. Enough transitions per context (FR-02 preview, FR-07)
 
@@ -36,9 +36,9 @@ Actual transitions per context over the whole 2005-2019 snapshot, P = 1. Support
 
 | s | k | Possible contexts | Observed | Min | Median | Share supported | Share unsupported |
 |---|---|---|---|---|---|---|---|
-| 2 | 1 | 4 | 4 | 711 | 943 | 100% | 0% |
+| 2 | 1 | 4 | 4 | 710 | 943 | 100% | 0% |
 | 2 | 2 | 16 | 16 | 145 | 203 | 100% | 0% |
-| 2 | 3 | 64 | 64 | 26 | 47 | 11% | 3% |
+| 2 | 3 | 64 | 64 | 25 | 47 | 11% | 3% |
 | 3 | 1 | 9 | 9 | 243 | 405 | 100% | 0% |
 | 3 | 2 | 81 | 81 | 14 | 44 | 5% | 27% |
 | 3 | 3 | 729 | 704 | 0 | 4 | 0% | 100% |
@@ -49,36 +49,36 @@ Decision at the close, fill at the next open, P = 1 session, costs 5 bps fees + 
 
 ### A: 3 ETFs, s = 3 (SPY, TLT, GLD)
 
-Run time: 2.5 s. Config hash `d54713f24f0079b8`.
+Run time: 4.1 s. Config hash `f9218d433d7a7f16`.
 
 | Strategy | Annual return | Volatility | Sharpe | Max drawdown | Turnover / year | Costs (USD) |
 |---|---|---|---|---|---|---|
-| Joint-state Markov strategy | -17.09% | 10.20% | -1.79 | -74.6% | 232.1x | 78,837 |
+| Joint-state Markov strategy | -16.90% | 10.18% | -1.77 | -74.1% | 231.2x | 79,258 |
 | B1 buy-and-hold SPY | 14.13% | 12.66% | 1.11 | -19.0% | 0.1x | 100 |
 | B2 equal weight 1/N | 5.96% | 7.03% | 0.86 | -10.7% | 0.3x | 221 |
 | B3 optimizer without states (ablation) | 6.67% | 6.87% | 0.97 | -10.4% | 0.3x | 247 |
-| B4 separate chains per asset | -4.81% | 8.40% | -0.55 | -37.1% | 125.6x | 68,807 |
-| B5 placebo (shuffled training days) | -15.53% | 9.32% | -1.76 | -70.1% | 242.9x | 90,916 |
+| B4 separate chains per asset | -4.70% | 8.39% | -0.53 | -36.6% | 125.4x | 69,154 |
+| B5 placebo (shuffled training days) | -15.64% | 9.33% | -1.78 | -70.4% | 242.4x | 90,197 |
 
 Forecast quality over 1760 decisions (reference: order-0 distribution of each fold):
 
 | Forecast | Brier score | BSS | 95% CI of BSS (block bootstrap) |
 |---|---|---|---|
 | Order-0 reference | 0.9617 | 0 | - |
-| Joint-state chain | 0.9689 | -0.0075 | [-0.0098, -0.0053] |
+| Joint-state chain | 0.9688 | -0.0074 | [-0.0098, -0.0052] |
 | Separate chains per asset | 0.9624 | -0.0008 | [-0.0025, 0.0009] |
-| Placebo (shuffled days) | 0.9716 | -0.0104 | [-0.0123, -0.0082] |
+| Placebo (shuffled days) | 0.9716 | -0.0104 | [-0.0124, -0.0082] |
 | Persistence | 1.8886 | -0.9639 | - |
 
 Sharpe-ratio difference, joint-state strategy minus baseline (95% block-bootstrap CI):
 
 | Baseline | Difference | 95% CI |
 |---|---|---|
-| B1 buy-and-hold SPY | -2.895 | [-3.759, -2.034] |
-| B2 equal weight 1/N | -2.645 | [-3.161, -2.136] |
-| B3 optimizer without states (ablation) | -2.760 | [-3.307, -2.231] |
-| B4 separate chains per asset | -1.241 | [-1.734, -0.775] |
-| B5 placebo (shuffled training days) | -0.024 | [-0.680, 0.686] |
+| B1 buy-and-hold SPY | -2.875 | [-3.742, -2.015] |
+| B2 equal weight 1/N | -2.625 | [-3.140, -2.115] |
+| B3 optimizer without states (ablation) | -2.740 | [-3.283, -2.212] |
+| B4 separate chains per asset | -1.235 | [-1.725, -0.766] |
+| B5 placebo (shuffled training days) | 0.009 | [-0.640, 0.714] |
 
 Support (FR-07), last fold: 27 of 27 contexts observed, minimum 49, median 131, 33% below n_min. Test decisions: 38.3% in low-support and 1.0% in unsupported contexts (17 back-off events).
 Share of test decisions that backed off, per fold: fold 1: 3%, fold 2: 2%, fold 3: 2%, fold 4: 0%, fold 5: 0%, fold 6: 0%, fold 7: 0%.
@@ -91,16 +91,16 @@ Not settled: 2019-12-30, 2019-12-31 (their holding period ends in January 2020, 
 
 ### B: 3 ETFs, s = 2 (SPY, TLT, GLD)
 
-Run time: 1.5 s. Config hash `30c1c7ff78304740`.
+Run time: 2.6 s. Config hash `fd65c0f55cd9b4da`.
 
 | Strategy | Annual return | Volatility | Sharpe | Max drawdown | Turnover / year | Costs (USD) |
 |---|---|---|---|---|---|---|
-| Joint-state Markov strategy | -8.86% | 8.90% | -1.00 | -55.2% | 155.9x | 72,079 |
+| Joint-state Markov strategy | -8.86% | 8.90% | -1.00 | -55.2% | 155.9x | 72,088 |
 | B1 buy-and-hold SPY | 14.13% | 12.66% | 1.11 | -19.0% | 0.1x | 100 |
 | B2 equal weight 1/N | 5.96% | 7.03% | 0.86 | -10.7% | 0.3x | 221 |
 | B3 optimizer without states (ablation) | 6.99% | 6.89% | 1.02 | -10.0% | 0.3x | 263 |
 | B4 separate chains per asset | 0.54% | 7.36% | 0.11 | -15.9% | 69.7x | 45,006 |
-| B5 placebo (shuffled training days) | -7.58% | 8.68% | -0.86 | -48.1% | 139.6x | 67,757 |
+| B5 placebo (shuffled training days) | -7.58% | 8.68% | -0.86 | -48.1% | 139.6x | 67,758 |
 
 Forecast quality over 1760 decisions (reference: order-0 distribution of each fold):
 
@@ -116,11 +116,11 @@ Sharpe-ratio difference, joint-state strategy minus baseline (95% block-bootstra
 
 | Baseline | Difference | 95% CI |
 |---|---|---|
-| B1 buy-and-hold SPY | -2.106 | [-2.969, -1.310] |
+| B1 buy-and-hold SPY | -2.105 | [-2.967, -1.310] |
 | B2 equal weight 1/N | -1.856 | [-2.395, -1.355] |
-| B3 optimizer without states (ablation) | -2.013 | [-2.504, -1.586] |
-| B4 separate chains per asset | -1.107 | [-1.532, -0.732] |
-| B5 placebo (shuffled training days) | -0.133 | [-0.703, 0.446] |
+| B3 optimizer without states (ablation) | -2.012 | [-2.502, -1.584] |
+| B4 separate chains per asset | -1.106 | [-1.532, -0.732] |
+| B5 placebo (shuffled training days) | -0.132 | [-0.702, 0.448] |
 
 Support (FR-07), last fold: 8 of 8 contexts observed, minimum 260, median 470, 0% below n_min. Test decisions: 0.0% in low-support and 0.0% in unsupported contexts (0 back-off events).
 Share of test decisions that backed off, per fold: fold 1: 0%, fold 2: 0%, fold 3: 0%, fold 4: 0%, fold 5: 0%, fold 6: 0%, fold 7: 0%.
@@ -133,36 +133,36 @@ Not settled: 2019-12-30, 2019-12-31 (their holding period ends in January 2020, 
 
 ### C: 2 ETFs, s = 3 (SPY, TLT; SRS default)
 
-Run time: 1.5 s. Config hash `e187c508829aef84`.
+Run time: 2.5 s. Config hash `a9a7ecd14728f657`.
 
 | Strategy | Annual return | Volatility | Sharpe | Max drawdown | Turnover / year | Costs (USD) |
 |---|---|---|---|---|---|---|
-| Joint-state Markov strategy | -3.37% | 8.55% | -0.36 | -34.4% | 101.2x | 61,530 |
+| Joint-state Markov strategy | -3.10% | 8.54% | -0.33 | -33.1% | 100.8x | 62,212 |
 | B1 buy-and-hold SPY | 14.13% | 12.66% | 1.11 | -19.0% | 0.1x | 100 |
 | B2 equal weight 1/N | 9.77% | 6.93% | 1.38 | -8.8% | 0.4x | 315 |
 | B3 optimizer without states (ablation) | 8.81% | 6.99% | 1.24 | -9.1% | 0.3x | 285 |
-| B4 separate chains per asset | 3.36% | 7.34% | 0.49 | -12.2% | 49.3x | 37,992 |
-| B5 placebo (shuffled training days) | -3.04% | 7.99% | -0.35 | -29.5% | 117.1x | 71,088 |
+| B4 separate chains per asset | 3.41% | 7.34% | 0.49 | -12.2% | 49.4x | 38,126 |
+| B5 placebo (shuffled training days) | -3.07% | 7.99% | -0.35 | -29.7% | 116.8x | 70,781 |
 
 Forecast quality over 1760 decisions (reference: order-0 distribution of each fold):
 
 | Forecast | Brier score | BSS | 95% CI of BSS (block bootstrap) |
 |---|---|---|---|
-| Order-0 reference | 0.8827 | 0 | - |
-| Joint-state chain | 0.8822 | 0.0005 | [-0.0027, 0.0029] |
-| Separate chains per asset | 0.8877 | -0.0057 | [-0.0119, -0.0001] |
+| Order-0 reference | 0.8826 | 0 | - |
+| Joint-state chain | 0.8821 | 0.0006 | [-0.0027, 0.0029] |
+| Separate chains per asset | 0.8877 | -0.0058 | [-0.0119, -0.0001] |
 | Placebo (shuffled days) | 0.8858 | -0.0035 | [-0.0055, -0.0014] |
-| Persistence | 1.7364 | -0.9671 | - |
+| Persistence | 1.7364 | -0.9672 | - |
 
 Sharpe-ratio difference, joint-state strategy minus baseline (95% block-bootstrap CI):
 
 | Baseline | Difference | 95% CI |
 |---|---|---|
-| B1 buy-and-hold SPY | -1.466 | [-2.234, -0.703] |
-| B2 equal weight 1/N | -1.739 | [-2.163, -1.361] |
-| B3 optimizer without states (ablation) | -1.600 | [-1.988, -1.254] |
-| B4 separate chains per asset | -0.844 | [-1.157, -0.568] |
-| B5 placebo (shuffled training days) | -0.012 | [-0.519, 0.478] |
+| B1 buy-and-hold SPY | -1.434 | [-2.187, -0.668] |
+| B2 equal weight 1/N | -1.706 | [-2.126, -1.336] |
+| B3 optimizer without states (ablation) | -1.568 | [-1.962, -1.222] |
+| B4 separate chains per asset | -0.819 | [-1.129, -0.556] |
+| B5 placebo (shuffled training days) | 0.025 | [-0.478, 0.513] |
 
 Support (FR-07), last fold: 9 of 9 contexts observed, minimum 229, median 378, 0% below n_min. Test decisions: 0.0% in low-support and 0.0% in unsupported contexts (0 back-off events).
 Share of test decisions that backed off, per fold: fold 1: 0%, fold 2: 0%, fold 3: 0%, fold 4: 0%, fold 5: 0%, fold 6: 0%, fold 7: 0%.

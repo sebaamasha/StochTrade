@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy import stats
 
+from .config import count_or_none
+
 SUPPORTED, LOW_SUPPORT, UNSUPPORTED = "supported", "low support", "unsupported"
 
 
@@ -44,7 +46,12 @@ class Forecast:
 
 @dataclass
 class ChainModel:
-    """Empirical transition counts for orders 1..k and the order-0 distribution pi_j = N_j / N."""
+    """Empirical transition counts of order k and the order-0 distribution pi_j = N_j / N.
+
+    `counts[k]` holds the observed contexts of the full order. The counts of a lower order q follow from the
+    training transitions whose last q states match, so they are computed when back-off needs them. Storing
+    all orders 1..k would need time and memory growing with N k^2, which blocks the server for a large k.
+    """
 
     n_states: int
     k: int
@@ -53,34 +60,60 @@ class ChainModel:
     counts: dict[int, dict[tuple[int, ...], np.ndarray]] = field(default_factory=dict)
     pi: np.ndarray | None = None
     N: int = 0
+    _contexts: np.ndarray | None = field(default=None, repr=False)   # N x k, most recent state first
+    _next: np.ndarray | None = field(default=None, repr=False)       # N next states
 
     @classmethod
     def fit(cls, pairs: list[tuple[tuple[int, ...], int]], n_states: int, k: int,
             n_min: int = 100, n_floor: int = 30) -> "ChainModel":
         model = cls(n_states, k, n_min, n_floor)
-        model.counts = {q: {} for q in range(1, k + 1)}
+        full = model.counts[k] = {}
         N_j = np.zeros(n_states, dtype=np.int64)
         for ctx, nxt in pairs:
             if len(ctx) != k:
                 raise ValueError("context length differs from the model order")
             N_j[nxt] += 1
-            for q in range(1, k + 1):
-                sub = ctx[k - q:]                     # the q most recent states
-                arr = model.counts[q].get(sub)
-                if arr is None:
-                    arr = model.counts[q][sub] = np.zeros(n_states, dtype=np.int64)
-                arr[nxt] += 1
+            arr = full.get(ctx)
+            if arr is None:
+                arr = full[ctx] = np.zeros(n_states, dtype=np.int64)
+            arr[nxt] += 1
+        if k > 1 and pairs:                           # only back-off to a lower order needs these
+            model._contexts = np.array([c for c, _ in pairs], dtype=np.int32)[:, ::-1]
+            model._next = np.array([j for _, j in pairs])
         model.N = int(N_j.sum())
         model.pi = N_j / model.N if model.N else np.full(n_states, 1.0 / n_states)
         return model
 
+    def _counts_of(self, ctx: tuple[int, ...]) -> np.ndarray | None:
+        """Next-state counts of a context of any order 1..k, or None when it was never observed."""
+        q = len(ctx)
+        if q in self.counts:
+            return self.counts[q].get(tuple(ctx))
+        if self._contexts is None or not 0 < q < self.k:
+            return None
+        rows = (self._contexts[:, :q] == np.array(ctx[::-1], dtype=np.int32)).all(axis=1)
+        return np.bincount(self._next[rows], minlength=self.n_states) if rows.any() else None
+
+    def _longest_supported_order(self, ctx: tuple[int, ...]) -> int:
+        """Largest order q < k whose context (the last q states) has at least n_floor transitions, or 0.
+
+        A longer context never has more transitions than a shorter one, so q is the n_floor-th largest
+        number of most recent states that a training context shares with ctx.
+        """
+        if self._contexts is None or len(self._contexts) < self.n_floor:
+            return 0
+        differs = self._contexts != np.array(ctx[::-1], dtype=np.int32)
+        shared = np.where(differs.any(axis=1), differs.argmax(axis=1), self.k)
+        i = len(shared) - self.n_floor
+        return min(int(np.partition(shared, i)[i]), self.k - 1)
+
     def n_c(self, ctx: tuple[int, ...]) -> int:
-        arr = self.counts.get(len(ctx), {}).get(tuple(ctx))
+        arr = self._counts_of(ctx)
         return int(arr.sum()) if arr is not None else 0
 
     def empirical(self, ctx: tuple[int, ...]) -> np.ndarray | None:
         """p(j | c) = n_cj / n_c, or None when n_c = 0 (FR-06-D)."""
-        arr = self.counts.get(len(ctx), {}).get(tuple(ctx))
+        arr = self._counts_of(ctx)
         if arr is None or arr.sum() == 0:
             return None
         return arr / arr.sum()
@@ -91,16 +124,15 @@ class ChainModel:
         cls = support_class(n_full, self.n_min, self.n_floor)
         if cls != UNSUPPORTED:
             return Forecast(self.empirical(ctx), self.k, n_full, cls, n_full)
-        for q in range(self.k - 1, 0, -1):            # back off to order k-1, ..., 1
+        q = self._longest_supported_order(ctx)        # back off to order k-1, ..., 1
+        if q > 0:
             sub = tuple(ctx[self.k - q:])
-            n_q = self.n_c(sub)
-            if n_q >= self.n_floor:
-                return Forecast(self.empirical(sub), q, n_full, cls, n_q)
+            return Forecast(self.empirical(sub), q, n_full, cls, self.n_c(sub))
         return Forecast(self.pi.copy(), 0, n_full, cls, self.N)  # finally order 0
 
     def table(self, ctx: tuple[int, ...]) -> list[dict]:
         """Counts, frequencies and Wilson intervals for one context (stored for SC-05)."""
-        arr = self.counts.get(len(ctx), {}).get(tuple(ctx))
+        arr = self._counts_of(ctx)
         n = int(arr.sum()) if arr is not None else 0
         rows = []
         for j in range(self.n_states):
@@ -164,7 +196,7 @@ def support_report(model: ChainModel, forecasts: list[Forecast]) -> dict:
     n_dec = max(len(forecasts), 1)
     return {
         "observed_contexts": int(len(full)),
-        "possible_contexts": int(model.n_states ** model.k),
+        "possible_contexts": count_or_none(model.n_states, model.k),   # None above 2^53
         "support_min": int(supports.min()),
         "support_p10": float(np.percentile(supports, 10)),
         "support_median": float(np.median(supports)),

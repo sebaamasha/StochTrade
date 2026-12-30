@@ -6,10 +6,14 @@ import numpy as np
 from scipy import stats
 
 
+MIN_STD = 1e-12   # a smaller standard deviation of returns is floating-point rounding, not risk
+
+
 def sharpe(returns: np.ndarray, periods_per_year: float, rf: float = 0.0) -> float:
+    """Annualized Sharpe ratio; NaN when the returns do not vary (for example a strategy always in cash)."""
     r = np.asarray(returns, dtype=float) - rf
     sd = r.std(ddof=1)
-    return float(r.mean() / sd * np.sqrt(periods_per_year)) if sd > 0 else float("nan")
+    return float(r.mean() / sd * np.sqrt(periods_per_year)) if sd > MIN_STD else float("nan")
 
 
 def max_drawdown(equity: np.ndarray) -> float:
@@ -71,10 +75,15 @@ def block_indices(n: int, block: int, resamples: int, seed: int) -> np.ndarray:
 
 def bootstrap_ci(statistic, arrays: list[np.ndarray], block: int, resamples: int, seed: int,
                  level: float = 0.95) -> tuple[float, float]:
-    """Percentile CI; the same blocks are applied to every array so that dates stay aligned."""
+    """Percentile CI; the same blocks are applied to every array so that dates stay aligned.
+
+    (NaN, NaN) when the statistic is not defined in any resample.
+    """
     n = len(arrays[0])
     idx = block_indices(n, block, resamples, seed)
     vals = np.array([statistic(*[a[i] for a in arrays]) for i in idx])
     vals = vals[np.isfinite(vals)]
+    if len(vals) == 0:
+        return float("nan"), float("nan")
     alpha = (1 - level) / 2
     return float(np.quantile(vals, alpha)), float(np.quantile(vals, 1 - alpha))

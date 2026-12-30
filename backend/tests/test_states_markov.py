@@ -99,7 +99,7 @@ def test_fr07a_support_classes():
 
 
 def test_fr07b_unsupported_context_uses_order0_and_is_flagged(panel2):
-    strict = ExperimentConfig(n_min=100_000, n_floor=100_000)
+    strict = ExperimentConfig(n_min=100_000, n_floor=99_999)
     from stochtrade.backtest import decide, fit_fold, make_folds
     periods = make_periods(panel2, 1)
     fold = make_folds(panel2, periods, strict)[0]

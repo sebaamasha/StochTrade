@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from stochtrade import __version__  # noqa: E402
 from stochtrade.config import ExperimentConfig  # noqa: E402
 from stochtrade.data import SnapshotStore, SyntheticProvider, build_panel  # noqa: E402
+from stochtrade.holdout import HoldoutLedger  # noqa: E402
 from stochtrade.pipeline import decision_table, run_experiment  # noqa: E402
 from stochtrade.states import assign_categories, context_at, joint_codes, make_periods, quantile_boundaries  # noqa: E402
 
@@ -259,6 +260,7 @@ def main(argv=None):
     ap.add_argument("--snapshot-dir", default="snapshots")
     ap.add_argument("--snapshot-id", default=None, help="reuse an existing snapshot, or 'latest' (no download)")
     ap.add_argument("--resamples", type=int, default=2000)
+    ap.add_argument("--ledger", default="holdout_ledger.json", help="ledger that counts the configurations (FR-11)")
     args = ap.parse_args(argv)
     start, end = dt.date.fromisoformat(args.start), dt.date.fromisoformat(args.end)
     if end >= HOLDOUT_START:
@@ -283,7 +285,9 @@ def main(argv=None):
     prices = snap.prices
     prices = prices[prices["date"] <= np.datetime64(end)]       # a reused snapshot may reach into the holdout
     configs = ROUNDS[args.round]
-    tried = sum(len(c) for r, c in ROUNDS.items() if r <= args.round)   # recorded for the finalize step (FR-11)
+    pre_registered = sum(len(c) for r, c in ROUNDS.items() if r <= args.round)
+    # Configurations tried on real data are counted in the ledger (FR-11); a synthetic check is not a trial.
+    ledger = None if snap.manifest["provider"] == "synthetic" else HoldoutLedger(args.ledger)
 
     results, figs, grids = {}, {}, {}
     quality = build_panel(prices, symbols).report.to_dict()
@@ -293,11 +297,11 @@ def main(argv=None):
             grids[title] = feasibility_grid(build_panel(prices, group), group, period)
     for key, spec in configs.items():
         cfg = ExperimentConfig(**spec, start=start, end=end, bootstrap_resamples=args.resamples, snapshot_id=snap.id)
-        panel = build_panel(prices, cfg.symbols, end=end)
+        panel = build_panel(prices, cfg.symbols, end=end, start=start)
         t0 = time.perf_counter()
-        res = run_experiment(panel, cfg, configurations_evaluated=tried)
+        res = run_experiment(panel, cfg, ledger=ledger)
         print(f"{key}: {cfg.name} done in {time.perf_counter() - t0:.1f} s; Sharpe "
-              f"{res['strategies']['markov']['sharpe']:.3f}, BSS {res['forecast_quality']['markov']['bss']:.4f}", flush=True)
+              f"{num(res['strategies']['markov']['sharpe'])}, BSS {num(res['forecast_quality']['markov']['bss'], 4)}", flush=True)
         results[key] = res
         figs[key] = figures(out, key, res, cfg)
         (out / f"details_{key}.json").write_text(json.dumps(res, default=float))
@@ -306,14 +310,15 @@ def main(argv=None):
     checks = {}
     for key, spec in configs.items():
         cfg = ExperimentConfig(**spec, start=start, end=end)
-        panel = build_panel(prices, cfg.symbols, end=end)
+        panel = build_panel(prices, cfg.symbols, end=end, start=start)
         i = int(np.searchsorted(panel.dates, np.datetime64(cut), side="right") - 1)
         full, short = decision_table(panel, cfg), decision_table(panel.truncated(i), cfg)
         checks[key] = {"compared": len(short), "differences": sum(full[d] != w for d, w in short.items())}
     leakage = {"cut": cut, "by_configuration": checks, "differences": sum(c["differences"] for c in checks.values())}
 
     meta = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "version": __version__,
-            "round": args.round, "configurations_evaluated": tried,
+            "round": args.round, "configurations_pre_registered": pre_registered,
+            "configurations_in_ledger": ledger.configurations_evaluated() if ledger else None,
             "python": platform.python_version()}
     md = report(meta, snap.manifest, quality, results, grids, leakage, figs)
     (out / "POC_RESULTS.md").write_text(md)

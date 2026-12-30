@@ -14,7 +14,7 @@ import numpy as np
 
 from .config import ExperimentConfig, state_digits, state_label
 from .data import Panel
-from .estimates import moments, regularise, representative_returns, shrink
+from .estimates import ESTIMATORS, moments, regularise, representative_returns, shrink
 from .markov import ChainModel, Forecast
 from .optimize import Allocation, allocate
 from .rebalance import D, ZERO, CostModel, rebalance
@@ -24,12 +24,21 @@ from .states import (CONTEXT_GAP, Periods, assign_categories, context_at, joint_
 STRATEGIES = ("markov", "B1", "B2", "B3", "B4", "B5")
 STRATEGY_NAMES = {
     "markov": "Joint-state Markov strategy",
-    "B1": "B1 buy-and-hold SPY",
+    "B1": "B1 buy-and-hold",             # strategy_name adds the asset
     "B2": "B2 equal weight 1/N",
     "B3": "B3 optimizer without states (ablation)",
     "B4": "B4 separate chains per asset",
     "B5": "B5 placebo (shuffled training days)",
 }
+
+
+def benchmark_index(cfg: ExperimentConfig) -> int:
+    """Asset held by B1: SPY, or the first asset of a group without SPY."""
+    return cfg.symbols.index("SPY") if "SPY" in cfg.symbols else 0
+
+
+def strategy_name(strategy: str, cfg: ExperimentConfig) -> str:
+    return f"B1 buy-and-hold {cfg.symbols[benchmark_index(cfg)]}" if strategy == "B1" else STRATEGY_NAMES[strategy]
 
 
 def iso(panel: Panel, i: int) -> str:
@@ -46,6 +55,8 @@ class Fold:
     purged: np.ndarray
     test: np.ndarray
     unsettled_dates: list[str] = field(default_factory=list)
+    #: periods that touch the locked holdout: a development fold never trains on them, nor does its placebo
+    locked: np.ndarray = field(default_factory=lambda: np.zeros(0, dtype=int))
 
     def describe(self, panel: Panel, periods: Periods) -> dict:
         def d(qs):
@@ -63,9 +74,9 @@ class Fold:
 def make_folds(panel: Panel, periods: Periods, cfg: ExperimentConfig, include_holdout: bool = False) -> list[Fold]:
     years = np.array([int(str(x)[:4]) for x in panel.dates])
     k, P = cfg.order, periods.P
-    q_all = np.arange(periods.first_decision_q(k), periods.Q)
-    if len(q_all) == 0:
+    if periods.first_decision_q(k) >= periods.Q:      # the order is longer than the history: no context exists
         return []
+    q_all = np.arange(periods.first_decision_q(k), periods.Q)
     dec = periods.start[q_all] - 1
     end = periods.start[q_all] + P
     ctx_start = periods.start[q_all - k - CONTEXT_GAP]
@@ -73,6 +84,8 @@ def make_folds(panel: Panel, periods: Periods, cfg: ExperimentConfig, include_ho
     in_h = (years >= h0) & (years <= h1)
     hs, he = (np.where(in_h)[0][[0, -1]] if in_h.any() else (None, None))
     overlaps_h = np.zeros(len(q_all), bool) if hs is None else (end >= hs) & (ctx_start <= he)
+    locked = np.zeros(0, int) if hs is None else \
+        np.where((periods.start + P >= hs) & (periods.start <= he))[0]
     data_years = sorted(set(years.tolist()))
     dev_years = [y for y in data_years if y >= cfg.first_test_year and not (h0 <= y <= h1)]
     hold_years = [y for y in data_years if h0 <= y <= h1] if include_holdout else []
@@ -90,7 +103,8 @@ def make_folds(panel: Panel, periods: Periods, cfg: ExperimentConfig, include_ho
         settled_dec = set(dec[test].tolist())
         unsettled = [iso(panel, int(t)) for t in grid if F <= t <= L and int(t) not in settled_dec]
         name = f"holdout {Y}" if is_h else f"fold {i + 1}"
-        folds.append(Fold(name, Y, is_h, q_all[keep], q_all[purged], q_all[test], unsettled))
+        folds.append(Fold(name, Y, is_h, q_all[keep], q_all[purged], q_all[test], unsettled,
+                          locked[:0] if is_h else locked))
     return folds
 
 
@@ -122,7 +136,7 @@ def fit_fold(periods: Periods, fold: Fold, cfg: ExperimentConfig, placebo_seed: 
     codes = joint_codes(C, s)
     seq_C, seq_codes, seq_R = C, codes, periods.returns
     if placebo_seed is not None:                  # B5: shuffle the day order of the training era
-        span = np.arange(0, int(train.max()) + 1)
+        span = np.setdiff1d(np.arange(0, int(train.max()) + 1), fold.locked)
         perm = np.random.default_rng(placebo_seed).permutation(span)
         seq_C, seq_codes, seq_R = C.copy(), codes.copy(), periods.returns.copy()
         seq_C[span], seq_codes[span], seq_R[span] = C[perm], codes[perm], periods.returns[perm]
@@ -137,15 +151,17 @@ def fit_fold(periods: Periods, fold: Fold, cfg: ExperimentConfig, placebo_seed: 
         for a in range(m):
             ca = context_at(seq_C[:, a], int(q), k)
             asset_pairs[a].append((ca, int(seq_C[q, a])))
+    if not pairs:
+        raise ValueError(f"{fold.name}: no training decision has a complete context for this Markov order")
     J = cfg.n_states
     model = ChainModel.fit(pairs, J, k, cfg.n_min, cfg.n_floor)
     H, Cn = np.array(H), np.array(Cn)
     R = representative_returns(np.array([p[1] for p in pairs]), H, s, cfg.estimator)
     mu0, S0 = moments(model.pi, R)
-    asset_models = []
+    asset_models, est = [], ESTIMATORS[cfg.estimator]
     for a in range(m):
         model_a = ChainModel.fit(asset_pairs[a], s, k, cfg.n_min, cfg.n_floor)
-        cat_mean = np.array([H[Cn[:, a] == c, a].mean() if (Cn[:, a] == c).any() else H[:, a].mean()
+        cat_mean = np.array([est(H[Cn[:, a] == c, a]) if (Cn[:, a] == c).any() else est(H[:, a])
                              for c in range(s)])
         asset_models.append((model_a, cat_mean))
     return FoldFit(fold, bounds, C, codes, model, R, mu0, S0, asset_models, len(pairs))
@@ -170,7 +186,7 @@ def decide(fit: FoldFit, strategy: str, q: int, cfg: ExperimentConfig, cache: di
         return Decision(q, None, None, None, _fixed(np.full(m, 1.0 / m)), realized)
     if strategy == "B1":
         w = np.zeros(m)
-        w[cfg.symbols.index("SPY") if "SPY" in cfg.symbols else 0] = 1.0
+        w[benchmark_index(cfg)] = 1.0
         return Decision(q, None, None, None, _fixed(w), realized)
     ctx = context_at(fit.codes, q, k)
     if ctx is None:
@@ -233,21 +249,42 @@ def simulate(panel: Panel, periods: Periods, decisions: list[Decision], cfg: Exp
     values = [ZERO] * m
     cash = D(cfg.budget)
     growth_cash = D(1 + cfg.risk_free)
-    last = None
+    marked, prev = None, None     # session of the prices behind `values`; period of the previous decision
     eq, fills, weights = [], [], []
     total_cost, total_turnover, n_trades = ZERO, 0.0, 0
-    for i, dec in enumerate(decisions):
+    bought = False
+    priced = np.isfinite(panel.adj_open).all(axis=1)
+
+    def settle(to: int) -> None:
+        """Move the positions to the prices of session `to`.
+
+        If that session is missing, the last valid session before it is used and the rest of the move is
+        earned at the next valid price: no return is lost, and no later price is used early (FR-04).
+        """
+        nonlocal values, marked
+        s = marked + int(np.flatnonzero(priced[marked:to + 1])[-1])
+        g = panel.adj_open[s] / panel.adj_open[marked]
+        values, marked = [v * D(x) for v, x in zip(values, g)], s
+
+    for dec in decisions:
         fill = periods.fill_session(dec.q)
-        if last is not None:
-            g = panel.adj_open[fill] / panel.adj_open[last]
-            if np.all(np.isfinite(g)):
-                values = [v * D(x) for v, x in zip(values, g)]
-                cash = cash * growth_cash ** max(1, (fill - last) // periods.P)
+        if prev is not None:
+            # The previous period is settled at its own end. That is this fill, except when a locked holdout
+            # lies between two decisions: its price changes belong to no period and are not earned.
+            end = periods.end_session(prev)
+            if marked is not None:
+                settle(end)
+            if end != fill:
+                marked = None
+            cash = cash * growth_cash
+        if priced[fill]:
+            marked = fill
         equity = sum(values, ZERO) + cash
         eq.append(float(equity))
         fills.append(iso(panel, fill))
-        trade = dec.allocation is not None and (not buy_and_hold or i == 0)
-        if trade and np.all(np.isfinite(panel.open[fill])):
+        trade = dec.allocation is not None and not (buy_and_hold and bought)
+        if trade and priced[fill]:
+            bought = True
             r = rebalance(values, cash, dec.allocation.weights, costs, cfg.band_points, list(panel.open[fill]))
             values, cash = r.values, r.cash
             total_cost += r.cost
@@ -255,11 +292,10 @@ def simulate(panel: Panel, periods: Periods, decisions: list[Decision], cfg: Exp
             n_trades += int(any(t != 0 for t in r.trades))
         e_after = sum(values, ZERO) + cash
         weights.append([float(v / e_after) for v in values])
-        last = fill
-    end = periods.end_session(decisions[-1].q)
-    g = panel.adj_open[end] / panel.adj_open[last]
-    final = sum((v * D(x) for v, x in zip(values, g)), ZERO) + cash * growth_cash
-    eq.append(float(final))
+        prev = dec.q
+    if marked is not None:
+        settle(periods.end_session(prev))
+    eq.append(float(sum(values, ZERO) + cash * growth_cash))
     eq_arr = np.array(eq)
     return Simulation(fills, eq_arr, eq_arr[1:] / eq_arr[:-1] - 1, weights, float(total_cost), total_turnover, n_trades)
 

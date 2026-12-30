@@ -178,6 +178,9 @@ class SnapshotStore:
             raise ValueError(f"snapshot {sid} failed its integrity check")
         return Snapshot(sid, path, manifest)
 
+    def exists(self, sid: str) -> bool:
+        return sid in self.list()
+
     def list(self) -> list[str]:
         return sorted(p.name for p in self.root.iterdir() if (p / "manifest.json").exists())
 
@@ -296,10 +299,16 @@ class Panel:
                      self.adj_open[sl], self.valid[sl], self.report)
 
 
-def build_panel(prices: pd.DataFrame, symbols: tuple[str, ...] | list[str], end: dt.date | None = None) -> Panel:
-    """Validate prices and build the balanced panel used by the analysis (FR-04)."""
+def build_panel(prices: pd.DataFrame, symbols: tuple[str, ...] | list[str], end: dt.date | None = None,
+                start: dt.date | None = None) -> Panel:
+    """Validate prices and build the balanced panel used by the analysis (FR-04).
+
+    Prices outside the experiment's history (before start, after end) are not used at all.
+    """
     df = normalise_prices(prices)
     df = df[df["symbol"].isin(symbols)]
+    if start is not None:
+        df = df[df["date"] >= pd.Timestamp(start)]
     if end is not None:
         df = df[df["date"] <= pd.Timestamp(end)]
     if df.empty:
