@@ -107,8 +107,8 @@ def context_at(codes: np.ndarray, q: int, k: int, gap: int = CONTEXT_GAP) -> tup
     first = q - gap - k
     if first < 0:
         return None
-    ctx = tuple(int(c) for c in codes[first:q - gap])
-    if len(ctx) != k or any(c < 0 for c in ctx):
+    ctx = tuple(np.asarray(codes[first:q - gap], dtype=int).tolist())
+    if len(ctx) != k or min(ctx, default=0) < 0:
         return None
     return ctx
 

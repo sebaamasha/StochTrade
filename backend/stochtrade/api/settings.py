@@ -36,6 +36,7 @@ class Settings:
     max_active_runs_per_user: int = 2   # NFR-04-E
     max_active_runs_total: int = 10
     job_timeout_seconds: int = 1200
+    recovery_seconds: float = 60        # how often runs whose worker died are looked for (separate workers only)
 
     @classmethod
     def from_env(cls) -> "Settings":

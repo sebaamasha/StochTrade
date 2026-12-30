@@ -8,7 +8,7 @@ import uuid
 from fastapi_users_db_sqlalchemy import SQLAlchemyBaseUserTableUUID
 from fastapi_users_db_sqlalchemy.access_token import SQLAlchemyBaseAccessTokenTableUUID
 from fastapi_users_db_sqlalchemy.generics import GUID
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, String, Text, create_engine
+from sqlalchemy import JSON, BigInteger, Boolean, DateTime, ForeignKey, Integer, String, Text, create_engine
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -40,6 +40,17 @@ class Experiment(Base):
     config: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SubmissionLock(Base):
+    """One row that every submission updates first, so that submissions take their turn (NFR-04-E).
+
+    The database holds the lock until commit, also between several server processes.
+    """
+
+    __tablename__ = "submission_lock"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    submissions: Mapped[int] = mapped_column(BigInteger, default=0)
 
 
 class Run(Base):

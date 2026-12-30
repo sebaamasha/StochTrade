@@ -8,9 +8,11 @@ inputs and ORM queries (NFR-04-C), secrets from the environment (NFR-04-D), and 
 
 from __future__ import annotations
 
+import asyncio
+import logging
 import secrets
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
@@ -22,18 +24,21 @@ from fastapi_users.authentication import AuthenticationBackend, CookieTransport
 from fastapi_users.authentication.strategy.db import DatabaseStrategy
 from fastapi_users_db_sqlalchemy import SQLAlchemyUserDatabase
 from fastapi_users_db_sqlalchemy.access_token import SQLAlchemyAccessTokenDatabase
-from pydantic import BaseModel
-from sqlalchemy import func, select
+from pydantic import BaseModel, ValidationError
+from sqlalchemy import func, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from .. import __version__
 from ..config import ExperimentConfig, feasibility
-from ..data import SnapshotStore
-from .db import (ACTIVE, CANCELLED, FAILED, QUEUED, AccessToken, Base, Experiment, Run, User,
-                 async_engine, async_sessions)
+from ..data import SnapshotStore, build_panel, xnys_sessions
+from .db import (ACTIVE, CANCELLED, FAILED, QUEUED, AccessToken, Base, Experiment, Run,
+                 SubmissionLock, User, async_engine, async_sessions)
 from .jobs import DeferredQueue, InlineQueue, RQQueue, recover_interrupted
 from .settings import Settings
+
+log = logging.getLogger("stochtrade")
 
 SESSION_COOKIE = "stochtrade_session"
 CSRF_COOKIE = "stochtrade_csrf"
@@ -100,19 +105,41 @@ def create_app(settings: Settings | None = None, queue=None) -> FastAPI:
     sessions = async_sessions(engine)
     if queue is None:
         queue = {
-            "inline": lambda: InlineQueue(settings.sync_database_url, settings.snapshot_dir),
-            "deferred": lambda: DeferredQueue(settings.sync_database_url, settings.snapshot_dir),
+            "inline": lambda: InlineQueue(settings.sync_database_url, settings.snapshot_dir, settings.ledger_path),
+            "deferred": lambda: DeferredQueue(settings.sync_database_url, settings.snapshot_dir, settings.ledger_path),
             "rq": lambda: RQQueue(settings.sync_database_url, settings.snapshot_dir, settings.redis_url,
-                                  timeout_seconds=settings.job_timeout_seconds),
+                                  timeout_seconds=settings.job_timeout_seconds, ledger_path=settings.ledger_path),
         }[settings.queue_backend]()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
-        await run_in_threadpool(recover_interrupted, settings.sync_database_url)
+        async with sessions() as s:
+            if await s.get(SubmissionLock, 1) is None:
+                s.add(SubmissionLock(id=1, submissions=0))
+                with suppress(IntegrityError):              # another server process created it first
+                    await s.commit()
+        await recover()
+        # A separate worker can die while the API stays up, so its runs are also checked regularly.
+        watcher = asyncio.create_task(watch_runs()) if queue.external else None
         yield
+        if watcher:
+            watcher.cancel()
+            with suppress(asyncio.CancelledError):
+                await watcher
         await engine.dispose()
+
+    async def recover():
+        await run_in_threadpool(recover_interrupted, settings.sync_database_url, queue)
+
+    async def watch_runs():
+        while True:
+            await asyncio.sleep(settings.recovery_seconds)
+            try:
+                await recover()
+            except Exception:                               # e.g. the database is busy: try again next time
+                log.exception("the check of unfinished runs failed")
 
     app = FastAPI(title="StochTrade POC API", version=__version__, lifespan=lifespan)
     app.state.settings, app.state.queue = settings, queue
@@ -121,8 +148,17 @@ def create_app(settings: Settings | None = None, queue=None) -> FastAPI:
     async def validation_error(request: Request, exc: RequestValidationError):
         # One message per invalid field (FR-02). The rejected input is not echoed back: it may be
         # non-finite (NaN cannot be encoded as JSON) and repeating user input is unnecessary.
-        detail = [{"field": ".".join(str(x) for x in e.get("loc", ())[1:]) or "body",
-                   "msg": e.get("msg"), "type": e.get("type")} for e in exc.errors()]
+        # The same holds for names of unknown fields and for library messages that quote the input.
+        detail = []
+        for e in exc.errors():
+            loc, msg = list(e.get("loc", ()))[1:], e.get("msg")
+            if e.get("type") == "extra_forbidden":
+                loc, msg = loc[:-1], "Unknown fields are not permitted"
+            elif loc[-1:] == ["email"] and e.get("type") == "value_error":
+                msg = "Not a valid email address"
+            elif e.get("type") == "uuid_parsing":
+                msg = "Not a valid identifier"
+            detail.append({"field": ".".join(str(x) for x in loc) or "body", "msg": msg, "type": e.get("type")})
         return JSONResponse({"detail": detail}, status_code=422)
     app.add_middleware(CSRFMiddleware, secure=settings.cookie_secure, max_age=settings.session_seconds)
 
@@ -160,6 +196,19 @@ def create_app(settings: Settings | None = None, queue=None) -> FastAPI:
     app.include_router(users.get_register_router(UserRead, UserCreate), prefix="/auth", tags=["auth"])
 
     # ------------------------------------------------------------------ helpers
+    def field_error(field: str, msg: str) -> HTTPException:
+        """422 in the same form as the validation errors of FR-02."""
+        return HTTPException(422, [{"field": field, "msg": msg, "type": "value_error"}])
+
+    def resolve_snapshot(cfg: ExperimentConfig) -> str | None:
+        """The snapshot the configuration names, or the latest one (None when there is no snapshot yet)."""
+        store = SnapshotStore(settings.snapshot_dir)
+        if cfg.snapshot_id is None:
+            return store.latest()
+        if not store.exists(cfg.snapshot_id):
+            raise field_error("config.snapshot_id", "This data snapshot does not exist")
+        return cfg.snapshot_id
+
     async def own_experiment(session: AsyncSession, eid: uuid.UUID, user: User) -> Experiment:
         exp = await session.get(Experiment, eid)
         if exp is None or exp.owner_id != user.id:      # same answer for missing and foreign (NFR-04-B)
@@ -174,18 +223,38 @@ def create_app(settings: Settings | None = None, queue=None) -> FastAPI:
 
     async def submit(session: AsyncSession, user: User, exp: Experiment, parent: uuid.UUID | None = None,
                      config: dict | None = None) -> Run:
+        try:
+            cfg = ExperimentConfig(**(config if config is not None else exp.config))
+        except ValidationError:                             # saved under earlier limits
+            raise field_error("config", "The saved configuration is outside the allowed limits; edit the "
+                                        "experiment and save it again") from None
+        # The run names its snapshot from now on: a refresh while it waits must not change its data (FR-03-B).
+        sid = await run_in_threadpool(resolve_snapshot, cfg)
+        cfg = cfg.model_copy(update={"snapshot_id": sid})
+        # Concurrent submissions wait here until the previous one is committed, so each count is up to date.
+        await session.execute(update(SubmissionLock).where(SubmissionLock.id == 1)
+                              .values(submissions=SubmissionLock.submissions + 1))
         mine = await session.scalar(select(func.count()).select_from(Run).where(
             Run.owner_id == user.id, Run.status.in_(ACTIVE)))
         total = await session.scalar(select(func.count()).select_from(Run).where(Run.status.in_(ACTIVE)))
         if mine >= settings.max_active_runs_per_user or total >= settings.max_active_runs_total:
+            await session.rollback()
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many active runs; wait for one to finish")
-        cfg = ExperimentConfig(**(config if config is not None else exp.config))
         run = Run(owner_id=user.id, experiment_id=exp.id, config=cfg.model_dump(mode="json"),
                   config_hash=cfg.config_hash(), parent_run_id=parent)
         run.mark(QUEUED, "queued")
         session.add(run)
         await session.commit()
-        await run_in_threadpool(app.state.queue.enqueue, str(run.id))
+        try:
+            await run_in_threadpool(app.state.queue.enqueue, str(run.id))
+        except Exception as exc:                            # e.g. Redis is down: do not leave the run Queued
+            log.error("run %s could not be queued: %s", run.id, type(exc).__name__)
+            await session.refresh(run)
+            if run.status == QUEUED:
+                run.mark(FAILED, "failed", "the job queue is unavailable; start the run again later")
+                await session.commit()
+                raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
+                                    "The job queue is unavailable; the run was not started") from None
         await session.refresh(run)
         return run
 
@@ -202,14 +271,20 @@ def create_app(settings: Settings | None = None, queue=None) -> FastAPI:
 
     @app.post("/api/preview", tags=["experiments"])
     async def preview(body: ExperimentIn, user: User = Depends(current_user)):
-        store = SnapshotStore(settings.snapshot_dir)
-        sid = body.config.snapshot_id or store.latest()
-        sessions_n = 5290
-        if sid:
-            cov = store.get(sid).manifest["coverage"]
-            rows = [cov[s]["rows"] for s in body.config.symbols if s in cov and cov[s]["rows"]]
-            sessions_n = min(rows) if rows else sessions_n
-        return {"snapshot_id": sid, **feasibility(body.config, sessions_n)}
+        cfg = body.config
+        sid = await run_in_threadpool(resolve_snapshot, cfg)
+
+        def count_sessions() -> int:
+            """Valid sessions of the experiment's own history; without a snapshot, the exchange calendar."""
+            if sid is None:
+                return len(xnys_sessions(cfg.start, cfg.end))
+            prices = SnapshotStore(settings.snapshot_dir).get(sid).prices
+            try:
+                return int(build_panel(prices, cfg.symbols, end=cfg.end, start=cfg.start).valid.sum())
+            except ValueError:
+                raise field_error("config", "The snapshot has no common prices for these assets and dates") from None
+
+        return {"snapshot_id": sid, **feasibility(cfg, await run_in_threadpool(count_sessions))}
 
     @app.post("/api/experiments", status_code=201, tags=["experiments"])
     async def create_experiment(body: ExperimentIn, user: User = Depends(current_user),

@@ -16,7 +16,7 @@ from stochtrade.data import SnapshotStore, SyntheticProvider
 
 PASSWORD = "correct horse battery"
 CONFIG = {"name": "SPY TLT GLD", "symbols": ["SPY", "TLT", "GLD"], "end": "2015-12-31",
-          "first_test_year": 2013, "bootstrap_resamples": 100}
+          "first_test_year": 2013, "bootstrap_resamples": 500}
 
 
 @pytest.fixture(scope="module")

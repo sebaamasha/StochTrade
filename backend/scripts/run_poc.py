@@ -1,8 +1,9 @@
 """StochTrade POC on real data: python scripts/run_poc.py --provider yfinance
 
 Downloads SPY, TLT and GLD for 2005-2019 only (the 2020-2025 holdout is never fetched), stores an
-immutable snapshot, validates it, runs the pre-registered configurations on the training folds
-2013-2019, and writes a Markdown report, a JSON summary and figures to --out.
+immutable snapshot, validates it, runs the pre-registered configurations of one round (docs/POC.md,
+Section 4) on the training folds 2013-2019, and writes a Markdown report, a JSON summary and figures
+to --out.
 """
 
 from __future__ import annotations
@@ -23,17 +24,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from stochtrade import __version__  # noqa: E402
 from stochtrade.config import ExperimentConfig  # noqa: E402
 from stochtrade.data import SnapshotStore, SyntheticProvider, build_panel  # noqa: E402
+from stochtrade.holdout import HoldoutLedger  # noqa: E402
 from stochtrade.pipeline import decision_table, run_experiment  # noqa: E402
 from stochtrade.states import assign_categories, context_at, joint_codes, make_periods, quantile_boundaries  # noqa: E402
 
 HOLDOUT_START = dt.date(2020, 1, 1)
 
-#: Pre-registered POC configurations (fixed before any result was seen).
-CONFIGS = {
+#: Pre-registered configurations by round. Round 1 was fixed before any real-data result was seen;
+#: round 2 after the results of round 1 and before any result of its own. The first is the main one.
+ROUNDS = {1: {
     "A": dict(name="A: 3 ETFs, s = 3 (SPY, TLT, GLD)", symbols=("SPY", "TLT", "GLD"), categories=3),
     "B": dict(name="B: 3 ETFs, s = 2 (SPY, TLT, GLD)", symbols=("SPY", "TLT", "GLD"), categories=2),
     "C": dict(name="C: 2 ETFs, s = 3 (SPY, TLT; SRS default)", symbols=("SPY", "TLT"), categories=3),
-}
+}, 2: {
+    "D": dict(name="D: weekly, 2 ETFs, s = 2 (SPY, TLT; main)", symbols=("SPY", "TLT"), categories=2, period=5),
+    "E": dict(name="E: weekly, 3 ETFs, s = 2 (SPY, TLT, GLD)", symbols=("SPY", "TLT", "GLD"), categories=2, period=5),
+    "F": dict(name="F: daily, 2 ETFs, s = 2 (SPY, TLT)", symbols=("SPY", "TLT"), categories=2),
+}}
 
 
 def pct(x, d=2):
@@ -48,9 +55,13 @@ def ci(c, f=num):
     return f"[{f(c[0])}, {f(c[1])}]"
 
 
-def feasibility_grid(panel, symbols, n_min=100, n_floor=30):
+def pval(p):
+    return "n/a" if p is None else "< 0.0001" if p < 0.0001 else f"{p:.4f}"
+
+
+def feasibility_grid(panel, symbols, period=1, n_min=100, n_floor=30):
     """Actual support per context on the whole snapshot (preview semantics of FR-02; no evaluation)."""
-    periods = make_periods(panel, 1)
+    periods = make_periods(panel, period)
     rows = []
     for s in (2, 3):
         bounds = [quantile_boundaries(periods.returns[:, a], s) for a in range(len(symbols))]
@@ -133,7 +144,7 @@ def figures(out: Path, key: str, res: dict, cfg: ExperimentConfig):
 
 def report(meta, snap, quality, results, grids, leakage, figs) -> str:
     L = []
-    L.append("# StochTrade POC: results" + (" on synthetic data (pipeline check)" if snap["provider"] == "synthetic"
+    L.append(f"# StochTrade POC: results of round {meta['round']}" + (" on synthetic data (pipeline check)" if snap["provider"] == "synthetic"
                                             else " on real market data") + "\n")
     L.append(f"Generated {meta['generated_at']} by `scripts/run_poc.py` (stochtrade {meta['version']}, Python {meta['python']}).")
     L.append(f"Data provider: **{snap['provider']}** {snap['provider_version']}. "
@@ -151,10 +162,16 @@ def report(meta, snap, quality, results, grids, leakage, figs) -> str:
              f"non-positive prices {len(quality['non_positive'])}, missing sessions {len(quality['missing'])}, "
              f"inconsistent adjustment factors {len(quality['inconsistent_adjustment'])}; "
              f"sessions excluded from the panel: {len(quality['excluded_sessions'])}.")
+    if quality["adjustment_summary"]:
+        L.append("\nSize of the inconsistent adjustment factors, which is the error each can put into the return of one "
+                 "day (1 bp = 0.01%):\n")
+        L.append("| Symbol | Issues | Median (bps) | Largest (bps) | Date of the largest |\n|---|---|---|---|---|")
+        for a in quality["adjustment_summary"]:
+            L.append(f"| {a['symbol']} | {a['issues']} | {a['median_bps']:.3f} | {a['max_bps']:.3f} | {a['max_date']} |")
     if quality["missing"][:5]:
         L.append("First missing sessions: " + ", ".join(f"{m['symbol']} {m['date']}" for m in quality["missing"][:5]) + ".")
     L.append("\n## 2. Enough transitions per context (FR-02 preview, FR-07)\n")
-    L.append("Actual transitions per context over the whole 2005-2019 snapshot, P = 1. Supported: n_c >= 100; "
+    L.append("Actual transitions per context over the whole 2005-2019 snapshot. Supported: n_c >= 100; "
              "unsupported (back-off): n_c < 30. Training folds have fewer transitions than these totals.\n")
     for group, rows in grids.items():
         L.append(f"**{group}**\n")
@@ -164,16 +181,18 @@ def report(meta, snap, quality, results, grids, leakage, figs) -> str:
                      f"{r['median']:.0f} | {pct(r['share_supported'], 0)} | {pct(r['share_unsupported'], 0)} |")
         L.append("")
     L.append("## 3. Walk-forward on the training folds 2013-2019\n")
-    L.append("Decision at the close, fill at the next open, P = 1 session, costs 5 bps fees + 5 bps slippage, "
+    L.append("Decision at the close, fill at the next open, held for P sessions, costs 5 bps fees + 5 bps slippage, "
              "no-trade band 2 points, empirical frequencies, long-only, no cap. Each fold refits on an expanding window "
              "with purging (FR-11).\n")
     for key, res in results.items():
         cfg = res["config"]
         L.append(f"### {cfg['name']}\n")
-        L.append(f"Run time: {res['runtime_seconds']:.1f} s. Config hash `{res['config_hash'][:16]}`.\n")
-        L.append("| Strategy | Annual return | Volatility | Sharpe | Max drawdown | Turnover / year | Costs (USD) |\n|---|---|---|---|---|---|---|")
+        L.append(f"P = {cfg['period']} session{'s' if cfg['period'] > 1 else ''}. Run time: {res['runtime_seconds']:.1f} s. Config hash `{res['config_hash'][:16]}`.\n")
+        L.append("| Strategy | Annual return | Before costs | Volatility | Sharpe | Sharpe before costs | Max drawdown | "
+                 "Turnover / year | Costs (USD) |\n|---|---|---|---|---|---|---|---|---|")
         for s, v in res["strategies"].items():
-            L.append(f"| {v['name']} | {pct(v['annual_return'])} | {pct(v['annual_volatility'])} | {num(v['sharpe'], 2)} | "
+            L.append(f"| {v['name']} | {pct(v['annual_return'])} | {pct(v['before_costs']['annual_return'])} | "
+                     f"{pct(v['annual_volatility'])} | {num(v['sharpe'], 2)} | {num(v['before_costs']['sharpe'], 2)} | "
                      f"{pct(v['max_drawdown'], 1)} | {v['turnover_per_year']:.1f}x | {v['total_costs']:,.0f} |")
         fq = res["forecast_quality"]
         dg = res["diagnostics"]
@@ -190,6 +209,19 @@ def report(meta, snap, quality, results, grids, leakage, figs) -> str:
             k2 = f"sharpe_difference_vs_{s}"
             if k2 in dg:
                 L.append(f"| {res['strategies'][s]['name']} | {num(dg[k2]['estimate'], 3)} | {ci(dg[k2]['ci95'])} |")
+        chi, o = res["chi_square"], res["chi_square"]["overall"]
+        if o:
+            L.append(f"\nDoes the next state depend on the current one? Chi-square on the {o['transitions']} training transitions "
+                     f"of {chi['fold']}: statistic {o['statistic']:.1f}, {o['df']} degrees of freedom, p {pval(o['p_value'])}"
+                     + (f" (approximate: {pct(o['share_expected_below_5'], 0)} of the cells expect fewer than 5)"
+                        if o["share_expected_below_5"] > 0.2 else "")
+                     + ". A small p means dependence of any kind, for example clustered volatility, not that the "
+                       "direction can be predicted.\n")
+            L.append("| Context | Transitions | Chi-square against order 0 | p | p (Holm) |\n|---|---|---|---|---|")
+            for r in sorted(chi["contexts"], key=lambda r: r["p_value"])[:9]:
+                L.append(f"| {r['context']} | {r['n_c']} | {r['statistic']:.1f} | {pval(r['p_value'])} | {pval(r['p_value_holm'])} |")
+            if len(chi["contexts"]) > 9:
+                L.append(f"\nThe 9 contexts with the smallest p of {len(chi['contexts'])}; all are in `summary.json`.")
         sup = res["support_all_test_decisions"]
         L.append(f"\nSupport (FR-07), last fold: {sup['observed_contexts']} of {sup['possible_contexts']} contexts observed, "
                  f"minimum {sup['support_min']}, median {sup['support_median']:.0f}, {pct(sup['share_contexts_below_n_min'], 0)} "
@@ -199,16 +231,19 @@ def report(meta, snap, quality, results, grids, leakage, figs) -> str:
         L.append(f"Share of test decisions that backed off, per fold: {per_fold}.")
         unsettled = [d for f in res["folds"] for d in f["unsettled_decisions"]]
         if unsettled:
-            L.append(f"\nNot settled: {', '.join(unsettled)} (their holding period ends in January 2020, inside the locked holdout).")
+            L.append(f"\nNot settled: {', '.join(unsettled)} (the holding period ends in January 2020, inside the locked holdout).")
         L.append("")
         for f in figs[key]:
             L.append(f"![{f}]({f})")
         L.append("")
     L.append("## 4. No look-ahead on real data (FR-11-C)\n")
-    L.append(f"Configuration A was run on the full snapshot and on the snapshot truncated at {leakage['cut']}: "
-             f"{leakage['compared']} decisions up to the cut-off were compared, {leakage['differences']} differed.\n")
-    L.append("## 5. Fold dates (Table 25)\n")
-    first = next(iter(results.values()))
+    L.append(f"Each configuration was run on the full snapshot and on the snapshot truncated at {leakage['cut']}, and the "
+             "decisions up to the cut-off were compared.\n")
+    L.append("| Configuration | Decisions compared | Different |\n|---|---|---|")
+    for key, c in leakage["by_configuration"].items():
+        L.append(f"| {key} | {c['compared']} | {c['differences']} |")
+    key, first = next(iter(results.items()))
+    L.append(f"\n## 5. Fold dates (configuration {key})\n")
     L.append("| Fold | Training decisions | Purged | Test decisions |\n|---|---|---|---|")
     for f in first["folds"]:
         L.append(f"| {f['fold']} | {f['train_first']} to {f['train_last']} | {', '.join(f['purged'])} | {f['test_first']} to {f['test_last']} |")
@@ -220,10 +255,12 @@ def main(argv=None):
     ap.add_argument("--provider", choices=["yfinance", "synthetic"], default="yfinance")
     ap.add_argument("--start", default="2005-01-03")
     ap.add_argument("--end", default="2019-12-31")
+    ap.add_argument("--round", type=int, choices=sorted(ROUNDS), default=2, help="pre-registered round to run")
     ap.add_argument("--out", default="poc_results")
     ap.add_argument("--snapshot-dir", default="snapshots")
-    ap.add_argument("--snapshot-id", default=None, help="reuse an existing snapshot (no download)")
+    ap.add_argument("--snapshot-id", default=None, help="reuse an existing snapshot, or 'latest' (no download)")
     ap.add_argument("--resamples", type=int, default=2000)
+    ap.add_argument("--ledger", default="holdout_ledger.json", help="ledger that counts the configurations (FR-11)")
     args = ap.parse_args(argv)
     start, end = dt.date.fromisoformat(args.start), dt.date.fromisoformat(args.end)
     if end >= HOLDOUT_START:
@@ -233,7 +270,10 @@ def main(argv=None):
     store = SnapshotStore(args.snapshot_dir)
     symbols = ["SPY", "TLT", "GLD"]
     if args.snapshot_id:
-        snap = store.get(args.snapshot_id)
+        sid = store.latest() if args.snapshot_id == "latest" else args.snapshot_id
+        if sid is None:
+            ap.error("no snapshot to reuse: run once without --snapshot-id")
+        snap = store.get(sid)
     else:
         if args.provider == "yfinance":
             from stochtrade.data_yfinance import YFinanceProvider
@@ -243,30 +283,42 @@ def main(argv=None):
         snap = store.create(provider, symbols, start, end)
     print(f"snapshot {snap.id} ({snap.manifest['provider']}), {snap.manifest['rows']} rows", flush=True)
     prices = snap.prices
+    prices = prices[prices["date"] <= np.datetime64(end)]       # a reused snapshot may reach into the holdout
+    configs = ROUNDS[args.round]
+    pre_registered = sum(len(c) for r, c in ROUNDS.items() if r <= args.round)
+    # Configurations tried on real data are counted in the ledger (FR-11); a synthetic check is not a trial.
+    ledger = None if snap.manifest["provider"] == "synthetic" else HoldoutLedger(args.ledger)
 
     results, figs, grids = {}, {}, {}
     quality = build_panel(prices, symbols).report.to_dict()
     for group in (("SPY", "TLT", "GLD"), ("SPY", "TLT")):
-        grids[" + ".join(group)] = feasibility_grid(build_panel(prices, group), group)
-    for key, spec in CONFIGS.items():
+        for period in sorted({c.get("period", 1) for c in configs.values()}):
+            title = f"{' + '.join(group)}, P = {period}"
+            grids[title] = feasibility_grid(build_panel(prices, group), group, period)
+    for key, spec in configs.items():
         cfg = ExperimentConfig(**spec, start=start, end=end, bootstrap_resamples=args.resamples, snapshot_id=snap.id)
-        panel = build_panel(prices, cfg.symbols, end=end)
+        panel = build_panel(prices, cfg.symbols, end=end, start=start)
         t0 = time.perf_counter()
-        res = run_experiment(panel, cfg)
+        res = run_experiment(panel, cfg, ledger=ledger)
         print(f"{key}: {cfg.name} done in {time.perf_counter() - t0:.1f} s; Sharpe "
-              f"{res['strategies']['markov']['sharpe']:.3f}, BSS {res['forecast_quality']['markov']['bss']:.4f}", flush=True)
+              f"{num(res['strategies']['markov']['sharpe'])}, BSS {num(res['forecast_quality']['markov']['bss'], 4)}", flush=True)
         results[key] = res
         figs[key] = figures(out, key, res, cfg)
         (out / f"details_{key}.json").write_text(json.dumps(res, default=float))
 
-    cfgA = ExperimentConfig(**CONFIGS["A"], start=start, end=end, bootstrap_resamples=args.resamples)
-    panelA = build_panel(prices, cfgA.symbols, end=end)
     cut = "2016-06-30"
-    i = int(np.searchsorted(panelA.dates, np.datetime64(cut), side="right") - 1)
-    full, short = decision_table(panelA, cfgA), decision_table(panelA.truncated(i), cfgA)
-    leakage = {"cut": cut, "compared": len(short), "differences": sum(full[d] != w for d, w in short.items())}
+    checks = {}
+    for key, spec in configs.items():
+        cfg = ExperimentConfig(**spec, start=start, end=end)
+        panel = build_panel(prices, cfg.symbols, end=end, start=start)
+        i = int(np.searchsorted(panel.dates, np.datetime64(cut), side="right") - 1)
+        full, short = decision_table(panel, cfg), decision_table(panel.truncated(i), cfg)
+        checks[key] = {"compared": len(short), "differences": sum(full[d] != w for d, w in short.items())}
+    leakage = {"cut": cut, "by_configuration": checks, "differences": sum(c["differences"] for c in checks.values())}
 
     meta = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "version": __version__,
+            "round": args.round, "configurations_pre_registered": pre_registered,
+            "configurations_in_ledger": ledger.configurations_evaluated() if ledger else None,
             "python": platform.python_version()}
     md = report(meta, snap.manifest, quality, results, grids, leakage, figs)
     (out / "POC_RESULTS.md").write_text(md)

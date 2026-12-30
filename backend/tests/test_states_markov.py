@@ -99,7 +99,7 @@ def test_fr07a_support_classes():
 
 
 def test_fr07b_unsupported_context_uses_order0_and_is_flagged(panel2):
-    strict = ExperimentConfig(n_min=100_000, n_floor=100_000)
+    strict = ExperimentConfig(n_min=100_000, n_floor=99_999)
     from stochtrade.backtest import decide, fit_fold, make_folds
     periods = make_periods(panel2, 1)
     fold = make_folds(panel2, periods, strict)[0]
@@ -133,3 +133,19 @@ def test_fr07c_support_report_hand_calculation():
 def test_wilson_interval_known_value():
     lo, hi = wilson_interval(5, 10)
     assert round(lo, 4) == 0.2366 and round(hi, 4) == 0.7634
+
+
+def test_chi_square_report_separates_dependent_from_independent_states():
+    from scipy import stats
+
+    from stochtrade.markov import chi_square_report
+
+    table = np.array([[60, 40], [30, 70]])
+    pairs = [((c,), j) for c in range(2) for j in range(2) for _ in range(table[c, j])]
+    rep = chi_square_report(ChainModel.fit(pairs, 2, 1))
+    ref = stats.chi2_contingency(table, correction=False)
+    assert rep["overall"]["statistic"] == pytest.approx(ref.statistic) and rep["overall"]["df"] == ref.dof
+    assert rep["overall"]["p_value"] == pytest.approx(ref.pvalue) and rep["overall"]["p_value"] < 0.001
+    assert all(r["p_value"] <= r["p_value_holm"] <= 1 for r in rep["contexts"])
+    same = [((c,), j) for c in range(2) for j in range(2) for _ in range(50)]
+    assert chi_square_report(ChainModel.fit(same, 2, 1))["overall"]["p_value"] == pytest.approx(1.0)

@@ -1,0 +1,35 @@
+{
+  "id": "snap-20261224T112741502110Z-79808e5e9e",
+  "provider": "yfinance",
+  "provider_version": "1.9.0",
+  "terms_url": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+  "retrieved_at": "2026-12-24T11:27:41.502110+00:00",
+  "symbols": [
+    "SPY",
+    "TLT",
+    "GLD"
+  ],
+  "requested_start": "2005-01-03",
+  "requested_end": "2019-12-31",
+  "coverage": {
+    "SPY": {
+      "rows": 3775,
+      "first": "2005-01-03",
+      "last": "2019-12-31"
+    },
+    "TLT": {
+      "rows": 3775,
+      "first": "2005-01-03",
+      "last": "2019-12-31"
+    },
+    "GLD": {
+      "rows": 3775,
+      "first": "2005-01-03",
+      "last": "2019-12-31"
+    }
+  },
+  "late_starts": [],
+  "adjustment_policy": "adjusted open = open x adj_close / close; returns from adjusted prices, execution at unadjusted prices",
+  "rows": 11325,
+  "sha256": "79808e5e9eacbb0c44dad7ddbd014b7204285c0291585a4d98159d52c1b5f730"
+}

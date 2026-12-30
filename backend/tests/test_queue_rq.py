@@ -28,11 +28,11 @@ def test_rq_worker_executes_a_queued_run(tmp_path):
     from rq import SimpleWorker
 
     snaps = tmp_path / "snaps"
-    SnapshotStore(snaps).create(SyntheticProvider(seed=9), ["SPY", "TLT"], dt.date(2005, 1, 3), dt.date(2014, 12, 31))
+    snap = SnapshotStore(snaps).create(SyntheticProvider(seed=9), ["SPY", "TLT"], dt.date(2005, 1, 3), dt.date(2014, 12, 31))
     url = f"sqlite:///{tmp_path}/q.db"
     engine = sync_engine(url)
     Base.metadata.create_all(engine)
-    cfg = ExperimentConfig(end=dt.date(2014, 12, 31), bootstrap_resamples=100)
+    cfg = ExperimentConfig(end=dt.date(2014, 12, 31), bootstrap_resamples=500, snapshot_id=snap.id)
     with Session(engine) as s:
         user = User(id=uuid.uuid4(), email="w@example.com", hashed_password="x", is_active=True,
                     is_superuser=False, is_verified=True)

@@ -178,6 +178,9 @@ class SnapshotStore:
             raise ValueError(f"snapshot {sid} failed its integrity check")
         return Snapshot(sid, path, manifest)
 
+    def exists(self, sid: str) -> bool:
+        return sid in self.list()
+
     def list(self) -> list[str]:
         return sorted(p.name for p in self.root.iterdir() if (p / "manifest.json").exists())
 
@@ -213,8 +216,22 @@ class QualityReport:
     def issue_count(self) -> int:
         return len(self.duplicates) + len(self.non_positive) + len(self.missing) + len(self.inconsistent_adjustment)
 
+    def adjustment_summary(self) -> list[dict]:
+        """Number and size of the inconsistent adjustment factors of each symbol."""
+        by_symbol: dict[str, list[dict]] = {}
+        for issue in self.inconsistent_adjustment:
+            by_symbol.setdefault(issue["symbol"], []).append(issue)
+        out = []
+        for sym, issues in sorted(by_symbol.items()):
+            sizes = [i["size_bps"] for i in issues]
+            worst = max(issues, key=lambda i: i["size_bps"])
+            out.append({"symbol": sym, "issues": len(issues), "median_bps": float(np.median(sizes)),
+                        "max_bps": worst["size_bps"], "max_date": worst["date"]})
+        return out
+
     def to_dict(self) -> dict:
         return {
+            "adjustment_summary": self.adjustment_summary(),
             "duplicates": self.duplicates, "non_positive": self.non_positive, "missing": self.missing,
             "inconsistent_adjustment": self.inconsistent_adjustment,
             "excluded_sessions": self.excluded_sessions, "effective_start": self.effective_start,
@@ -241,11 +258,16 @@ def validate(prices: pd.DataFrame, sessions: pd.DatetimeIndex | None = None) -> 
         ok = s[(s["close"] > 0) & (s["adj_close"] > 0)]
         factor = (ok["adj_close"] / ok["close"]).to_numpy()
         dates = ok["date"].to_numpy()
-        # Back-adjusted factors never decrease over time and never exceed 1.
+        # Back-adjusted factors never decrease over time and never exceed 1. The size of a violation is the
+        # error it can put into one adjusted return, in basis points (1 bp = 0.01%).
         for i in np.where((factor[1:] < factor[:-1] * (1 - 1e-6)))[0]:
-            rep.inconsistent_adjustment.append({"symbol": sym, "date": pd.Timestamp(dates[i + 1]).date().isoformat()})
+            rep.inconsistent_adjustment.append({
+                "symbol": sym, "date": pd.Timestamp(dates[i + 1]).date().isoformat(),
+                "kind": "decrease", "size_bps": float((1 - factor[i + 1] / factor[i]) * 10_000)})
         for i in np.where(factor > 1 + 1e-6)[0]:
-            rep.inconsistent_adjustment.append({"symbol": sym, "date": pd.Timestamp(dates[i]).date().isoformat()})
+            rep.inconsistent_adjustment.append({
+                "symbol": sym, "date": pd.Timestamp(dates[i]).date().isoformat(),
+                "kind": "above one", "size_bps": float((factor[i] - 1) * 10_000)})
     return rep
 
 
@@ -277,10 +299,16 @@ class Panel:
                      self.adj_open[sl], self.valid[sl], self.report)
 
 
-def build_panel(prices: pd.DataFrame, symbols: tuple[str, ...] | list[str], end: dt.date | None = None) -> Panel:
-    """Validate prices and build the balanced panel used by the analysis (FR-04)."""
+def build_panel(prices: pd.DataFrame, symbols: tuple[str, ...] | list[str], end: dt.date | None = None,
+                start: dt.date | None = None) -> Panel:
+    """Validate prices and build the balanced panel used by the analysis (FR-04).
+
+    Prices outside the experiment's history (before start, after end) are not used at all.
+    """
     df = normalise_prices(prices)
     df = df[df["symbol"].isin(symbols)]
+    if start is not None:
+        df = df[df["date"] >= pd.Timestamp(start)]
     if end is not None:
         df = df[df["date"] <= pd.Timestamp(end)]
     if df.empty:

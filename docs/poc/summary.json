@@ -1,0 +1,4230 @@
+{
+  "meta": {
+    "generated_at": "2026-12-24T11:27:56+00:00",
+    "version": "0.1.0",
+    "python": "3.12.16"
+  },
+  "snapshot": {
+    "id": "snap-20261224T112741502110Z-79808e5e9e",
+    "provider": "yfinance",
+    "provider_version": "1.9.0",
+    "terms_url": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+    "retrieved_at": "2026-12-24T11:27:41.502110+00:00",
+    "symbols": [
+      "SPY",
+      "TLT",
+      "GLD"
+    ],
+    "requested_start": "2005-01-03",
+    "requested_end": "2019-12-31",
+    "coverage": {
+      "SPY": {
+        "rows": 3775,
+        "first": "2005-01-03",
+        "last": "2019-12-31"
+      },
+      "TLT": {
+        "rows": 3775,
+        "first": "2005-01-03",
+        "last": "2019-12-31"
+      },
+      "GLD": {
+        "rows": 3775,
+        "first": "2005-01-03",
+        "last": "2019-12-31"
+      }
+    },
+    "late_starts": [],
+    "adjustment_policy": "adjusted open = open x adj_close / close; returns from adjusted prices, execution at unadjusted prices",
+    "rows": 11325,
+    "sha256": "79808e5e9eacbb0c44dad7ddbd014b7204285c0291585a4d98159d52c1b5f730"
+  },
+  "quality": {
+    "duplicates": [],
+    "non_positive": [],
+    "missing": [],
+    "inconsistent_adjustment": [
+      {
+        "symbol": "SPY",
+        "date": "2007-02-23"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-01-19"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-03-09"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-06-08"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-08-04"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-08-15"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-09-13"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-10-05"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-10-14"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2005-12-14"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-01-23"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-01-31"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-02-27"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-05-02"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-05-12"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-07-13"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-08-04"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-10-16"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-10-27"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-11-10"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-12-07"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2006-12-13"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-01-11"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-02-13"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-02-26"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-03-22"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-03-26"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-03-29"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2007-12-11"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-01-23"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-03-04"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-05-06"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-05-27"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-06-03"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-09-11"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-09-29"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-12-04"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2008-12-15"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-03-26"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-06-10"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2009-12-08"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-02-17"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-04-21"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-05-11"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-07-08"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-08-09"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-09-17"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-10-12"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-10-15"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2010-11-09"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-02-02"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-05-03"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-05-11"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-06-28"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-07-13"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-07-28"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-09-02"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-09-22"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-10-10"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-10-19"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-10-21"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2011-12-07"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2012-03-12"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2012-04-13"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2012-10-18"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2013-01-23"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2013-10-17"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2014-01-07"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2014-12-04"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2016-03-31"
+      }
+    ],
+    "excluded_sessions": [],
+    "effective_start": "2005-01-03",
+    "effective_end": "2019-12-31",
+    "issue_count": 70
+  },
+  "feasibility": {
+    "SPY + TLT + GLD": [
+      {
+        "s": 2,
+        "k": 1,
+        "possible_contexts": 8,
+        "observed_contexts": 8,
+        "transitions": 3772,
+        "min": 279,
+        "median": 495.5,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 2,
+        "k": 2,
+        "possible_contexts": 64,
+        "observed_contexts": 64,
+        "transitions": 3771,
+        "min": 22,
+        "median": 54.5,
+        "share_supported": 0.109375,
+        "share_unsupported": 0.09375
+      },
+      {
+        "s": 2,
+        "k": 3,
+        "possible_contexts": 512,
+        "observed_contexts": 506,
+        "transitions": 3770,
+        "min": 0,
+        "median": 6.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.99609375
+      },
+      {
+        "s": 3,
+        "k": 1,
+        "possible_contexts": 27,
+        "observed_contexts": 27,
+        "transitions": 3772,
+        "min": 49,
+        "median": 142.0,
+        "share_supported": 0.7777777777777778,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 3,
+        "k": 2,
+        "possible_contexts": 729,
+        "observed_contexts": 706,
+        "transitions": 3771,
+        "min": 0,
+        "median": 4.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.9945130315500685
+      },
+      {
+        "s": 3,
+        "k": 3,
+        "possible_contexts": 19683,
+        "observed_contexts": 3246,
+        "transitions": 3770,
+        "min": 0,
+        "median": 0.0,
+        "share_supported": 0.0,
+        "share_unsupported": 1.0
+      }
+    ],
+    "SPY + TLT": [
+      {
+        "s": 2,
+        "k": 1,
+        "possible_contexts": 4,
+        "observed_contexts": 4,
+        "transitions": 3772,
+        "min": 710,
+        "median": 943.0,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 2,
+        "k": 2,
+        "possible_contexts": 16,
+        "observed_contexts": 16,
+        "transitions": 3771,
+        "min": 145,
+        "median": 203.0,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 2,
+        "k": 3,
+        "possible_contexts": 64,
+        "observed_contexts": 64,
+        "transitions": 3770,
+        "min": 25,
+        "median": 47.0,
+        "share_supported": 0.109375,
+        "share_unsupported": 0.03125
+      },
+      {
+        "s": 3,
+        "k": 1,
+        "possible_contexts": 9,
+        "observed_contexts": 9,
+        "transitions": 3772,
+        "min": 243,
+        "median": 405.0,
+        "share_supported": 1.0,
+        "share_unsupported": 0.0
+      },
+      {
+        "s": 3,
+        "k": 2,
+        "possible_contexts": 81,
+        "observed_contexts": 81,
+        "transitions": 3771,
+        "min": 14,
+        "median": 44.0,
+        "share_supported": 0.04938271604938271,
+        "share_unsupported": 0.2716049382716049
+      },
+      {
+        "s": 3,
+        "k": 3,
+        "possible_contexts": 729,
+        "observed_contexts": 704,
+        "transitions": 3770,
+        "min": 0,
+        "median": 4.0,
+        "share_supported": 0.0,
+        "share_unsupported": 0.9958847736625515
+      }
+    ]
+  },
+  "leakage_check": {
+    "cut": "2016-06-30",
+    "compared": 879,
+    "differences": 0
+  },
+  "results": {
+    "A": {
+      "config_hash": "f9218d433d7a7f161d791526fdc4a4fd900f98793b61361b081169c60b20fe04",
+      "config": {
+        "name": "A: 3 ETFs, s = 3 (SPY, TLT, GLD)",
+        "symbols": [
+          "SPY",
+          "TLT",
+          "GLD"
+        ],
+        "start": "2005-01-03",
+        "end": "2019-12-31",
+        "period": 1,
+        "categories": 3,
+        "order": 1,
+        "boundary_method": "quantile",
+        "thresholds": null,
+        "n_min": 100,
+        "n_floor": 30,
+        "estimator": "mean",
+        "shrinkage_tau": null,
+        "gross": 1.0,
+        "cap": null,
+        "risk_free": 0.0,
+        "fee_bps": 5.0,
+        "slippage_bps": 5.0,
+        "band_points": 2.0,
+        "budget": 100000.0,
+        "first_test_year": 2013,
+        "holdout_start_year": 2020,
+        "holdout_end_year": 2025,
+        "bootstrap_block": 21,
+        "bootstrap_resamples": 2000,
+        "seed": 20261224,
+        "snapshot_id": "snap-20261224T112741502110Z-79808e5e9e"
+      },
+      "data": {
+        "first_session": "2005-01-03",
+        "last_session": "2019-12-31",
+        "sessions": 3775,
+        "excluded_sessions": 0,
+        "quality": {
+          "duplicates": [],
+          "non_positive": [],
+          "missing": [],
+          "inconsistent_adjustment": [
+            {
+              "symbol": "SPY",
+              "date": "2007-02-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-01-19"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-03-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-06-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-09-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-10-05"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-10-14"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-12-14"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-31"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-02-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-05-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-05-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-07-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-08-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-16"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-11-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-12-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-12-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-01-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-22"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-29"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-12-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-03-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-05-06"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-05-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-06-03"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-29"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-12-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-12-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-03-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-06-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-12-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-02-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-21"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-07-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-08-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-10-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-10-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-11-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-02-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-05-03"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-05-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-28"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-28"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-09-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-09-22"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-19"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-21"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-12-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-03-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-04-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-10-18"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-10-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-01-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-12-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2016-03-31"
+            }
+          ],
+          "excluded_sessions": [],
+          "effective_start": "2005-01-03",
+          "effective_end": "2019-12-31",
+          "issue_count": 70
+        }
+      },
+      "folds": [
+        {
+          "fold": "fold 1",
+          "year": 2013,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2012-12-27",
+          "train_decisions": 2010,
+          "purged": [
+            "2012-12-28",
+            "2012-12-31"
+          ],
+          "test_first": "2013-01-02",
+          "test_last": "2013-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 2",
+          "year": 2014,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2013-12-27",
+          "train_decisions": 2262,
+          "purged": [
+            "2013-12-30",
+            "2013-12-31"
+          ],
+          "test_first": "2014-01-02",
+          "test_last": "2014-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 3",
+          "year": 2015,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2014-12-29",
+          "train_decisions": 2514,
+          "purged": [
+            "2014-12-30",
+            "2014-12-31"
+          ],
+          "test_first": "2015-01-02",
+          "test_last": "2015-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 4",
+          "year": 2016,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2015-12-29",
+          "train_decisions": 2766,
+          "purged": [
+            "2015-12-30",
+            "2015-12-31"
+          ],
+          "test_first": "2016-01-04",
+          "test_last": "2016-12-30",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 5",
+          "year": 2017,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2016-12-28",
+          "train_decisions": 3018,
+          "purged": [
+            "2016-12-29",
+            "2016-12-30"
+          ],
+          "test_first": "2017-01-03",
+          "test_last": "2017-12-29",
+          "test_decisions": 251,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 6",
+          "year": 2018,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2017-12-27",
+          "train_decisions": 3269,
+          "purged": [
+            "2017-12-28",
+            "2017-12-29"
+          ],
+          "test_first": "2018-01-02",
+          "test_last": "2018-12-31",
+          "test_decisions": 251,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 7",
+          "year": 2019,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2018-12-27",
+          "train_decisions": 3520,
+          "purged": [
+            "2018-12-28",
+            "2018-12-31"
+          ],
+          "test_first": "2019-01-02",
+          "test_last": "2019-12-27",
+          "test_decisions": 250,
+          "unsettled_decisions": [
+            "2019-12-30",
+            "2019-12-31"
+          ]
+        }
+      ],
+      "support": {
+        "fold 1": {
+          "observed_contexts": 27,
+          "possible_contexts": 27,
+          "support_min": 20,
+          "support_p10": 39.6,
+          "support_median": 69.0,
+          "share_contexts_below_n_min": 0.7777777777777778,
+          "share_decisions_low_support": 0.6865079365079365,
+          "share_decisions_unsupported": 0.027777777777777776,
+          "backoff_events": 7,
+          "entropy_bits": 4.611323284858942,
+          "entropy_max_bits": 4.754887502163468
+        },
+        "fold 2": {
+          "observed_contexts": 27,
+          "possible_contexts": 27,
+          "support_min": 25,
+          "support_p10": 48.0,
+          "support_median": 83.0,
+          "share_contexts_below_n_min": 0.7407407407407407,
+          "share_decisions_low_support": 0.6388888888888888,
+          "share_decisions_unsupported": 0.015873015873015872,
+          "backoff_events": 4,
+          "entropy_bits": 4.632813952821936,
+          "entropy_max_bits": 4.754887502163468
+        },
+        "fold 3": {
+          "observed_contexts": 27,
+          "possible_contexts": 27,
+          "support_min": 27,
+          "support_p10": 54.6,
+          "support_median": 91.0,
+          "share_contexts_below_n_min": 0.5925925925925926,
+          "share_decisions_low_support": 0.4801587301587302,
+          "share_decisions_unsupported": 0.023809523809523808,
+          "backoff_events": 6,
+          "entropy_bits": 4.636423455928129,
+          "entropy_max_bits": 4.754887502163468
+        },
+        "fold 4": {
+          "observed_contexts": 27,
+          "possible_contexts": 27,
+          "support_min": 34,
+          "support_p10": 60.6,
+          "support_median": 103.0,
+          "share_contexts_below_n_min": 0.4444444444444444,
+          "share_decisions_low_support": 0.3412698412698413,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 4.645668322902949,
+          "entropy_max_bits": 4.754887502163468
+        },
+        "fold 5": {
+          "observed_contexts": 27,
+          "possible_contexts": 27,
+          "support_min": 36,
+          "support_p10": 66.8,
+          "support_median": 113.0,
+          "share_contexts_below_n_min": 0.4074074074074074,
+          "share_decisions_low_support": 0.11952191235059761,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 4.65205516316554,
+          "entropy_max_bits": 4.754887502163468
+        },
+        "fold 6": {
+          "observed_contexts": 27,
+          "possible_contexts": 27,
+          "support_min": 43,
+          "support_p10": 68.2,
+          "support_median": 122.0,
+          "share_contexts_below_n_min": 0.37037037037037035,
+          "share_decisions_low_support": 0.2549800796812749,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 4.652233857238968,
+          "entropy_max_bits": 4.754887502163468
+        },
+        "fold 7": {
+          "observed_contexts": 27,
+          "possible_contexts": 27,
+          "support_min": 49,
+          "support_p10": 75.2,
+          "support_median": 131.0,
+          "share_contexts_below_n_min": 0.3333333333333333,
+          "share_decisions_low_support": 0.156,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 4.658590099272231,
+          "entropy_max_bits": 4.754887502163468
+        }
+      },
+      "support_all_test_decisions": {
+        "observed_contexts": 27,
+        "possible_contexts": 27,
+        "support_min": 49,
+        "support_p10": 75.2,
+        "support_median": 131.0,
+        "share_contexts_below_n_min": 0.3333333333333333,
+        "share_decisions_low_support": 0.38295454545454544,
+        "share_decisions_unsupported": 0.009659090909090909,
+        "backoff_events": 17,
+        "entropy_bits": 4.658590099272231,
+        "entropy_max_bits": 4.754887502163468
+      },
+      "last_fold_chain": {
+        "fold": "fold 7",
+        "pi": {
+          "LLL": 0.029829545454545456,
+          "LLM": 0.022443181818181817,
+          "LLH": 0.013920454545454545,
+          "LML": 0.036079545454545454,
+          "LMM": 0.031818181818181815,
+          "LMH": 0.028125,
+          "LHL": 0.06477272727272727,
+          "LHM": 0.04375,
+          "LHH": 0.0625,
+          "MLL": 0.04232954545454545,
+          "MLM": 0.040625,
+          "MLH": 0.024431818181818183,
+          "MML": 0.03721590909090909,
+          "MMM": 0.05142045454545455,
+          "MMH": 0.03977272727272727,
+          "MHL": 0.021022727272727273,
+          "MHM": 0.036931818181818184,
+          "MHH": 0.039488636363636365,
+          "HLL": 0.05994318181818182,
+          "HLM": 0.04602272727272727,
+          "HLH": 0.05369318181818182,
+          "HML": 0.026704545454545453,
+          "HMM": 0.038636363636363635,
+          "HMH": 0.04346590909090909,
+          "HHL": 0.01534090909090909,
+          "HHM": 0.02159090909090909,
+          "HHH": 0.028125
+        },
+        "contexts": [
+          {
+            "context": "LHL",
+            "n_c": 229,
+            "p": {
+              "LLL": 0.017467248908296942,
+              "LLM": 0.0,
+              "LLH": 0.021834061135371178,
+              "LML": 0.034934497816593885,
+              "LMM": 0.034934497816593885,
+              "LMH": 0.03056768558951965,
+              "LHL": 0.1222707423580786,
+              "LHM": 0.043668122270742356,
+              "LHH": 0.06986899563318777,
+              "MLL": 0.017467248908296942,
+              "MLM": 0.017467248908296942,
+              "MLH": 0.013100436681222707,
+              "MML": 0.039301310043668124,
+              "MMM": 0.026200873362445413,
+              "MMH": 0.039301310043668124,
+              "MHL": 0.017467248908296942,
+              "MHM": 0.034934497816593885,
+              "MHH": 0.013100436681222707,
+              "HLL": 0.05240174672489083,
+              "HLM": 0.056768558951965066,
+              "HLH": 0.1091703056768559,
+              "HML": 0.013100436681222707,
+              "HMM": 0.017467248908296942,
+              "HMH": 0.07860262008733625,
+              "HHL": 0.017467248908296942,
+              "HHM": 0.03056768558951965,
+              "HHH": 0.03056768558951965
+            }
+          },
+          {
+            "context": "LHH",
+            "n_c": 220,
+            "p": {
+              "LLL": 0.00909090909090909,
+              "LLM": 0.031818181818181815,
+              "LLH": 0.00909090909090909,
+              "LML": 0.031818181818181815,
+              "LMM": 0.03636363636363636,
+              "LMH": 0.022727272727272728,
+              "LHL": 0.05454545454545454,
+              "LHM": 0.031818181818181815,
+              "LHH": 0.1318181818181818,
+              "MLL": 0.04090909090909091,
+              "MLM": 0.02727272727272727,
+              "MLH": 0.022727272727272728,
+              "MML": 0.022727272727272728,
+              "MMM": 0.01818181818181818,
+              "MMH": 0.031818181818181815,
+              "MHL": 0.00909090909090909,
+              "MHM": 0.00909090909090909,
+              "MHH": 0.013636363636363636,
+              "HLL": 0.12272727272727273,
+              "HLM": 0.09545454545454546,
+              "HLH": 0.07272727272727272,
+              "HML": 0.031818181818181815,
+              "HMM": 0.03636363636363636,
+              "HMH": 0.031818181818181815,
+              "HHL": 0.00909090909090909,
+              "HHM": 0.01818181818181818,
+              "HHH": 0.02727272727272727
+            }
+          },
+          {
+            "context": "HLL",
+            "n_c": 211,
+            "p": {
+              "LLL": 0.03317535545023697,
+              "LLM": 0.018957345971563982,
+              "LLH": 0.009478672985781991,
+              "LML": 0.052132701421800945,
+              "LMM": 0.03317535545023697,
+              "LMH": 0.04265402843601896,
+              "LHL": 0.04739336492890995,
+              "LHM": 0.04265402843601896,
+              "LHH": 0.08056872037914692,
+              "MLL": 0.023696682464454975,
+              "MLM": 0.04265402843601896,
+              "MLH": 0.03317535545023697,
+              "MML": 0.023696682464454975,
+              "MMM": 0.061611374407582936,
+              "MMH": 0.052132701421800945,
+              "MHL": 0.014218009478672985,
+              "MHM": 0.023696682464454975,
+              "MHH": 0.037914691943127965,
+              "HLL": 0.06635071090047394,
+              "HLM": 0.02843601895734597,
+              "HLH": 0.04265402843601896,
+              "HML": 0.037914691943127965,
+              "HMM": 0.02843601895734597,
+              "HMH": 0.052132701421800945,
+              "HHL": 0.037914691943127965,
+              "HHM": 0.014218009478672985,
+              "HHH": 0.018957345971563982
+            }
+          },
+          {
+            "context": "HLH",
+            "n_c": 189,
+            "p": {
+              "LLL": 0.037037037037037035,
+              "LLM": 0.015873015873015872,
+              "LLH": 0.0,
+              "LML": 0.021164021164021163,
+              "LMM": 0.015873015873015872,
+              "LMH": 0.031746031746031744,
+              "LHL": 0.12698412698412698,
+              "LHM": 0.06349206349206349,
+              "LHH": 0.015873015873015872,
+              "MLL": 0.05291005291005291,
+              "MLM": 0.047619047619047616,
+              "MLH": 0.031746031746031744,
+              "MML": 0.026455026455026454,
+              "MMM": 0.015873015873015872,
+              "MMH": 0.037037037037037035,
+              "MHL": 0.037037037037037035,
+              "MHM": 0.026455026455026454,
+              "MHH": 0.06878306878306878,
+              "HLL": 0.037037037037037035,
+              "HLM": 0.042328042328042326,
+              "HLH": 0.06349206349206349,
+              "HML": 0.015873015873015872,
+              "HMM": 0.026455026455026454,
+              "HMH": 0.06878306878306878,
+              "HHL": 0.010582010582010581,
+              "HHM": 0.031746031746031744,
+              "HHH": 0.031746031746031744
+            }
+          },
+          {
+            "context": "MMM",
+            "n_c": 180,
+            "p": {
+              "LLL": 0.022222222222222223,
+              "LLM": 0.022222222222222223,
+              "LLH": 0.016666666666666666,
+              "LML": 0.027777777777777776,
+              "LMM": 0.022222222222222223,
+              "LMH": 0.011111111111111112,
+              "LHL": 0.044444444444444446,
+              "LHM": 0.044444444444444446,
+              "LHH": 0.08888888888888889,
+              "MLL": 0.06111111111111111,
+              "MLM": 0.05,
+              "MLH": 0.03333333333333333,
+              "MML": 0.03333333333333333,
+              "MMM": 0.06666666666666667,
+              "MMH": 0.05555555555555555,
+              "MHL": 0.022222222222222223,
+              "MHM": 0.05,
+              "MHH": 0.027777777777777776,
+              "HLL": 0.044444444444444446,
+              "HLM": 0.05,
+              "HLH": 0.05,
+              "HML": 0.027777777777777776,
+              "HMM": 0.027777777777777776,
+              "HMH": 0.044444444444444446,
+              "HHL": 0.0,
+              "HHM": 0.022222222222222223,
+              "HHH": 0.03333333333333333
+            }
+          },
+          {
+            "context": "HLM",
+            "n_c": 161,
+            "p": {
+              "LLL": 0.037267080745341616,
+              "LLM": 0.024844720496894408,
+              "LLH": 0.0,
+              "LML": 0.049689440993788817,
+              "LMM": 0.018633540372670808,
+              "LMH": 0.031055900621118012,
+              "LHL": 0.07453416149068323,
+              "LHM": 0.049689440993788817,
+              "LHH": 0.07453416149068323,
+              "MLL": 0.031055900621118012,
+              "MLM": 0.037267080745341616,
+              "MLH": 0.012422360248447204,
+              "MML": 0.018633540372670808,
+              "MMM": 0.049689440993788817,
+              "MMH": 0.024844720496894408,
+              "MHL": 0.043478260869565216,
+              "MHM": 0.049689440993788817,
+              "MHH": 0.018633540372670808,
+              "HLL": 0.049689440993788817,
+              "HLM": 0.055900621118012424,
+              "HLH": 0.09937888198757763,
+              "HML": 0.037267080745341616,
+              "HMM": 0.024844720496894408,
+              "HMH": 0.037267080745341616,
+              "HHL": 0.018633540372670808,
+              "HHM": 0.018633540372670808,
+              "HHH": 0.012422360248447204
+            }
+          },
+          {
+            "context": "LHM",
+            "n_c": 154,
+            "p": {
+              "LLL": 0.01948051948051948,
+              "LLM": 0.03896103896103896,
+              "LLH": 0.025974025974025976,
+              "LML": 0.01948051948051948,
+              "LMM": 0.01948051948051948,
+              "LMH": 0.012987012987012988,
+              "LHL": 0.07142857142857142,
+              "LHM": 0.03896103896103896,
+              "LHH": 0.06493506493506493,
+              "MLL": 0.045454545454545456,
+              "MLM": 0.01948051948051948,
+              "MLH": 0.01948051948051948,
+              "MML": 0.03896103896103896,
+              "MMM": 0.045454545454545456,
+              "MMH": 0.032467532467532464,
+              "MHL": 0.012987012987012988,
+              "MHM": 0.05194805194805195,
+              "MHH": 0.05194805194805195,
+              "HLL": 0.05844155844155844,
+              "HLM": 0.06493506493506493,
+              "HLH": 0.05844155844155844,
+              "HML": 0.025974025974025976,
+              "HMM": 0.05194805194805195,
+              "HMH": 0.05844155844155844,
+              "HHL": 0.006493506493506494,
+              "HHM": 0.03896103896103896,
+              "HHH": 0.006493506493506494
+            }
+          },
+          {
+            "context": "HMH",
+            "n_c": 153,
+            "p": {
+              "LLL": 0.026143790849673203,
+              "LLM": 0.0196078431372549,
+              "LLH": 0.0,
+              "LML": 0.0392156862745098,
+              "LMM": 0.032679738562091505,
+              "LMH": 0.026143790849673203,
+              "LHL": 0.05228758169934641,
+              "LHM": 0.058823529411764705,
+              "LHH": 0.0784313725490196,
+              "MLL": 0.0457516339869281,
+              "MLM": 0.0392156862745098,
+              "MLH": 0.0457516339869281,
+              "MML": 0.026143790849673203,
+              "MMM": 0.0392156862745098,
+              "MMH": 0.05228758169934641,
+              "MHL": 0.026143790849673203,
+              "MHM": 0.026143790849673203,
+              "MHH": 0.0392156862745098,
+              "HLL": 0.013071895424836602,
+              "HLM": 0.0784313725490196,
+              "HLH": 0.058823529411764705,
+              "HML": 0.0196078431372549,
+              "HMM": 0.0392156862745098,
+              "HMH": 0.06535947712418301,
+              "HHL": 0.0,
+              "HHM": 0.026143790849673203,
+              "HHH": 0.026143790849673203
+            }
+          },
+          {
+            "context": "MLL",
+            "n_c": 149,
+            "p": {
+              "LLL": 0.06040268456375839,
+              "LLM": 0.013422818791946308,
+              "LLH": 0.0,
+              "LML": 0.006711409395973154,
+              "LMM": 0.06711409395973154,
+              "LMH": 0.03355704697986577,
+              "LHL": 0.0738255033557047,
+              "LHM": 0.020134228187919462,
+              "LHH": 0.06040268456375839,
+              "MLL": 0.06040268456375839,
+              "MLM": 0.04697986577181208,
+              "MLH": 0.013422818791946308,
+              "MML": 0.026845637583892617,
+              "MMM": 0.04697986577181208,
+              "MMH": 0.04697986577181208,
+              "MHL": 0.040268456375838924,
+              "MHM": 0.04697986577181208,
+              "MHH": 0.08053691275167785,
+              "HLL": 0.020134228187919462,
+              "HLM": 0.040268456375838924,
+              "HLH": 0.04697986577181208,
+              "HML": 0.020134228187919462,
+              "HMM": 0.026845637583892617,
+              "HMH": 0.020134228187919462,
+              "HHL": 0.0,
+              "HHM": 0.026845637583892617,
+              "HHH": 0.053691275167785234
+            }
+          },
+          {
+            "context": "MLM",
+            "n_c": 143,
+            "p": {
+              "LLL": 0.013986013986013986,
+              "LLM": 0.027972027972027972,
+              "LLH": 0.006993006993006993,
+              "LML": 0.06293706293706294,
+              "LMM": 0.013986013986013986,
+              "LMH": 0.02097902097902098,
+              "LHL": 0.027972027972027972,
+              "LHM": 0.06293706293706294,
+              "LHH": 0.03496503496503497,
+              "MLL": 0.03496503496503497,
+              "MLM": 0.04195804195804196,
+              "MLH": 0.013986013986013986,
+              "MML": 0.06293706293706294,
+              "MMM": 0.06993006993006994,
+              "MMH": 0.03496503496503497,
+              "MHL": 0.02097902097902098,
+              "MHM": 0.04195804195804196,
+              "MHH": 0.06293706293706294,
+              "HLL": 0.03496503496503497,
+              "HLM": 0.04895104895104895,
+              "HLH": 0.03496503496503497,
+              "HML": 0.04195804195804196,
+              "HMM": 0.04195804195804196,
+              "HMH": 0.04895104895104895,
+              "HHL": 0.03496503496503497,
+              "HHM": 0.027972027972027972,
+              "HHH": 0.027972027972027972
+            }
+          },
+          {
+            "context": "MMH",
+            "n_c": 140,
+            "p": {
+              "LLL": 0.02857142857142857,
+              "LLM": 0.05,
+              "LLH": 0.014285714285714285,
+              "LML": 0.03571428571428571,
+              "LMM": 0.04285714285714286,
+              "LMH": 0.02857142857142857,
+              "LHL": 0.02142857142857143,
+              "LHM": 0.03571428571428571,
+              "LHH": 0.06428571428571428,
+              "MLL": 0.02142857142857143,
+              "MLM": 0.014285714285714285,
+              "MLH": 0.02857142857142857,
+              "MML": 0.014285714285714285,
+              "MMM": 0.08571428571428572,
+              "MMH": 0.05714285714285714,
+              "MHL": 0.02142857142857143,
+              "MHM": 0.03571428571428571,
+              "MHH": 0.04285714285714286,
+              "HLL": 0.05714285714285714,
+              "HLM": 0.03571428571428571,
+              "HLH": 0.04285714285714286,
+              "HML": 0.007142857142857143,
+              "HMM": 0.08571428571428572,
+              "HMH": 0.04285714285714286,
+              "HHL": 0.02857142857142857,
+              "HHM": 0.02142857142857143,
+              "HHH": 0.03571428571428571
+            }
+          },
+          {
+            "context": "MHH",
+            "n_c": 139,
+            "p": {
+              "LLL": 0.02877697841726619,
+              "LLM": 0.02877697841726619,
+              "LLH": 0.007194244604316547,
+              "LML": 0.050359712230215826,
+              "LMM": 0.02877697841726619,
+              "LMH": 0.02158273381294964,
+              "LHL": 0.06474820143884892,
+              "LHM": 0.02158273381294964,
+              "LHH": 0.05755395683453238,
+              "MLL": 0.03597122302158273,
+              "MLM": 0.050359712230215826,
+              "MLH": 0.02158273381294964,
+              "MML": 0.050359712230215826,
+              "MMM": 0.06474820143884892,
+              "MMH": 0.03597122302158273,
+              "MHL": 0.03597122302158273,
+              "MHM": 0.05755395683453238,
+              "MHH": 0.05755395683453238,
+              "HLL": 0.07194244604316546,
+              "HLM": 0.02877697841726619,
+              "HLH": 0.04316546762589928,
+              "HML": 0.014388489208633094,
+              "HMM": 0.02877697841726619,
+              "HMH": 0.04316546762589928,
+              "HHL": 0.007194244604316547,
+              "HHM": 0.02877697841726619,
+              "HHH": 0.014388489208633094
+            }
+          },
+          {
+            "context": "HMM",
+            "n_c": 136,
+            "p": {
+              "LLL": 0.022058823529411766,
+              "LLM": 0.03676470588235294,
+              "LLH": 0.007352941176470588,
+              "LML": 0.03676470588235294,
+              "LMM": 0.04411764705882353,
+              "LMH": 0.022058823529411766,
+              "LHL": 0.051470588235294115,
+              "LHM": 0.04411764705882353,
+              "LHH": 0.03676470588235294,
+              "MLL": 0.058823529411764705,
+              "MLM": 0.03676470588235294,
+              "MLH": 0.029411764705882353,
+              "MML": 0.051470588235294115,
+              "MMM": 0.07352941176470588,
+              "MMH": 0.014705882352941176,
+              "MHL": 0.03676470588235294,
+              "MHM": 0.0661764705882353,
+              "MHH": 0.03676470588235294,
+              "HLL": 0.0661764705882353,
+              "HLM": 0.03676470588235294,
+              "HLH": 0.03676470588235294,
+              "HML": 0.022058823529411766,
+              "HMM": 0.03676470588235294,
+              "HMH": 0.029411764705882353,
+              "HHL": 0.007352941176470588,
+              "HHM": 0.03676470588235294,
+              "HHH": 0.022058823529411766
+            }
+          },
+          {
+            "context": "MML",
+            "n_c": 131,
+            "p": {
+              "LLL": 0.015267175572519083,
+              "LLM": 0.0,
+              "LLH": 0.015267175572519083,
+              "LML": 0.03816793893129771,
+              "LMM": 0.022900763358778626,
+              "LMH": 0.03816793893129771,
+              "LHL": 0.07633587786259542,
+              "LHM": 0.06870229007633588,
+              "LHH": 0.061068702290076333,
+              "MLL": 0.04580152671755725,
+              "MLM": 0.06870229007633588,
+              "MLH": 0.022900763358778626,
+              "MML": 0.03816793893129771,
+              "MMM": 0.06870229007633588,
+              "MMH": 0.015267175572519083,
+              "MHL": 0.015267175572519083,
+              "MHM": 0.030534351145038167,
+              "MHH": 0.022900763358778626,
+              "HLL": 0.08396946564885496,
+              "HLM": 0.015267175572519083,
+              "HLH": 0.04580152671755725,
+              "HML": 0.022900763358778626,
+              "HMM": 0.08396946564885496,
+              "HMH": 0.03816793893129771,
+              "HHL": 0.0,
+              "HHM": 0.022900763358778626,
+              "HHH": 0.022900763358778626
+            }
+          },
+          {
+            "context": "MHM",
+            "n_c": 130,
+            "p": {
+              "LLL": 0.015384615384615385,
+              "LLM": 0.0,
+              "LLH": 0.015384615384615385,
+              "LML": 0.023076923076923078,
+              "LMM": 0.03076923076923077,
+              "LMH": 0.015384615384615385,
+              "LHL": 0.05384615384615385,
+              "LHM": 0.05384615384615385,
+              "LHH": 0.03076923076923077,
+              "MLL": 0.046153846153846156,
+              "MLM": 0.05384615384615385,
+              "MLH": 0.023076923076923078,
+              "MML": 0.06153846153846154,
+              "MMM": 0.12307692307692308,
+              "MMH": 0.06153846153846154,
+              "MHL": 0.023076923076923078,
+              "MHM": 0.046153846153846156,
+              "MHH": 0.046153846153846156,
+              "HLL": 0.06923076923076923,
+              "HLM": 0.038461538461538464,
+              "HLH": 0.038461538461538464,
+              "HML": 0.046153846153846156,
+              "HMM": 0.06153846153846154,
+              "HMH": 0.007692307692307693,
+              "HHL": 0.007692307692307693,
+              "HHM": 0.0,
+              "HHH": 0.007692307692307693
+            }
+          },
+          {
+            "context": "LML",
+            "n_c": 127,
+            "p": {
+              "LLL": 0.07874015748031496,
+              "LLM": 0.007874015748031496,
+              "LLH": 0.015748031496062992,
+              "LML": 0.03937007874015748,
+              "LMM": 0.03937007874015748,
+              "LMH": 0.03937007874015748,
+              "LHL": 0.11023622047244094,
+              "LHM": 0.047244094488188976,
+              "LHH": 0.031496062992125984,
+              "MLL": 0.023622047244094488,
+              "MLM": 0.03937007874015748,
+              "MLH": 0.047244094488188976,
+              "MML": 0.07086614173228346,
+              "MMM": 0.007874015748031496,
+              "MMH": 0.007874015748031496,
+              "MHL": 0.007874015748031496,
+              "MHM": 0.023622047244094488,
+              "MHH": 0.015748031496062992,
+              "HLL": 0.047244094488188976,
+              "HLM": 0.03937007874015748,
+              "HLH": 0.05511811023622047,
+              "HML": 0.031496062992125984,
+              "HMM": 0.06299212598425197,
+              "HMH": 0.06299212598425197,
+              "HHL": 0.015748031496062992,
+              "HHM": 0.0,
+              "HHH": 0.031496062992125984
+            }
+          },
+          {
+            "context": "LMM",
+            "n_c": 112,
+            "p": {
+              "LLL": 0.026785714285714284,
+              "LLM": 0.044642857142857144,
+              "LLH": 0.017857142857142856,
+              "LML": 0.008928571428571428,
+              "LMM": 0.044642857142857144,
+              "LMH": 0.044642857142857144,
+              "LHL": 0.03571428571428571,
+              "LHM": 0.044642857142857144,
+              "LHH": 0.0625,
+              "MLL": 0.07142857142857142,
+              "MLM": 0.03571428571428571,
+              "MLH": 0.017857142857142856,
+              "MML": 0.026785714285714284,
+              "MMM": 0.07142857142857142,
+              "MMH": 0.03571428571428571,
+              "MHL": 0.017857142857142856,
+              "MHM": 0.026785714285714284,
+              "MHH": 0.05357142857142857,
+              "HLL": 0.10714285714285714,
+              "HLM": 0.017857142857142856,
+              "HLH": 0.026785714285714284,
+              "HML": 0.03571428571428571,
+              "HMM": 0.044642857142857144,
+              "HMH": 0.026785714285714284,
+              "HHL": 0.017857142857142856,
+              "HHM": 0.008928571428571428,
+              "HHH": 0.026785714285714284
+            }
+          },
+          {
+            "context": "LLL",
+            "n_c": 105,
+            "p": {
+              "LLL": 0.06666666666666667,
+              "LLM": 0.01904761904761905,
+              "LLH": 0.01904761904761905,
+              "LML": 0.0380952380952381,
+              "LMM": 0.0380952380952381,
+              "LMH": 0.0380952380952381,
+              "LHL": 0.06666666666666667,
+              "LHM": 0.047619047619047616,
+              "LHH": 0.0380952380952381,
+              "MLL": 0.047619047619047616,
+              "MLM": 0.047619047619047616,
+              "MLH": 0.01904761904761905,
+              "MML": 0.05714285714285714,
+              "MMM": 0.0761904761904762,
+              "MMH": 0.0380952380952381,
+              "MHL": 0.0,
+              "MHM": 0.0380952380952381,
+              "MHH": 0.02857142857142857,
+              "HLL": 0.009523809523809525,
+              "HLM": 0.01904761904761905,
+              "HLH": 0.02857142857142857,
+              "HML": 0.01904761904761905,
+              "HMM": 0.047619047619047616,
+              "HMH": 0.0761904761904762,
+              "HHL": 0.009523809523809525,
+              "HHM": 0.0380952380952381,
+              "HHH": 0.02857142857142857
+            }
+          },
+          {
+            "context": "HHH",
+            "n_c": 99,
+            "p": {
+              "LLL": 0.010101010101010102,
+              "LLM": 0.020202020202020204,
+              "LLH": 0.020202020202020204,
+              "LML": 0.050505050505050504,
+              "LMM": 0.0707070707070707,
+              "LMH": 0.020202020202020204,
+              "LHL": 0.050505050505050504,
+              "LHM": 0.050505050505050504,
+              "LHH": 0.08080808080808081,
+              "MLL": 0.06060606060606061,
+              "MLM": 0.04040404040404041,
+              "MLH": 0.030303030303030304,
+              "MML": 0.030303030303030304,
+              "MMM": 0.050505050505050504,
+              "MMH": 0.050505050505050504,
+              "MHL": 0.0,
+              "MHM": 0.050505050505050504,
+              "MHH": 0.050505050505050504,
+              "HLL": 0.08080808080808081,
+              "HLM": 0.010101010101010102,
+              "HLH": 0.030303030303030304,
+              "HML": 0.030303030303030304,
+              "HMM": 0.010101010101010102,
+              "HMH": 0.04040404040404041,
+              "HHL": 0.030303030303030304,
+              "HHM": 0.010101010101010102,
+              "HHH": 0.020202020202020204
+            }
+          },
+          {
+            "context": "LMH",
+            "n_c": 99,
+            "p": {
+              "LLL": 0.030303030303030304,
+              "LLM": 0.020202020202020204,
+              "LLH": 0.020202020202020204,
+              "LML": 0.020202020202020204,
+              "LMM": 0.010101010101010102,
+              "LMH": 0.020202020202020204,
+              "LHL": 0.06060606060606061,
+              "LHM": 0.020202020202020204,
+              "LHH": 0.09090909090909091,
+              "MLL": 0.06060606060606061,
+              "MLM": 0.06060606060606061,
+              "MLH": 0.030303030303030304,
+              "MML": 0.050505050505050504,
+              "MMM": 0.04040404040404041,
+              "MMH": 0.030303030303030304,
+              "MHL": 0.020202020202020204,
+              "MHM": 0.020202020202020204,
+              "MHH": 0.050505050505050504,
+              "HLL": 0.0707070707070707,
+              "HLM": 0.04040404040404041,
+              "HLH": 0.020202020202020204,
+              "HML": 0.04040404040404041,
+              "HMM": 0.0707070707070707,
+              "HMH": 0.020202020202020204,
+              "HHL": 0.010101010101010102,
+              "HHM": 0.010101010101010102,
+              "HHH": 0.06060606060606061
+            }
+          },
+          {
+            "context": "HML",
+            "n_c": 94,
+            "p": {
+              "LLL": 0.010638297872340425,
+              "LLM": 0.0,
+              "LLH": 0.02127659574468085,
+              "LML": 0.02127659574468085,
+              "LMM": 0.0425531914893617,
+              "LMH": 0.02127659574468085,
+              "LHL": 0.06382978723404255,
+              "LHM": 0.0425531914893617,
+              "LHH": 0.06382978723404255,
+              "MLL": 0.05319148936170213,
+              "MLM": 0.06382978723404255,
+              "MLH": 0.010638297872340425,
+              "MML": 0.05319148936170213,
+              "MMM": 0.05319148936170213,
+              "MMH": 0.0851063829787234,
+              "MHL": 0.0425531914893617,
+              "MHM": 0.0425531914893617,
+              "MHH": 0.0425531914893617,
+              "HLL": 0.05319148936170213,
+              "HLM": 0.05319148936170213,
+              "HLH": 0.010638297872340425,
+              "HML": 0.02127659574468085,
+              "HMM": 0.0425531914893617,
+              "HMH": 0.02127659574468085,
+              "HHL": 0.0,
+              "HHM": 0.010638297872340425,
+              "HHH": 0.05319148936170213
+            }
+          },
+          {
+            "context": "MLH",
+            "n_c": 86,
+            "p": {
+              "LLL": 0.05813953488372093,
+              "LLM": 0.03488372093023256,
+              "LLH": 0.03488372093023256,
+              "LML": 0.046511627906976744,
+              "LMM": 0.011627906976744186,
+              "LMH": 0.046511627906976744,
+              "LHL": 0.05813953488372093,
+              "LHM": 0.011627906976744186,
+              "LHH": 0.03488372093023256,
+              "MLL": 0.046511627906976744,
+              "MLM": 0.023255813953488372,
+              "MLH": 0.046511627906976744,
+              "MML": 0.011627906976744186,
+              "MMM": 0.046511627906976744,
+              "MMH": 0.06976744186046512,
+              "MHL": 0.011627906976744186,
+              "MHM": 0.03488372093023256,
+              "MHH": 0.08139534883720931,
+              "HLL": 0.08139534883720931,
+              "HLM": 0.05813953488372093,
+              "HLH": 0.06976744186046512,
+              "HML": 0.011627906976744186,
+              "HMM": 0.023255813953488372,
+              "HMH": 0.023255813953488372,
+              "HHL": 0.0,
+              "HHM": 0.011627906976744186,
+              "HHH": 0.011627906976744186
+            }
+          },
+          {
+            "context": "LLM",
+            "n_c": 80,
+            "p": {
+              "LLL": 0.0375,
+              "LLM": 0.025,
+              "LLH": 0.0125,
+              "LML": 0.0125,
+              "LMM": 0.0375,
+              "LMH": 0.0125,
+              "LHL": 0.025,
+              "LHM": 0.05,
+              "LHH": 0.025,
+              "MLL": 0.05,
+              "MLM": 0.0625,
+              "MLH": 0.025,
+              "MML": 0.0875,
+              "MMM": 0.0375,
+              "MMH": 0.0125,
+              "MHL": 0.0125,
+              "MHM": 0.0625,
+              "MHH": 0.025,
+              "HLL": 0.075,
+              "HLM": 0.025,
+              "HLH": 0.05,
+              "HML": 0.0375,
+              "HMM": 0.0125,
+              "HMH": 0.0375,
+              "HHL": 0.075,
+              "HHM": 0.0375,
+              "HHH": 0.0375
+            }
+          },
+          {
+            "context": "HHM",
+            "n_c": 76,
+            "p": {
+              "LLL": 0.039473684210526314,
+              "LLM": 0.013157894736842105,
+              "LLH": 0.05263157894736842,
+              "LML": 0.10526315789473684,
+              "LMM": 0.013157894736842105,
+              "LMH": 0.06578947368421052,
+              "LHL": 0.02631578947368421,
+              "LHM": 0.02631578947368421,
+              "LHH": 0.06578947368421052,
+              "MLL": 0.039473684210526314,
+              "MLM": 0.05263157894736842,
+              "MLH": 0.0,
+              "MML": 0.02631578947368421,
+              "MMM": 0.05263157894736842,
+              "MMH": 0.02631578947368421,
+              "MHL": 0.013157894736842105,
+              "MHM": 0.013157894736842105,
+              "MHH": 0.02631578947368421,
+              "HLL": 0.07894736842105263,
+              "HLM": 0.05263157894736842,
+              "HLH": 0.07894736842105263,
+              "HML": 0.013157894736842105,
+              "HMM": 0.06578947368421052,
+              "HMH": 0.013157894736842105,
+              "HHL": 0.013157894736842105,
+              "HHM": 0.0,
+              "HHH": 0.02631578947368421
+            }
+          },
+          {
+            "context": "MHL",
+            "n_c": 74,
+            "p": {
+              "LLL": 0.013513513513513514,
+              "LLM": 0.06756756756756757,
+              "LLH": 0.013513513513513514,
+              "LML": 0.05405405405405406,
+              "LMM": 0.02702702702702703,
+              "LMH": 0.02702702702702703,
+              "LHL": 0.05405405405405406,
+              "LHM": 0.06756756756756757,
+              "LHH": 0.06756756756756757,
+              "MLL": 0.04054054054054054,
+              "MLM": 0.02702702702702703,
+              "MLH": 0.013513513513513514,
+              "MML": 0.013513513513513514,
+              "MMM": 0.04054054054054054,
+              "MMH": 0.05405405405405406,
+              "MHL": 0.0,
+              "MHM": 0.05405405405405406,
+              "MHH": 0.02702702702702703,
+              "HLL": 0.05405405405405406,
+              "HLM": 0.06756756756756757,
+              "HLH": 0.06756756756756757,
+              "HML": 0.013513513513513514,
+              "HMM": 0.0,
+              "HMH": 0.05405405405405406,
+              "HHL": 0.02702702702702703,
+              "HHM": 0.013513513513513514,
+              "HHH": 0.04054054054054054
+            }
+          },
+          {
+            "context": "HHL",
+            "n_c": 54,
+            "p": {
+              "LLL": 0.05555555555555555,
+              "LLM": 0.037037037037037035,
+              "LLH": 0.037037037037037035,
+              "LML": 0.05555555555555555,
+              "LMM": 0.018518518518518517,
+              "LMH": 0.018518518518518517,
+              "LHL": 0.12962962962962962,
+              "LHM": 0.018518518518518517,
+              "LHH": 0.05555555555555555,
+              "MLL": 0.018518518518518517,
+              "MLM": 0.07407407407407407,
+              "MLH": 0.018518518518518517,
+              "MML": 0.037037037037037035,
+              "MMM": 0.037037037037037035,
+              "MMH": 0.05555555555555555,
+              "MHL": 0.018518518518518517,
+              "MHM": 0.018518518518518517,
+              "MHH": 0.05555555555555555,
+              "HLL": 0.05555555555555555,
+              "HLM": 0.037037037037037035,
+              "HLH": 0.018518518518518517,
+              "HML": 0.018518518518518517,
+              "HMM": 0.018518518518518517,
+              "HMH": 0.0,
+              "HHL": 0.018518518518518517,
+              "HHM": 0.037037037037037035,
+              "HHH": 0.037037037037037035
+            }
+          },
+          {
+            "context": "LLH",
+            "n_c": 49,
+            "p": {
+              "LLL": 0.04081632653061224,
+              "LLM": 0.02040816326530612,
+              "LLH": 0.02040816326530612,
+              "LML": 0.02040816326530612,
+              "LMM": 0.04081632653061224,
+              "LMH": 0.02040816326530612,
+              "LHL": 0.04081632653061224,
+              "LHM": 0.061224489795918366,
+              "LHH": 0.02040816326530612,
+              "MLL": 0.02040816326530612,
+              "MLM": 0.02040816326530612,
+              "MLH": 0.02040816326530612,
+              "MML": 0.04081632653061224,
+              "MMM": 0.04081632653061224,
+              "MMH": 0.02040816326530612,
+              "MHL": 0.02040816326530612,
+              "MHM": 0.02040816326530612,
+              "MHH": 0.0,
+              "HLL": 0.08163265306122448,
+              "HLM": 0.061224489795918366,
+              "HLH": 0.061224489795918366,
+              "HML": 0.10204081632653061,
+              "HMM": 0.02040816326530612,
+              "HMH": 0.04081632653061224,
+              "HHL": 0.061224489795918366,
+              "HHM": 0.02040816326530612,
+              "HHH": 0.061224489795918366
+            }
+          }
+        ],
+        "representative_returns": {
+          "LLL": [
+            -0.007808293522037752,
+            -0.008232775031513042,
+            -0.012402056618474476
+          ],
+          "LLM": [
+            -0.008196548460377167,
+            -0.006654238695059739,
+            -0.0001341257690568383
+          ],
+          "LLH": [
+            -0.01166071602577199,
+            -0.008010868540259586,
+            0.013330753522939623
+          ],
+          "LML": [
+            -0.008528090784649835,
+            0.0007576171106358177,
+            -0.01083391107085934
+          ],
+          "LMM": [
+            -0.0075281720177355444,
+            0.0007042232173049516,
+            0.0006120179968706381
+          ],
+          "LMH": [
+            -0.007048911604571737,
+            0.0009643303051304711,
+            0.010832861092867619
+          ],
+          "LHL": [
+            -0.012647673668416494,
+            0.009533986465211943,
+            -0.012657906377459487
+          ],
+          "LHM": [
+            -0.010716719198182909,
+            0.00864946634966023,
+            0.0005435971873354165
+          ],
+          "LHH": [
+            -0.012857759086475353,
+            0.01067209423938023,
+            0.012876391325209792
+          ],
+          "MLL": [
+            0.0008254553819359627,
+            -0.006961927948218806,
+            -0.010224028528967892
+          ],
+          "MLM": [
+            0.0009048326222740159,
+            -0.00694186252134172,
+            0.00018481396081456084
+          ],
+          "MLH": [
+            0.000982316652036186,
+            -0.007557822447869168,
+            0.009958328329041522
+          ],
+          "MML": [
+            0.0006580073508614759,
+            0.00046305953936765887,
+            -0.00885934295466981
+          ],
+          "MMM": [
+            0.00087385101865516,
+            0.0002563081203543214,
+            0.0003714827038049784
+          ],
+          "MMH": [
+            0.0010474245132207636,
+            0.00042556195854781385,
+            0.009800968133048297
+          ],
+          "MHL": [
+            0.000558742071223342,
+            0.006417856966346822,
+            -0.006902263149975461
+          ],
+          "MHM": [
+            0.0005119821122789345,
+            0.007204375634471188,
+            0.000656588802388973
+          ],
+          "MHH": [
+            0.0005763138804368882,
+            0.0074351514125424135,
+            0.010294403113559659
+          ],
+          "HLL": [
+            0.012793907388530862,
+            -0.00970861326200116,
+            -0.012447459128279999
+          ],
+          "HLM": [
+            0.010362948465477381,
+            -0.009361707545503913,
+            0.0006409795706669002
+          ],
+          "HLH": [
+            0.01361437091434513,
+            -0.008970717127460675,
+            0.012376606267140272
+          ],
+          "HML": [
+            0.008752591217159997,
+            0.00021523481411667627,
+            -0.010369329004289907
+          ],
+          "HMM": [
+            0.008190049962841842,
+            0.0002962901677708688,
+            0.0005942012640462825
+          ],
+          "HMH": [
+            0.009321636577385831,
+            0.0003036030575186951,
+            0.010945487484821003
+          ],
+          "HHL": [
+            0.008432280399973598,
+            0.007162763011274559,
+            -0.009505269110228443
+          ],
+          "HHM": [
+            0.008110472078822121,
+            0.00648297895629993,
+            0.0006301353254331259
+          ],
+          "HHH": [
+            0.009924769035947042,
+            0.009287821201777508,
+            0.013737753146779365
+          ]
+        },
+        "boundaries": {
+          "SPY": [
+            -0.0021656435464367796,
+            0.003653931045414449
+          ],
+          "TLT": [
+            -0.002471295950641994,
+            0.003331427947676824
+          ],
+          "GLD": [
+            -0.003086214853388114,
+            0.004309320162871222
+          ]
+        }
+      },
+      "strategies": {
+        "markov": {
+          "name": "Joint-state Markov strategy",
+          "periods": 1760,
+          "total_return": -0.7256249409088091,
+          "annual_return": -0.1690380015368984,
+          "annual_volatility": 0.10182966263817772,
+          "sharpe": -1.7664670698409566,
+          "max_drawdown": -0.7413772438339197,
+          "turnover_total": 1614.7498613259193,
+          "turnover_per_year": 231.2028210534839,
+          "total_costs": 79257.53,
+          "final_equity": 27437.505909119012,
+          "outperformance_vs_B1": {
+            "rate": 0.38181818181818183,
+            "wins": 672,
+            "periods": 1760,
+            "p_value": 2.831342763394917e-23
+          }
+        },
+        "B1": {
+          "name": "B1 buy-and-hold SPY",
+          "periods": 1760,
+          "total_return": 1.5175429900027244,
+          "annual_return": 0.14133359519833744,
+          "annual_volatility": 0.1265689033667664,
+          "sharpe": 1.1082214833474804,
+          "max_drawdown": -0.19018714910212176,
+          "turnover_total": 0.999,
+          "turnover_per_year": 0.14303863636363637,
+          "total_costs": 99.9,
+          "final_equity": 251754.29900027296,
+          "outperformance_vs_B1": {
+            "rate": 0.0,
+            "wins": 0,
+            "periods": 1760,
+            "p_value": null
+          }
+        },
+        "B2": {
+          "name": "B2 equal weight 1/N",
+          "periods": 1760,
+          "total_return": 0.49860052575510383,
+          "annual_return": 0.05963189914363265,
+          "annual_volatility": 0.07033720360018586,
+          "sharpe": 0.8587533750503518,
+          "max_drawdown": -0.10705319482195241,
+          "turnover_total": 2.0904726852442326,
+          "turnover_per_year": 0.2993176799326969,
+          "total_costs": 220.67,
+          "final_equity": 149860.05257551043,
+          "outperformance_vs_B1": {
+            "rate": 0.44943181818181815,
+            "wins": 791,
+            "periods": 1760,
+            "p_value": 2.4167124190926553e-05
+          }
+        },
+        "B3": {
+          "name": "B3 optimizer without states (ablation)",
+          "periods": 1760,
+          "total_return": 0.569575427772747,
+          "annual_return": 0.06667581928868249,
+          "annual_volatility": 0.06871340540628586,
+          "sharpe": 0.9738590394983777,
+          "max_drawdown": -0.10439645011046161,
+          "turnover_total": 2.299505016638812,
+          "turnover_per_year": 0.32924730920055717,
+          "total_costs": 246.88,
+          "final_equity": 156957.54277727436,
+          "outperformance_vs_B1": {
+            "rate": 0.45454545454545453,
+            "wins": 800,
+            "periods": 1760,
+            "p_value": 0.00014918686028815155
+          }
+        },
+        "B4": {
+          "name": "B4 separate chains per asset",
+          "periods": 1760,
+          "total_return": -0.28550990658521325,
+          "annual_return": -0.04699558608819021,
+          "annual_volatility": 0.08390535873432384,
+          "sharpe": -0.5315135219672431,
+          "max_drawdown": -0.3659204353465717,
+          "turnover_total": 875.75112142916,
+          "turnover_per_year": 125.39163784099335,
+          "total_costs": 69153.56,
+          "final_equity": 71449.00934147871,
+          "outperformance_vs_B1": {
+            "rate": 0.42670454545454545,
+            "wins": 751,
+            "periods": 1760,
+            "p_value": 8.426670080545358e-10
+          }
+        },
+        "B5": {
+          "name": "B5 placebo (shuffled training days)",
+          "periods": 1760,
+          "total_return": -0.694995756623418,
+          "annual_return": -0.1563506456342464,
+          "annual_volatility": 0.0932810025502913,
+          "sharpe": -1.775323234245058,
+          "max_drawdown": -0.7036026345502107,
+          "turnover_total": 1692.6765712432684,
+          "turnover_per_year": 242.36050906437706,
+          "total_costs": 90196.51,
+          "final_equity": 30500.42433765818,
+          "outperformance_vs_B1": {
+            "rate": 0.3715909090909091,
+            "wins": 654,
+            "periods": 1760,
+            "p_value": 3.0856333121064926e-27
+          }
+        }
+      },
+      "forecast_quality": {
+        "decisions_scored": 1760,
+        "reference": "order-0 distribution of each fold's training data",
+        "brier_reference": 0.9616565685373359,
+        "markov": {
+          "brier": 0.9688091907282135,
+          "bss": -0.007437813482370936,
+          "log_score": -3.754261399566958
+        },
+        "B4": {
+          "brier": 0.9624363335124428,
+          "bss": -0.0008108559756347944,
+          "log_score": -3.2894725655925403
+        },
+        "B5": {
+          "brier": 0.9716461927827237,
+          "bss": -0.010387933252077541,
+          "log_score": -3.8192801643016994
+        },
+        "persistence": {
+          "brier": 1.8886363636363637,
+          "bss": -0.9639405848482363
+        }
+      },
+      "diagnostics": {
+        "label": "Development-period diagnostics on the training folds. The hypotheses H1-H5 are evaluated once on the locked holdout (SRS Table 7); these numbers are not those results.",
+        "sharpe_markov_ci": [
+          -2.382928514316165,
+          -1.1361002326688854
+        ],
+        "sharpe_difference_vs_B1": {
+          "estimate": -2.874688553188437,
+          "ci95": [
+            -3.7418437924700805,
+            -2.0152127755377327
+          ]
+        },
+        "sharpe_difference_vs_B2": {
+          "estimate": -2.6252204448913083,
+          "ci95": [
+            -3.140381287217895,
+            -2.1147451212785575
+          ]
+        },
+        "sharpe_difference_vs_B3": {
+          "estimate": -2.7403261093393345,
+          "ci95": [
+            -3.283373108916032,
+            -2.2119475005028515
+          ]
+        },
+        "sharpe_difference_vs_B4": {
+          "estimate": -1.2349535478737135,
+          "ci95": [
+            -1.7245869475524043,
+            -0.7664415379316063
+          ]
+        },
+        "sharpe_difference_vs_B5": {
+          "estimate": 0.008856164404101419,
+          "ci95": [
+            -0.6398365550271548,
+            0.7144288669330059
+          ]
+        },
+        "bss_markov": {
+          "estimate": -0.007437813482370936,
+          "ci95": [
+            -0.009773437364195758,
+            -0.00524601166753244
+          ]
+        },
+        "bss_B4": {
+          "estimate": -0.0008108559756347944,
+          "ci95": [
+            -0.002475936738650463,
+            0.0009054641716924072
+          ]
+        },
+        "bss_B5": {
+          "estimate": -0.010387933252077541,
+          "ci95": [
+            -0.01235187179119887,
+            -0.008231433310849195
+          ]
+        }
+      },
+      "holdout": {
+        "evaluated": false,
+        "record": null,
+        "configurations_evaluated": 1,
+        "not_at_end": false
+      },
+      "runtime_seconds": 4.096400527000014
+    },
+    "B": {
+      "config_hash": "fd65c0f55cd9b4da959de31b8e3e6e94a27266f620ea14e66993d4449762cb78",
+      "config": {
+        "name": "B: 3 ETFs, s = 2 (SPY, TLT, GLD)",
+        "symbols": [
+          "SPY",
+          "TLT",
+          "GLD"
+        ],
+        "start": "2005-01-03",
+        "end": "2019-12-31",
+        "period": 1,
+        "categories": 2,
+        "order": 1,
+        "boundary_method": "quantile",
+        "thresholds": null,
+        "n_min": 100,
+        "n_floor": 30,
+        "estimator": "mean",
+        "shrinkage_tau": null,
+        "gross": 1.0,
+        "cap": null,
+        "risk_free": 0.0,
+        "fee_bps": 5.0,
+        "slippage_bps": 5.0,
+        "band_points": 2.0,
+        "budget": 100000.0,
+        "first_test_year": 2013,
+        "holdout_start_year": 2020,
+        "holdout_end_year": 2025,
+        "bootstrap_block": 21,
+        "bootstrap_resamples": 2000,
+        "seed": 20261224,
+        "snapshot_id": "snap-20261224T112741502110Z-79808e5e9e"
+      },
+      "data": {
+        "first_session": "2005-01-03",
+        "last_session": "2019-12-31",
+        "sessions": 3775,
+        "excluded_sessions": 0,
+        "quality": {
+          "duplicates": [],
+          "non_positive": [],
+          "missing": [],
+          "inconsistent_adjustment": [
+            {
+              "symbol": "SPY",
+              "date": "2007-02-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-01-19"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-03-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-06-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-09-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-10-05"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-10-14"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-12-14"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-31"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-02-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-05-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-05-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-07-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-08-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-16"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-11-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-12-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-12-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-01-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-22"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-29"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-12-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-03-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-05-06"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-05-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-06-03"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-29"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-12-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-12-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-03-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-06-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-12-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-02-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-21"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-07-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-08-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-10-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-10-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-11-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-02-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-05-03"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-05-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-28"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-28"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-09-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-09-22"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-19"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-21"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-12-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-03-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-04-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-10-18"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-10-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-01-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-12-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2016-03-31"
+            }
+          ],
+          "excluded_sessions": [],
+          "effective_start": "2005-01-03",
+          "effective_end": "2019-12-31",
+          "issue_count": 70
+        }
+      },
+      "folds": [
+        {
+          "fold": "fold 1",
+          "year": 2013,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2012-12-27",
+          "train_decisions": 2010,
+          "purged": [
+            "2012-12-28",
+            "2012-12-31"
+          ],
+          "test_first": "2013-01-02",
+          "test_last": "2013-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 2",
+          "year": 2014,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2013-12-27",
+          "train_decisions": 2262,
+          "purged": [
+            "2013-12-30",
+            "2013-12-31"
+          ],
+          "test_first": "2014-01-02",
+          "test_last": "2014-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 3",
+          "year": 2015,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2014-12-29",
+          "train_decisions": 2514,
+          "purged": [
+            "2014-12-30",
+            "2014-12-31"
+          ],
+          "test_first": "2015-01-02",
+          "test_last": "2015-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 4",
+          "year": 2016,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2015-12-29",
+          "train_decisions": 2766,
+          "purged": [
+            "2015-12-30",
+            "2015-12-31"
+          ],
+          "test_first": "2016-01-04",
+          "test_last": "2016-12-30",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 5",
+          "year": 2017,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2016-12-28",
+          "train_decisions": 3018,
+          "purged": [
+            "2016-12-29",
+            "2016-12-30"
+          ],
+          "test_first": "2017-01-03",
+          "test_last": "2017-12-29",
+          "test_decisions": 251,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 6",
+          "year": 2018,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2017-12-27",
+          "train_decisions": 3269,
+          "purged": [
+            "2017-12-28",
+            "2017-12-29"
+          ],
+          "test_first": "2018-01-02",
+          "test_last": "2018-12-31",
+          "test_decisions": 251,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 7",
+          "year": 2019,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2018-12-27",
+          "train_decisions": 3520,
+          "purged": [
+            "2018-12-28",
+            "2018-12-31"
+          ],
+          "test_first": "2019-01-02",
+          "test_last": "2019-12-27",
+          "test_decisions": 250,
+          "unsettled_decisions": [
+            "2019-12-30",
+            "2019-12-31"
+          ]
+        }
+      ],
+      "support": {
+        "fold 1": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 129,
+          "support_p10": 131.1,
+          "support_median": 253.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.910476687278715,
+          "entropy_max_bits": 3.0
+        },
+        "fold 2": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 155,
+          "support_p10": 155.7,
+          "support_median": 289.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.924979406500167,
+          "entropy_max_bits": 3.0
+        },
+        "fold 3": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 178,
+          "support_p10": 179.4,
+          "support_median": 325.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.929175081065596,
+          "entropy_max_bits": 3.0
+        },
+        "fold 4": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 198,
+          "support_p10": 200.1,
+          "support_median": 359.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.930537878222765,
+          "entropy_max_bits": 3.0
+        },
+        "fold 5": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 217,
+          "support_p10": 219.8,
+          "support_median": 401.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.9341593855752426,
+          "entropy_max_bits": 3.0
+        },
+        "fold 6": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 243,
+          "support_p10": 243.0,
+          "support_median": 431.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.939050712665533,
+          "entropy_max_bits": 3.0
+        },
+        "fold 7": {
+          "observed_contexts": 8,
+          "possible_contexts": 8,
+          "support_min": 260,
+          "support_p10": 262.1,
+          "support_median": 469.5,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 2.942732073281652,
+          "entropy_max_bits": 3.0
+        }
+      },
+      "support_all_test_decisions": {
+        "observed_contexts": 8,
+        "possible_contexts": 8,
+        "support_min": 260,
+        "support_p10": 262.1,
+        "support_median": 469.5,
+        "share_contexts_below_n_min": 0.0,
+        "share_decisions_low_support": 0.0,
+        "share_decisions_unsupported": 0.0,
+        "backoff_events": 0,
+        "entropy_bits": 2.942732073281652,
+        "entropy_max_bits": 3.0
+      },
+      "last_fold_chain": {
+        "fold": "fold 7",
+        "pi": {
+          "LLL": 0.11392045454545455,
+          "LLH": 0.07386363636363637,
+          "LHL": 0.15227272727272728,
+          "LHH": 0.15994318181818182,
+          "HLL": 0.1590909090909091,
+          "HLH": 0.153125,
+          "HHL": 0.0747159090909091,
+          "HHH": 0.11306818181818182
+        },
+        "contexts": [
+          {
+            "context": "LHH",
+            "n_c": 562,
+            "p": {
+              "LLL": 0.09252669039145907,
+              "LLH": 0.06583629893238434,
+              "LHL": 0.12633451957295375,
+              "LHH": 0.18505338078291814,
+              "HLL": 0.20818505338078291,
+              "HLH": 0.16548042704626334,
+              "HHL": 0.06761565836298933,
+              "HHH": 0.08896797153024912
+            }
+          },
+          {
+            "context": "HLL",
+            "n_c": 560,
+            "p": {
+              "LLL": 0.09642857142857143,
+              "LLH": 0.07857142857142857,
+              "LHL": 0.14464285714285716,
+              "LHH": 0.16428571428571428,
+              "HLL": 0.16785714285714284,
+              "HLH": 0.15535714285714286,
+              "HHL": 0.06785714285714285,
+              "HHH": 0.125
+            }
+          },
+          {
+            "context": "HLH",
+            "n_c": 538,
+            "p": {
+              "LLL": 0.09479553903345725,
+              "LLH": 0.05947955390334572,
+              "LHL": 0.17657992565055763,
+              "LHH": 0.16171003717472118,
+              "HLL": 0.12825278810408922,
+              "HLH": 0.17100371747211895,
+              "HHL": 0.07806691449814127,
+              "HHH": 0.13011152416356878
+            }
+          },
+          {
+            "context": "LHL",
+            "n_c": 537,
+            "p": {
+              "LLL": 0.11731843575418995,
+              "LLH": 0.0670391061452514,
+              "LHL": 0.19180633147113593,
+              "LHH": 0.14338919925512103,
+              "HLL": 0.13594040968342644,
+              "HLH": 0.16387337057728119,
+              "HHL": 0.0670391061452514,
+              "HHH": 0.11359404096834265
+            }
+          },
+          {
+            "context": "LLL",
+            "n_c": 402,
+            "p": {
+              "LLL": 0.13681592039800994,
+              "LLH": 0.06218905472636816,
+              "LHL": 0.14676616915422885,
+              "LHH": 0.13930348258706468,
+              "HLL": 0.13681592039800994,
+              "HLH": 0.13432835820895522,
+              "HHL": 0.1044776119402985,
+              "HHH": 0.13930348258706468
+            }
+          },
+          {
+            "context": "HHH",
+            "n_c": 398,
+            "p": {
+              "LLL": 0.13316582914572864,
+              "LLH": 0.09296482412060302,
+              "LHL": 0.14824120603015076,
+              "LHH": 0.16080402010050251,
+              "HLL": 0.1658291457286432,
+              "HLH": 0.1306532663316583,
+              "HHL": 0.0678391959798995,
+              "HHH": 0.10050251256281408
+            }
+          },
+          {
+            "context": "HHL",
+            "n_c": 263,
+            "p": {
+              "LLL": 0.12927756653992395,
+              "LLH": 0.09125475285171103,
+              "LHL": 0.14068441064638784,
+              "LHH": 0.17870722433460076,
+              "HLL": 0.13307984790874525,
+              "HLH": 0.1520912547528517,
+              "HHL": 0.07984790874524715,
+              "HHH": 0.09505703422053231
+            }
+          },
+          {
+            "context": "LLH",
+            "n_c": 260,
+            "p": {
+              "LLL": 0.15,
+              "LLH": 0.09615384615384616,
+              "LHL": 0.11923076923076924,
+              "LHH": 0.13846153846153847,
+              "HLL": 0.19615384615384615,
+              "HLH": 0.12692307692307692,
+              "HHL": 0.07307692307692308,
+              "HHH": 0.1
+            }
+          }
+        ],
+        "representative_returns": {
+          "LLL": [
+            -0.004958250971094951,
+            -0.005076822787673451,
+            -0.007965825465114124
+          ],
+          "LLH": [
+            -0.005061286136272237,
+            -0.0047752008087689046,
+            0.007443142541951359
+          ],
+          "LHL": [
+            -0.008607467806843093,
+            0.0067748852141913205,
+            -0.008422845852172163
+          ],
+          "LHH": [
+            -0.007965729793922101,
+            0.007510497197253218,
+            0.00887404874090255
+          ],
+          "HLL": [
+            0.00848122353338156,
+            -0.0068328117512024295,
+            -0.00786963465928143
+          ],
+          "HLH": [
+            0.009024738950214778,
+            -0.005875018925742885,
+            0.0083580299243652
+          ],
+          "HHL": [
+            0.005745005344731257,
+            0.004659373377761674,
+            -0.00576201575688462
+          ],
+          "HHH": [
+            0.006373258978228392,
+            0.005285784998347681,
+            0.008710662123287957
+          ]
+        },
+        "boundaries": {
+          "SPY": [
+            0.0007990143064774413
+          ],
+          "TLT": [
+            0.0004645904190152539
+          ],
+          "GLD": [
+            0.0004191064208274309
+          ]
+        }
+      },
+      "strategies": {
+        "markov": {
+          "name": "Joint-state Markov strategy",
+          "periods": 1760,
+          "total_return": -0.4766826643815084,
+          "annual_return": -0.08855119730060645,
+          "annual_volatility": 0.08901800166099572,
+          "sharpe": -0.9968075229083174,
+          "max_drawdown": -0.5516556014349085,
+          "turnover_total": 1089.1002699104602,
+          "turnover_per_year": 155.93935682808862,
+          "total_costs": 72088.3,
+          "final_equity": 52331.7335618492,
+          "outperformance_vs_B1": {
+            "rate": 0.3886363636363636,
+            "wins": 684,
+            "periods": 1760,
+            "p_value": 8.074045632482108e-21
+          }
+        },
+        "B1": {
+          "name": "B1 buy-and-hold SPY",
+          "periods": 1760,
+          "total_return": 1.5175429900027244,
+          "annual_return": 0.14133359519833744,
+          "annual_volatility": 0.1265689033667664,
+          "sharpe": 1.1082214833474804,
+          "max_drawdown": -0.19018714910212176,
+          "turnover_total": 0.999,
+          "turnover_per_year": 0.14303863636363637,
+          "total_costs": 99.9,
+          "final_equity": 251754.29900027296,
+          "outperformance_vs_B1": {
+            "rate": 0.0,
+            "wins": 0,
+            "periods": 1760,
+            "p_value": null
+          }
+        },
+        "B2": {
+          "name": "B2 equal weight 1/N",
+          "periods": 1760,
+          "total_return": 0.49860052575510383,
+          "annual_return": 0.05963189914363265,
+          "annual_volatility": 0.07033720360018586,
+          "sharpe": 0.8587533750503518,
+          "max_drawdown": -0.10705319482195241,
+          "turnover_total": 2.0904726852442326,
+          "turnover_per_year": 0.2993176799326969,
+          "total_costs": 220.67,
+          "final_equity": 149860.05257551043,
+          "outperformance_vs_B1": {
+            "rate": 0.44943181818181815,
+            "wins": 791,
+            "periods": 1760,
+            "p_value": 2.4167124190926553e-05
+          }
+        },
+        "B3": {
+          "name": "B3 optimizer without states (ablation)",
+          "periods": 1760,
+          "total_return": 0.6035153440640952,
+          "annual_return": 0.06994817471550463,
+          "annual_volatility": 0.06892211689317106,
+          "sharpe": 1.0155757724759669,
+          "max_drawdown": -0.09971086440423826,
+          "turnover_total": 2.408273966282702,
+          "turnover_per_year": 0.344821045172296,
+          "total_costs": 263.17,
+          "final_equity": 160351.53440640846,
+          "outperformance_vs_B1": {
+            "rate": 0.4551136363636364,
+            "wins": 801,
+            "periods": 1760,
+            "p_value": 0.0001806441860727901
+          }
+        },
+        "B4": {
+          "name": "B4 separate chains per asset",
+          "periods": 1760,
+          "total_return": 0.0379814085896899,
+          "annual_return": 0.005351783650058728,
+          "annual_volatility": 0.07362597159607143,
+          "sharpe": 0.10932995223216194,
+          "max_drawdown": -0.15921151886839202,
+          "turnover_total": 486.5670139876259,
+          "turnover_per_year": 69.66754973004643,
+          "total_costs": 45006.19,
+          "final_equity": 103798.14085896929,
+          "outperformance_vs_B1": {
+            "rate": 0.4335227272727273,
+            "wins": 763,
+            "periods": 1760,
+            "p_value": 2.6697820832645723e-08
+          }
+        },
+        "B5": {
+          "name": "B5 placebo (shuffled training days)",
+          "periods": 1760,
+          "total_return": -0.42357398799551915,
+          "annual_return": -0.07584923055236159,
+          "annual_volatility": 0.08684530352426685,
+          "sharpe": -0.8646258854880531,
+          "max_drawdown": -0.48106000611597655,
+          "turnover_total": 974.894968517705,
+          "turnover_per_year": 139.5872341286714,
+          "total_costs": 67757.53,
+          "final_equity": 57642.60120044815,
+          "outperformance_vs_B1": {
+            "rate": 0.41647727272727275,
+            "wins": 733,
+            "periods": 1760,
+            "p_value": 2.5582906892832673e-12
+          }
+        }
+      },
+      "forecast_quality": {
+        "decisions_scored": 1760,
+        "reference": "order-0 distribution of each fold's training data",
+        "brier_reference": 0.872235876963266,
+        "markov": {
+          "brier": 0.8724909521226782,
+          "bss": -0.0002924382797693248,
+          "log_score": -2.069218241418361
+        },
+        "B4": {
+          "brier": 0.8749936624109484,
+          "bss": -0.0031617427355588035,
+          "log_score": -2.079497353624894
+        },
+        "B5": {
+          "brier": 0.8727153602334575,
+          "bss": -0.0005497174363668922,
+          "log_score": -2.0696359516512617
+        },
+        "persistence": {
+          "brier": 1.7011363636363637,
+          "bss": -0.950316890838012
+        }
+      },
+      "diagnostics": {
+        "label": "Development-period diagnostics on the training folds. The hypotheses H1-H5 are evaluated once on the locked holdout (SRS Table 7); these numbers are not those results.",
+        "sharpe_markov_ci": [
+          -1.6661183820942222,
+          -0.324588684470168
+        ],
+        "sharpe_difference_vs_B1": {
+          "estimate": -2.1050290062557977,
+          "ci95": [
+            -2.9669169638310584,
+            -1.3098452457766852
+          ]
+        },
+        "sharpe_difference_vs_B2": {
+          "estimate": -1.8555608979586693,
+          "ci95": [
+            -2.394891643934585,
+            -1.3548682521814213
+          ]
+        },
+        "sharpe_difference_vs_B3": {
+          "estimate": -2.0123832953842844,
+          "ci95": [
+            -2.502076998835335,
+            -1.5840305978603517
+          ]
+        },
+        "sharpe_difference_vs_B4": {
+          "estimate": -1.1061374751404793,
+          "ci95": [
+            -1.531553001494901,
+            -0.7320963859273304
+          ]
+        },
+        "sharpe_difference_vs_B5": {
+          "estimate": -0.13218163742026434,
+          "ci95": [
+            -0.7021996540730226,
+            0.44796256142774543
+          ]
+        },
+        "bss_markov": {
+          "estimate": -0.0002924382797693248,
+          "ci95": [
+            -0.0025392113780771885,
+            0.0020078783550151317
+          ]
+        },
+        "bss_B4": {
+          "estimate": -0.0031617427355588035,
+          "ci95": [
+            -0.00767569524865777,
+            0.0015814560292490907
+          ]
+        },
+        "bss_B5": {
+          "estimate": -0.0005497174363668922,
+          "ci95": [
+            -0.0024348923480938477,
+            0.001225625969521779
+          ]
+        }
+      },
+      "holdout": {
+        "evaluated": false,
+        "record": null,
+        "configurations_evaluated": 1,
+        "not_at_end": false
+      },
+      "runtime_seconds": 2.589947962999986
+    },
+    "C": {
+      "config_hash": "a9a7ecd14728f657ff11d2e14af26533359e1c734bca6489de3065d3c3cac5dd",
+      "config": {
+        "name": "C: 2 ETFs, s = 3 (SPY, TLT; SRS default)",
+        "symbols": [
+          "SPY",
+          "TLT"
+        ],
+        "start": "2005-01-03",
+        "end": "2019-12-31",
+        "period": 1,
+        "categories": 3,
+        "order": 1,
+        "boundary_method": "quantile",
+        "thresholds": null,
+        "n_min": 100,
+        "n_floor": 30,
+        "estimator": "mean",
+        "shrinkage_tau": null,
+        "gross": 1.0,
+        "cap": null,
+        "risk_free": 0.0,
+        "fee_bps": 5.0,
+        "slippage_bps": 5.0,
+        "band_points": 2.0,
+        "budget": 100000.0,
+        "first_test_year": 2013,
+        "holdout_start_year": 2020,
+        "holdout_end_year": 2025,
+        "bootstrap_block": 21,
+        "bootstrap_resamples": 2000,
+        "seed": 20261224,
+        "snapshot_id": "snap-20261224T112741502110Z-79808e5e9e"
+      },
+      "data": {
+        "first_session": "2005-01-03",
+        "last_session": "2019-12-31",
+        "sessions": 3775,
+        "excluded_sessions": 0,
+        "quality": {
+          "duplicates": [],
+          "non_positive": [],
+          "missing": [],
+          "inconsistent_adjustment": [
+            {
+              "symbol": "SPY",
+              "date": "2007-02-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-01-19"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-03-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-06-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-08-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-09-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-10-05"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-10-14"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2005-12-14"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-01-31"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-02-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-05-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-05-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-07-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-08-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-16"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-10-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-11-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-12-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2006-12-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-01-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-02-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-22"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-03-29"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2007-12-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-03-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-05-06"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-05-27"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-06-03"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-09-29"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-12-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2008-12-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-03-26"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-06-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2009-12-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-02-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-04-21"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-05-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-07-08"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-08-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-09-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-10-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-10-15"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2010-11-09"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-02-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-05-03"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-05-11"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-06-28"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-07-28"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-09-02"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-09-22"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-10"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-19"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-10-21"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2011-12-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-03-12"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-04-13"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2012-10-18"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-01-23"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2013-10-17"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-01-07"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2014-12-04"
+            },
+            {
+              "symbol": "TLT",
+              "date": "2016-03-31"
+            }
+          ],
+          "excluded_sessions": [],
+          "effective_start": "2005-01-03",
+          "effective_end": "2019-12-31",
+          "issue_count": 70
+        }
+      },
+      "folds": [
+        {
+          "fold": "fold 1",
+          "year": 2013,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2012-12-27",
+          "train_decisions": 2010,
+          "purged": [
+            "2012-12-28",
+            "2012-12-31"
+          ],
+          "test_first": "2013-01-02",
+          "test_last": "2013-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 2",
+          "year": 2014,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2013-12-27",
+          "train_decisions": 2262,
+          "purged": [
+            "2013-12-30",
+            "2013-12-31"
+          ],
+          "test_first": "2014-01-02",
+          "test_last": "2014-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 3",
+          "year": 2015,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2014-12-29",
+          "train_decisions": 2514,
+          "purged": [
+            "2014-12-30",
+            "2014-12-31"
+          ],
+          "test_first": "2015-01-02",
+          "test_last": "2015-12-31",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 4",
+          "year": 2016,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2015-12-29",
+          "train_decisions": 2766,
+          "purged": [
+            "2015-12-30",
+            "2015-12-31"
+          ],
+          "test_first": "2016-01-04",
+          "test_last": "2016-12-30",
+          "test_decisions": 252,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 5",
+          "year": 2017,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2016-12-28",
+          "train_decisions": 3018,
+          "purged": [
+            "2016-12-29",
+            "2016-12-30"
+          ],
+          "test_first": "2017-01-03",
+          "test_last": "2017-12-29",
+          "test_decisions": 251,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 6",
+          "year": 2018,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2017-12-27",
+          "train_decisions": 3269,
+          "purged": [
+            "2017-12-28",
+            "2017-12-29"
+          ],
+          "test_first": "2018-01-02",
+          "test_last": "2018-12-31",
+          "test_decisions": 251,
+          "unsettled_decisions": []
+        },
+        {
+          "fold": "fold 7",
+          "year": 2019,
+          "use": "model selection",
+          "train_first": "2005-01-04",
+          "train_last": "2018-12-27",
+          "train_decisions": 3520,
+          "purged": [
+            "2018-12-28",
+            "2018-12-31"
+          ],
+          "test_first": "2019-01-02",
+          "test_last": "2019-12-27",
+          "test_decisions": 250,
+          "unsettled_decisions": [
+            "2019-12-30",
+            "2019-12-31"
+          ]
+        }
+      ],
+      "support": {
+        "fold 1": {
+          "observed_contexts": 9,
+          "possible_contexts": 9,
+          "support_min": 117,
+          "support_p10": 118.6,
+          "support_median": 210.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 3.0699001819765948,
+          "entropy_max_bits": 3.169925001442312
+        },
+        "fold 2": {
+          "observed_contexts": 9,
+          "possible_contexts": 9,
+          "support_min": 141,
+          "support_p10": 144.2,
+          "support_median": 231.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 3.0863463548585846,
+          "entropy_max_bits": 3.169925001442312
+        },
+        "fold 3": {
+          "observed_contexts": 9,
+          "possible_contexts": 9,
+          "support_min": 152,
+          "support_p10": 155.2,
+          "support_median": 262.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 3.0834403472423264,
+          "entropy_max_bits": 3.169925001442312
+        },
+        "fold 4": {
+          "observed_contexts": 9,
+          "possible_contexts": 9,
+          "support_min": 170,
+          "support_p10": 172.4,
+          "support_median": 293.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 3.086178480667555,
+          "entropy_max_bits": 3.169925001442312
+        },
+        "fold 5": {
+          "observed_contexts": 9,
+          "possible_contexts": 9,
+          "support_min": 188,
+          "support_p10": 188.8,
+          "support_median": 326.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 3.0909515057226256,
+          "entropy_max_bits": 3.169925001442312
+        },
+        "fold 6": {
+          "observed_contexts": 9,
+          "possible_contexts": 9,
+          "support_min": 206,
+          "support_p10": 206.8,
+          "support_median": 354.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 3.094908973757032,
+          "entropy_max_bits": 3.169925001442312
+        },
+        "fold 7": {
+          "observed_contexts": 9,
+          "possible_contexts": 9,
+          "support_min": 229,
+          "support_p10": 233.0,
+          "support_median": 378.0,
+          "share_contexts_below_n_min": 0.0,
+          "share_decisions_low_support": 0.0,
+          "share_decisions_unsupported": 0.0,
+          "backoff_events": 0,
+          "entropy_bits": 3.100157017201566,
+          "entropy_max_bits": 3.169925001442312
+        }
+      },
+      "support_all_test_decisions": {
+        "observed_contexts": 9,
+        "possible_contexts": 9,
+        "support_min": 229,
+        "support_p10": 233.0,
+        "support_median": 378.0,
+        "share_contexts_below_n_min": 0.0,
+        "share_decisions_low_support": 0.0,
+        "share_decisions_unsupported": 0.0,
+        "backoff_events": 0,
+        "entropy_bits": 3.100157017201566,
+        "entropy_max_bits": 3.169925001442312
+      },
+      "last_fold_chain": {
+        "fold": "fold 7",
+        "pi": {
+          "LL": 0.06619318181818182,
+          "LM": 0.09602272727272727,
+          "LH": 0.17102272727272727,
+          "ML": 0.10738636363636364,
+          "MM": 0.12840909090909092,
+          "MH": 0.09744318181818182,
+          "HL": 0.15965909090909092,
+          "HM": 0.10880681818181819,
+          "HH": 0.06505681818181819
+        },
+        "contexts": [
+          {
+            "context": "LH",
+            "n_c": 603,
+            "p": {
+              "LL": 0.05472636815920398,
+              "LM": 0.0845771144278607,
+              "LH": 0.21393034825870647,
+              "ML": 0.07296849087893864,
+              "MM": 0.09618573797678276,
+              "MH": 0.06633499170812604,
+              "HL": 0.23548922056384744,
+              "HM": 0.11276948590381426,
+              "HH": 0.06301824212271974
+            }
+          },
+          {
+            "context": "HL",
+            "n_c": 561,
+            "p": {
+              "LL": 0.058823529411764705,
+              "LM": 0.09982174688057041,
+              "LH": 0.19073083778966132,
+              "ML": 0.1051693404634581,
+              "MM": 0.1051693404634581,
+              "MH": 0.1051693404634581,
+              "HL": 0.1586452762923351,
+              "HM": 0.11051693404634581,
+              "HH": 0.0659536541889483
+            }
+          },
+          {
+            "context": "MM",
+            "n_c": 451,
+            "p": {
+              "LL": 0.06208425720620843,
+              "LM": 0.08647450110864745,
+              "LH": 0.16851441241685144,
+              "ML": 0.11751662971175167,
+              "MM": 0.14634146341463414,
+              "MH": 0.09090909090909091,
+              "HL": 0.1419068736141907,
+              "HM": 0.12416851441241686,
+              "HH": 0.06208425720620843
+            }
+          },
+          {
+            "context": "HM",
+            "n_c": 383,
+            "p": {
+              "LL": 0.04960835509138381,
+              "LM": 0.09660574412532637,
+              "LH": 0.16449086161879894,
+              "ML": 0.1279373368146214,
+              "MM": 0.14360313315926893,
+              "MH": 0.1174934725848564,
+              "HL": 0.13838120104438642,
+              "HM": 0.10182767624020887,
+              "HH": 0.06005221932114883
+            }
+          },
+          {
+            "context": "ML",
+            "n_c": 378,
+            "p": {
+              "LL": 0.07671957671957672,
+              "LM": 0.10317460317460317,
+              "LH": 0.13227513227513227,
+              "ML": 0.10846560846560846,
+              "MM": 0.1402116402116402,
+              "MH": 0.14285714285714285,
+              "HL": 0.1349206349206349,
+              "HM": 0.08994708994708994,
+              "HH": 0.07142857142857142
+            }
+          },
+          {
+            "context": "MH",
+            "n_c": 343,
+            "p": {
+              "LL": 0.05830903790087463,
+              "LM": 0.09037900874635568,
+              "LH": 0.15160349854227406,
+              "ML": 0.10787172011661808,
+              "MM": 0.17784256559766765,
+              "MH": 0.12244897959183673,
+              "HL": 0.15451895043731778,
+              "HM": 0.09329446064139942,
+              "HH": 0.043731778425655975
+            }
+          },
+          {
+            "context": "LM",
+            "n_c": 338,
+            "p": {
+              "LL": 0.08875739644970414,
+              "LM": 0.09171597633136094,
+              "LH": 0.16863905325443787,
+              "ML": 0.12721893491124261,
+              "MM": 0.11242603550295859,
+              "MH": 0.07692307692307693,
+              "HL": 0.14201183431952663,
+              "HM": 0.13313609467455623,
+              "HH": 0.05917159763313609
+            }
+          },
+          {
+            "context": "LL",
+            "n_c": 234,
+            "p": {
+              "LL": 0.08974358974358974,
+              "LM": 0.08974358974358974,
+              "LH": 0.1282051282051282,
+              "ML": 0.1111111111111111,
+              "MM": 0.1452991452991453,
+              "MH": 0.07264957264957266,
+              "HL": 0.11965811965811966,
+              "HM": 0.1282051282051282,
+              "HH": 0.11538461538461539
+            }
+          },
+          {
+            "context": "HH",
+            "n_c": 229,
+            "p": {
+              "LL": 0.08733624454148471,
+              "LM": 0.14410480349344978,
+              "LH": 0.16593886462882096,
+              "ML": 0.11353711790393013,
+              "MM": 0.1222707423580786,
+              "MH": 0.08296943231441048,
+              "HL": 0.14847161572052403,
+              "HM": 0.07423580786026202,
+              "HH": 0.0611353711790393
+            }
+          }
+        ],
+        "representative_returns": {
+          "LL": [
+            -0.008750099714363038,
+            -0.007650896110263126
+          ],
+          "LM": [
+            -0.007763506048785538,
+            0.0008004706319432546
+          ],
+          "LH": [
+            -0.012230483973328415,
+            0.00972363366209244
+          ],
+          "ML": [
+            0.0008911723517691923,
+            -0.007089910940087875
+          ],
+          "MM": [
+            0.000865056259270673,
+            0.00036865319388935713
+          ],
+          "MH": [
+            0.0005481405750656451,
+            0.007128210770653978
+          ],
+          "HL": [
+            0.012369089347328428,
+            -0.009360461846519477
+          ],
+          "HM": [
+            0.008780158657179014,
+            0.00027931802387510727
+          ],
+          "HH": [
+            0.008970703729903112,
+            0.007855851101587747
+          ]
+        },
+        "boundaries": {
+          "SPY": [
+            -0.0021656435464367796,
+            0.003653931045414449
+          ],
+          "TLT": [
+            -0.002471295950641994,
+            0.003331427947676824
+          ]
+        }
+      },
+      "strategies": {
+        "markov": {
+          "name": "Joint-state Markov strategy",
+          "periods": 1760,
+          "total_return": -0.19726779818114226,
+          "annual_return": -0.03097215384180496,
+          "annual_volatility": 0.08544451489489527,
+          "sharpe": -0.3254231209709808,
+          "max_drawdown": -0.33143693974632793,
+          "turnover_total": 704.1497278395584,
+          "turnover_per_year": 100.82143830430041,
+          "total_costs": 62211.75,
+          "final_equity": 80273.22018188598,
+          "outperformance_vs_B1": {
+            "rate": 0.4159090909090909,
+            "wins": 732,
+            "periods": 1760,
+            "p_value": 1.814005917062387e-12
+          }
+        },
+        "B1": {
+          "name": "B1 buy-and-hold SPY",
+          "periods": 1760,
+          "total_return": 1.5175429900027244,
+          "annual_return": 0.14133359519833744,
+          "annual_volatility": 0.1265689033667664,
+          "sharpe": 1.1082214833474804,
+          "max_drawdown": -0.19018714910212176,
+          "turnover_total": 0.999,
+          "turnover_per_year": 0.14303863636363637,
+          "total_costs": 99.9,
+          "final_equity": 251754.29900027296,
+          "outperformance_vs_B1": {
+            "rate": 0.0,
+            "wins": 0,
+            "periods": 1760,
+            "p_value": null
+          }
+        },
+        "B2": {
+          "name": "B2 equal weight 1/N",
+          "periods": 1760,
+          "total_return": 0.9178465461380598,
+          "annual_return": 0.09772562387821782,
+          "annual_volatility": 0.06927314348203506,
+          "sharpe": 1.3808941885475579,
+          "max_drawdown": -0.0881406881007375,
+          "turnover_total": 2.5335620660005267,
+          "turnover_per_year": 0.36276002308643907,
+          "total_costs": 314.98,
+          "final_equity": 191784.6546138056,
+          "outperformance_vs_B1": {
+            "rate": 0.4636363636363636,
+            "wins": 816,
+            "periods": 1760,
+            "p_value": 0.0024583932515044563
+          }
+        },
+        "B3": {
+          "name": "B3 optimizer without states (ablation)",
+          "periods": 1760,
+          "total_return": 0.8034646745845733,
+          "annual_return": 0.08810287435508557,
+          "annual_volatility": 0.06993381143965541,
+          "sharpe": 1.2425548417939893,
+          "max_drawdown": -0.09098963944396199,
+          "turnover_total": 2.423666531859915,
+          "turnover_per_year": 0.3470249806981242,
+          "total_costs": 284.94,
+          "final_equity": 180346.46745845772,
+          "outperformance_vs_B1": {
+            "rate": 0.4636363636363636,
+            "wins": 816,
+            "periods": 1760,
+            "p_value": 0.0024583932515044563
+          }
+        },
+        "B4": {
+          "name": "B4 separate chains per asset",
+          "periods": 1760,
+          "total_return": 0.2640733881534374,
+          "annual_return": 0.034122390171881456,
+          "annual_volatility": 0.07337804899606537,
+          "sharpe": 0.4940195586636271,
+          "max_drawdown": -0.12179949957907021,
+          "turnover_total": 344.70913077901514,
+          "turnover_per_year": 49.35608008881353,
+          "total_costs": 38126.3,
+          "final_equity": 126407.33881534405,
+          "outperformance_vs_B1": {
+            "rate": 0.45170454545454547,
+            "wins": 795,
+            "periods": 1760,
+            "p_value": 5.54706811416778e-05
+          }
+        },
+        "B5": {
+          "name": "B5 placebo (shuffled training days)",
+          "periods": 1760,
+          "total_return": -0.19584325713417006,
+          "annual_return": -0.03072611794695057,
+          "annual_volatility": 0.07990800442432947,
+          "sharpe": -0.3505158288760032,
+          "max_drawdown": -0.2966380764684736,
+          "turnover_total": 815.4991303020348,
+          "turnover_per_year": 116.7646482023368,
+          "total_costs": 70781.01,
+          "final_equity": 80415.67428658294,
+          "outperformance_vs_B1": {
+            "rate": 0.41420454545454544,
+            "wins": 729,
+            "periods": 1760,
+            "p_value": 6.378470430945222e-13
+          }
+        }
+      },
+      "forecast_quality": {
+        "decisions_scored": 1760,
+        "reference": "order-0 distribution of each fold's training data",
+        "brier_reference": 0.8826433349092478,
+        "markov": {
+          "brier": 0.8821457699360593,
+          "bss": 0.0005637214416168712,
+          "log_score": -2.1615352705248
+        },
+        "B4": {
+          "brier": 0.8877436667319879,
+          "bss": -0.005778474295355718,
+          "log_score": -2.192766068057584
+        },
+        "B5": {
+          "brier": 0.8857715312244405,
+          "bss": -0.003544122740715361,
+          "log_score": -2.17632673515516
+        },
+        "persistence": {
+          "brier": 1.7363636363636363,
+          "bss": -0.9672313466709255
+        }
+      },
+      "diagnostics": {
+        "label": "Development-period diagnostics on the training folds. The hypotheses H1-H5 are evaluated once on the locked holdout (SRS Table 7); these numbers are not those results.",
+        "sharpe_markov_ci": [
+          -0.9994537549235951,
+          0.3648767240232608
+        ],
+        "sharpe_difference_vs_B1": {
+          "estimate": -1.4336446043184612,
+          "ci95": [
+            -2.186752216123785,
+            -0.668104151556771
+          ]
+        },
+        "sharpe_difference_vs_B2": {
+          "estimate": -1.7063173095185387,
+          "ci95": [
+            -2.1258786622811803,
+            -1.3360753053956222
+          ]
+        },
+        "sharpe_difference_vs_B3": {
+          "estimate": -1.5679779627649701,
+          "ci95": [
+            -1.9622016882223685,
+            -1.2215541955379823
+          ]
+        },
+        "sharpe_difference_vs_B4": {
+          "estimate": -0.8194426796346079,
+          "ci95": [
+            -1.1285664275551017,
+            -0.5561517417307754
+          ]
+        },
+        "sharpe_difference_vs_B5": {
+          "estimate": 0.025092707905022382,
+          "ci95": [
+            -0.4778681293152063,
+            0.5127193216332269
+          ]
+        },
+        "bss_markov": {
+          "estimate": 0.0005637214416168712,
+          "ci95": [
+            -0.002672201251786138,
+            0.0028719656380957774
+          ]
+        },
+        "bss_B4": {
+          "estimate": -0.005778474295355718,
+          "ci95": [
+            -0.011942157252499424,
+            -5.19559098145373e-05
+          ]
+        },
+        "bss_B5": {
+          "estimate": -0.003544122740715361,
+          "ci95": [
+            -0.005459701622296437,
+            -0.0013969483369862038
+          ]
+        }
+      },
+      "holdout": {
+        "evaluated": false,
+        "record": null,
+        "configurations_evaluated": 1,
+        "not_at_end": false
+      },
+      "runtime_seconds": 2.4748970519999602
+    }
+  }
+}
