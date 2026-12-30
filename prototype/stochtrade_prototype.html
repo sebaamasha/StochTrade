@@ -211,6 +211,21 @@ svg text{font-family:var(--mono)}
 .synbar{background:var(--red-bg);border-bottom:1px solid rgba(155,28,28,.25);color:var(--red);font-size:12px;font-weight:600;padding:6px 22px;text-align:center}
 math{font-size:1.05em}
 @media print{.wm{color:rgba(155,28,28,.15)}}
+
+/* ---------- phones and narrow windows: the whole page scrolls ---------- */
+.main{min-height:0}
+@media (max-width:799px){
+  html,body{height:auto;overflow:visible}
+  body{overflow-x:clip}
+  .shell{height:auto;min-height:100vh;min-height:100dvh}
+  .main{min-height:0}
+  .view{overflow:visible;flex:none}
+  .rail{position:sticky;top:0;z-index:30;background:var(--rail, var(--side, #1F3864))}
+}
+@media (pointer:coarse){
+  .js-plotly-plot, .js-plotly-plot .main-svg, .js-plotly-plot .draglayer, .js-plotly-plot .nsewdrag, .js-plotly-plot .drag{touch-action:pan-y !important}
+  #mc-plot{touch-action:pan-y !important}
+}
 </style>
 
 <!-- Plotly.js 2.35.2 (cartesian bundle), MIT licence, embedded so that the prototype works offline -->
@@ -339,6 +354,7 @@ math{font-size:1.05em}
         <div class="card" style="margin-bottom:12px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <b style="font-size:13px">State merging (FR-24)</b><span class="hint">Mode</span><div class="seg" id="mc-mode"></div>
           <button class="btn" type="button" id="mc-undo">Undo last merge</button><button class="btn" type="button" id="mc-reset">Undo all</button>
+          <span style="display:inline-flex;gap:6px;align-items:center"><label class="hint" for="mc-into">Merge selected state into</label><select class="in" id="mc-into" style="width:auto"></select><button class="btn" type="button" id="mc-do">Merge</button></span>
           <span class="hint">Configuration count: <b class="num" id="mc-cfg">12</b> (every viewed mapping counts, FR-11)</span></div>
           <div style="margin-top:8px">Merges: <span id="mc-merges"></span></div>
           <p class="hint" style="margin-top:6px">A merge pools the members: <math><msub><mi>n</mi><mrow><mi>c</mi><mo>,</mo><mi>A</mi><mo>+</mo><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>n</mi><mrow><mi>c</mi><mo>,</mo><mi>A</mi></mrow></msub><mo>+</mo><msub><mi>n</mi><mrow><mi>c</mi><mo>,</mo><mi>B</mi></mrow></msub></math>, supports add up, and the representative return is the mean over all training periods of the members. Probabilities, moments, weights, and χ² tests are recomputed from the same training data.</p>
@@ -680,7 +696,9 @@ $('#oi').innerHTML = '<thead><tr><th>ID</th><th>Topic</th><th>Status</th><th>Own
 
 // ------------------------------------------------------------ interactive charts with Plotly.js (FR-21 to FR-23)
 const PC = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ['lasso2d', 'select2d'], toImageButtonOptions: { format: 'png', filename: 'stochtrade_chart' } };
+const TOUCH = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 function plot(id, data, layout, cfg) {
+  if (TOUCH) { layout = Object.assign({}, layout, { dragmode: false }); cfg = Object.assign({}, cfg || {}, { scrollZoom: false }); }
   const base = { margin: { l: 56, r: 16, t: 16, b: 44 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: 'DM Sans, system-ui, sans-serif', size: 12, color: css('--ink') || '#222' }, hoverlabel: { font: { family: 'IBM Plex Mono, monospace', size: 12 } } };
   return Plotly.react(id, data, Object.assign(base, layout), Object.assign({}, PC, cfg || {}));
 }
@@ -753,10 +771,11 @@ function groupAt(model, el, ev) {
 function bindDrag() {
   if (dragBound) return; dragBound = true;
   const el = document.getElementById('mc-plot'), ghost = $('#mc-ghost'); let src = -1, x0 = 0, y0 = 0, moved = false;
-  el.addEventListener('pointerdown', ev => { const m = chainModel(MAP); src = groupAt(m, el, ev); x0 = ev.clientX; y0 = ev.clientY; moved = false; if (src >= 0) { el.setPointerCapture(ev.pointerId); ev.preventDefault(); } });
+  el.addEventListener('pointerdown', ev => { const m = chainModel(MAP); src = groupAt(m, el, ev); x0 = ev.clientX; y0 = ev.clientY; moved = false; if (src >= 0 && ev.pointerType !== 'touch') { el.setPointerCapture(ev.pointerId); ev.preventDefault(); } });
   el.addEventListener('pointermove', ev => { if (src < 0) return; if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 6) moved = true; if (!moved) return;
     const m = chainModel(MAP), t = groupAt(m, el, ev); ghost.hidden = false; ghost.style.left = (ev.clientX + 14) + 'px'; ghost.style.top = (ev.clientY + 10) + 'px';
     ghost.textContent = t >= 0 && t !== src ? `Merge ${m.name(m.G[src])} into ${m.name(m.G[t])}` : `Drag ${m.name(m.G[src])} onto another state`; });
+  el.addEventListener('pointercancel', () => { src = -1; ghost.hidden = true; });
   el.addEventListener('pointerup', ev => { if (src < 0) return; ghost.hidden = true; const m = chainModel(MAP), t = groupAt(m, el, ev);
     if (!moved) { mcRep = m.G[src].rep; drawChain(); } else if (t >= 0 && t !== src) mergeGroups(m.G[src].rep, m.G[t].rep); src = -1; });
 }
@@ -807,6 +826,8 @@ function drawChain() {
   $('#mc-undo').disabled = !MERGES.length; $('#mc-reset').disabled = !MERGES.length;
   $('#mc-replace').innerHTML = MERGES.length && mergeMode === 'replace' ? `<div class="note ok"><span><b>Replace mode:</b> this mapping is saved in the experiment configuration and is used by the next run in every fold and in the holdout. It is exported with the run.</span></div>` : '';
   $('#mc-cfg').textContent = cfgCount;
+  $('#mc-into').innerHTML = model.G.map((g, i) => i === k ? '' : `<option value="${g.rep}">${model.name(g)}</option>`).join('');
+  $('#mc-do').onclick = () => { const t = +$('#mc-into').value; if (!isNaN(t)) mergeGroups(model.G[k].rep, t); };
   bindDrag(); resizePlots($('#mi-chain'));
 }
 window.__merge = { chainModel, decideG, mergeGroups, undoMerge, resetMerges, get MAP() { return MAP; } };
