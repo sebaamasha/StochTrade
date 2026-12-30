@@ -201,8 +201,11 @@ What the diagnostics say:
    prices read directly from the Yahoo chart service, so its snapshot differs slightly from round 1
    (62 instead of 70 adjustment flags). Repeating round 1 on those prices gave A -16.90%, B -8.86% and
    C -3.10% a year, against -16.90%, -8.86% and -3.10% on 24 December, so the two sources agree. The
-   workflow *POC on real data* now runs both rounds on one snapshot with the repository's code; its next
-   run replaces these numbers if they differ.
+   workflow *POC on real data* then ran both rounds on one new snapshot with the repository's code
+   (run #3, 30 December 2026, `snap-20261230T133110392749Z-ffade3fd89`, 72 adjustment flags). It
+   reproduced round 2 (D 8.70%, E 5.08% and F 3.17% a year after costs; chi-square p = 0.0013 in F) and
+   round 1 (A -16.92%, B -8.86% and C -3.14%), every look-ahead check had 0 differences, and the ledger
+   counted six configurations. No conclusion changes; the tables above keep the numbers of the first runs.
 
 ## 8. Conclusions and decisions for the SDD
 
