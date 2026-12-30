@@ -18,7 +18,7 @@ htmlcov/
 snapshots/
 poc_results/
 *.db
-holdout_ledger.json
+holdout_ledger.json*
 
 # Secrets and editors
 .env
